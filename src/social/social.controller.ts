@@ -14,10 +14,11 @@ import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { SocialService } from './social.service';
 import { SendFriendRequestDTO } from './dto/send-friend-request.dto';
 import { FollowDTO } from './dto/follow.dto';
+import { BlockUserDTO } from './dto/block-user.dto';
 
 @Controller('social')
 export class SocialController {
-  constructor(private readonly socialService: SocialService) {}
+  constructor(private readonly socialService: SocialService) { }
 
   @Post('friend-requests')
   @UseGuards(JwtAuthGuard)
@@ -40,6 +41,12 @@ export class SocialController {
     return this.socialService.getSentRequests(req.user.userId);
   }
 
+  @Get('friend-requests/archived')
+  @UseGuards(JwtAuthGuard)
+  getArchivedRequests(@Req() req: Request & { user: any }) {
+    return this.socialService.getArchivedRequests(req.user.userId);
+  }
+
   @Patch('friend-requests/:requestId/accept')
   @UseGuards(JwtAuthGuard)
   acceptRequest(
@@ -56,6 +63,15 @@ export class SocialController {
     @Param('requestId') requestId: string,
   ) {
     return this.socialService.rejectRequest(req.user.userId, requestId);
+  }
+
+  @Patch('friend-requests/:requestId/archive')
+  @UseGuards(JwtAuthGuard)
+  archiveRequest(
+    @Req() req: Request & { user: any },
+    @Param('requestId') requestId: string,
+  ) {
+    return this.socialService.archiveRequest(req.user.userId, requestId);
   }
 
   @Delete('friend-requests/:requestId')
@@ -96,6 +112,24 @@ export class SocialController {
     return this.socialService.getMyFollows(req.user.userId);
   }
 
+  @Get('follows/:targetType/:targetId/followers')
+  @UseGuards(JwtAuthGuard)
+  getFollowers(
+    @Param('targetType') targetType: string,
+    @Param('targetId') targetId: string,
+  ) {
+    return this.socialService.getFollowers(targetType, targetId);
+  }
+
+  @Get('follows/:targetType/:targetId/count')
+  @UseGuards(JwtAuthGuard)
+  getFollowersCount(
+    @Param('targetType') targetType: string,
+    @Param('targetId') targetId: string,
+  ) {
+    return this.socialService.getFollowersCount(targetType, targetId);
+  }
+
   @Delete('follows/:targetType/:targetId')
   @UseGuards(JwtAuthGuard)
   unfollow(
@@ -104,5 +138,35 @@ export class SocialController {
     @Param('targetId') targetId: string,
   ) {
     return this.socialService.unfollow(req.user.userId, targetType, targetId);
+  }
+
+  @Post('blocks')
+  @UseGuards(JwtAuthGuard)
+  blockUser(@Req() req: Request & { user: any }, @Body() dto: BlockUserDTO) {
+    return this.socialService.blockUser(req.user.userId, dto);
+  }
+
+  @Get('blocks')
+  @UseGuards(JwtAuthGuard)
+  getMyBlocks(@Req() req: Request & { user: any }) {
+    return this.socialService.getMyBlocks(req.user.userId);
+  }
+
+  @Delete('blocks/:blockedUserId')
+  @UseGuards(JwtAuthGuard)
+  unblockUser(
+    @Req() req: Request & { user: any },
+    @Param('blockedUserId') blockedUserId: string,
+  ) {
+    return this.socialService.unblockUser(req.user.userId, blockedUserId);
+  }
+
+  @Get('users/:userId/status')
+  @UseGuards(JwtAuthGuard)
+  getUserSocialStatus(
+    @Req() req: Request & { user: any },
+    @Param('userId') userId: string,
+  ) {
+    return this.socialService.getUserSocialStatus(req.user.userId, userId);
   }
 }

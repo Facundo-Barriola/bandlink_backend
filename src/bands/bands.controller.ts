@@ -16,12 +16,17 @@ import { CreateBandDTO } from './dto/create-band.dto';
 import { UpdateBandDTO } from './dto/update-band.dto';
 import { CreateOpeningDTO } from './dto/create-band-opening.dto';
 import { UpdateOpeningDTO } from './dto/update-opening.dto';
+import { Query } from '@nestjs/common';
+import { DiscoverBandsDTO } from './dto/discover-bands.dto';
+import { InviteBandDTO } from './dto/invite-band.dto';
+import { ApplyOpeningDTO } from './dto/apply-opening.dto';
+import { AddBandGenreDTO } from './dto/add-band-genre.dto';
+import { UpdateBandMemberRoleDTO } from './dto/update-band-member-role.dto';
 
 @Controller('bands')
 export class BandsController {
-  constructor(private readonly bandsService: BandsService) {}
+  constructor(private readonly bandsService: BandsService) { }
 
-  // --- Bandas ---
 
   @Post()
   @UseGuards(JwtAuthGuard)
@@ -35,10 +40,71 @@ export class BandsController {
     return this.bandsService.getMyBands(req.user.userId);
   }
 
+  @Get()
+  @UseGuards(JwtAuthGuard)
+  discoverBands(@Query() query: DiscoverBandsDTO) {
+    return this.bandsService.discoverBands(query);
+  }
+  @Get('invites/received')
+  @UseGuards(JwtAuthGuard)
+  getReceivedBandInvites(@Req() req: Request & { user: any }) {
+    return this.bandsService.getReceivedBandInvites(req.user.userId);
+  }
+
   @Get(':bandId')
   @UseGuards(JwtAuthGuard)
   getBand(@Param('bandId') bandId: string) {
     return this.bandsService.getBand(bandId);
+  }
+
+  @Get(':bandId/invites')
+  @UseGuards(JwtAuthGuard)
+  getBandInvites(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+  ) {
+    return this.bandsService.getBandInvites(req.user.userId, bandId);
+  }
+
+  @Post(':bandId/invites')
+  @UseGuards(JwtAuthGuard)
+  inviteUserToBand(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+    @Body() dto: InviteBandDTO,
+  ) {
+    return this.bandsService.inviteUserToBand(
+      req.user.userId,
+      bandId,
+      dto,
+    );
+  }
+
+  @Patch('invites/:inviteId/accept')
+  @UseGuards(JwtAuthGuard)
+  acceptBandInvite(
+    @Req() req: Request & { user: any },
+    @Param('inviteId') inviteId: string,
+  ) {
+    return this.bandsService.acceptBandInvite(req.user.userId, inviteId);
+  }
+
+  @Patch('invites/:inviteId/reject')
+  @UseGuards(JwtAuthGuard)
+  rejectBandInvite(
+    @Req() req: Request & { user: any },
+    @Param('inviteId') inviteId: string,
+  ) {
+    return this.bandsService.rejectBandInvite(req.user.userId, inviteId);
+  }
+
+  @Delete('invites/:inviteId')
+  @UseGuards(JwtAuthGuard)
+  cancelBandInvite(
+    @Req() req: Request & { user: any },
+    @Param('inviteId') inviteId: string,
+  ) {
+    return this.bandsService.cancelBandInvite(req.user.userId, inviteId);
   }
 
   @Patch(':bandId')
@@ -59,8 +125,6 @@ export class BandsController {
   ) {
     return this.bandsService.deleteBand(req.user.userId, bandId);
   }
-
-  // --- Miembros ---
 
   @Get(':bandId/members')
   @UseGuards(JwtAuthGuard)
@@ -86,8 +150,6 @@ export class BandsController {
   ) {
     return this.bandsService.kickMember(req.user.userId, bandId, memberId);
   }
-
-  // --- Convocatorias (Openings) ---
 
   @Post(':bandId/openings')
   @UseGuards(JwtAuthGuard)
@@ -129,5 +191,113 @@ export class BandsController {
     @Param('openingId') openingId: string,
   ) {
     return this.bandsService.deleteOpening(req.user.userId, bandId, openingId);
+  }
+
+  @Post('openings/:openingId/apply')
+  @UseGuards(JwtAuthGuard)
+  applyToOpening(
+    @Req() req: Request & { user: any },
+    @Param('openingId') openingId: string,
+    @Body() dto: ApplyOpeningDTO,
+  ) {
+    return this.bandsService.applyToOpening(
+      req.user.userId,
+      openingId,
+      dto,
+    );
+  }
+
+  @Get(':bandId/openings/:openingId/applications')
+  @UseGuards(JwtAuthGuard)
+  getOpeningApplications(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+    @Param('openingId') openingId: string,
+  ) {
+    return this.bandsService.getOpeningApplications(
+      req.user.userId,
+      bandId,
+      openingId,
+    );
+  }
+
+  @Patch('openings/applications/:applicationId/accept')
+  @UseGuards(JwtAuthGuard)
+  acceptOpeningApplication(
+    @Req() req: Request & { user: any },
+    @Param('applicationId') applicationId: string,
+  ) {
+    return this.bandsService.acceptOpeningApplication(
+      req.user.userId,
+      applicationId,
+    );
+  }
+
+  @Patch('openings/applications/:applicationId/reject')
+  @UseGuards(JwtAuthGuard)
+  rejectOpeningApplication(
+    @Req() req: Request & { user: any },
+    @Param('applicationId') applicationId: string,
+  ) {
+    return this.bandsService.rejectOpeningApplication(
+      req.user.userId,
+      applicationId,
+    );
+  }
+
+  @Delete('openings/applications/:applicationId')
+  @UseGuards(JwtAuthGuard)
+  cancelOpeningApplication(
+    @Req() req: Request & { user: any },
+    @Param('applicationId') applicationId: string,
+  ) {
+    return this.bandsService.cancelOpeningApplication(
+      req.user.userId,
+      applicationId,
+    );
+  }
+
+  @Patch(':bandId/members/:memberId/role')
+  @UseGuards(JwtAuthGuard)
+  updateMemberRole(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+    @Param('memberId') memberId: string,
+    @Body() dto: UpdateBandMemberRoleDTO,
+  ) {
+    return this.bandsService.updateMemberRole(
+      req.user.userId,
+      bandId,
+      memberId,
+      dto,
+    );
+  }
+
+  @Post(':bandId/genres')
+  @UseGuards(JwtAuthGuard)
+  addBandGenre(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+    @Body() dto: AddBandGenreDTO,
+  ) {
+    return this.bandsService.addBandGenre(
+      req.user.userId,
+      bandId,
+      dto,
+    );
+  }
+
+  @Delete(':bandId/genres/:genreId')
+  @UseGuards(JwtAuthGuard)
+  removeBandGenre(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+    @Param('genreId') genreId: string,
+  ) {
+    return this.bandsService.removeBandGenre(
+      req.user.userId,
+      bandId,
+      genreId,
+    );
   }
 }

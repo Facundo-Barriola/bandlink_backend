@@ -11,6 +11,8 @@ import { CreateBookingHoldDTO } from "./dto/create-booking-hold.dto";
 import { Prisma, rehearsal_rooms } from "src/generated/prisma/client";
 import { GetStudioBookingHistoryDTO } from "./dto/get-studio-booking-history.dto";
 import { NotificationsService } from "src/notifications/notifications.service";
+import { RescheduleBookingDTO } from './dto/reschedule-booking.dto';
+import { GetMyBookingHistoryDTO } from './dto/get-my-booking-history.dto';
 
 @Injectable()
 export class BookingsService {
@@ -227,8 +229,8 @@ export class BookingsService {
                 });
 
                 this.notificationsService
-                .createNotification(userId!, 'booking_confirmed', { booking_id: bookingId })
-                .catch(() => {});
+                    .createNotification(userId!, 'booking_confirmed', { booking_id: bookingId })
+                    .catch(() => { });
 
                 return updated;
             });
@@ -742,7 +744,553 @@ export class BookingsService {
             );
         }
     }
+    async rescheduleBooking(
+        userId: string,
+        bookingId: string,
+        dto: RescheduleBookingDTO,
+    ) {
+        let notifyUserId: string | null = null;
 
+        try {
+            const updated = await this.prisma.$transaction(async (tx) => {
+                const booking = await this.getBookingOrThrow(tx, bookingId);
+
+                if (booking.user_id !== userId) {
+                    throw new ForbiddenException(
+                        'Solo el músico que realizó la reserva puede editarla',
+                    );
+                }
+
+                const currentStatus = booking.status ?? '';
+
+                if (
+                    [
+                        'cancelled_by_user',
+                        'cancelled_by_studio',
+                        'expired',
+                        'completed',
+                    ].includes(currentStatus)
+                ) {
+                    throw new BadRequestException(
+                        'La reserva ya no puede ser editada',
+                    );
+                }
+
+                if (currentStatus === 'hold' && !this.isHoldStillActive(booking.created_at)) {
+                    await tx.bookings.update({
+                        where: {
+                            booking_id: bookingId,
+                        },
+                        data: {
+                            status: 'expired',
+                            updated_at: new Date(),
+                        },
+                    });
+
+                    await tx.booking_status_history.create({
+                        data: {
+                            booking_id: bookingId,
+                            status: 'expired',
+                            changed_at: new Date(),
+                            changed_by: userId,
+                            note: 'El hold expiró antes de editar la reserva',
+                        },
+                    });
+
+                    throw new ConflictException(
+                        'El hold de la reserva expiró. Debes generar uno nuevo',
+                    );
+                }
+
+                const nextRoomId = dto.room_id ?? booking.room_id;
+
+                const room = await tx.rehearsal_rooms.findUnique({
+                    where: {
+                        room_id: nextRoomId,
+                    },
+                    select: {
+                        room_id: true,
+                        studio_id: true,
+                        is_active: true,
+                        min_booking_minutes: true,
+                        base_hourly_price: true,
+                        studios: {
+                            select: {
+                                studio_id: true,
+                                owner_user_id: true,
+                            },
+                        },
+                    },
+                });
+
+                if (!room) {
+                    throw new NotFoundException('Sala no encontrada');
+                }
+
+                if (!room.is_active) {
+                    throw new BadRequestException('La sala no está activa');
+                }
+
+                if (room.studio_id !== booking.rehearsal_rooms.studio_id) {
+                    throw new BadRequestException(
+                        'No puedes mover la reserva a una sala de otro estudio',
+                    );
+                }
+
+                const normalized = this.normalizeBookingWindowInput({
+                    starts_at: dto.starts_at,
+                    ends_at: dto.ends_at,
+                    notes: dto.notes,
+                });
+
+                if (
+                    room.min_booking_minutes &&
+                    normalized.duration_minutes < room.min_booking_minutes
+                ) {
+                    throw new BadRequestException(
+                        `La duración mínima de reserva para esta sala es de ${room.min_booking_minutes} minutos`,
+                    );
+                }
+
+                if (!room.base_hourly_price) {
+                    throw new BadRequestException(
+                        'La sala no tiene un precio por hora configurado',
+                    );
+                }
+
+                await this.ensureBookingWindowAvailable(
+                    tx,
+                    nextRoomId,
+                    normalized.starts_at,
+                    normalized.ends_at,
+                    bookingId,
+                );
+
+                const totalAmount = this.calculateBookingAmount(
+                    room.base_hourly_price,
+                    normalized.duration_minutes,
+                );
+
+                const approvedPayment = await tx.payments.findFirst({
+                    where: {
+                        booking_id: bookingId,
+                        status: 'approved',
+                    },
+                    select: {
+                        payment_id: true,
+                    },
+                });
+
+                const currentAmount = booking.total_amount
+                    ? booking.total_amount.toFixed(2)
+                    : '0.00';
+
+                const nextAmount = totalAmount.toFixed(2);
+
+                if (approvedPayment && currentAmount !== nextAmount) {
+                    throw new BadRequestException(
+                        'La reserva ya tiene un pago aprobado. No se puede cambiar la duración o el precio',
+                    );
+                }
+
+                notifyUserId = room.studios.owner_user_id;
+
+                const result = await tx.bookings.update({
+                    where: {
+                        booking_id: bookingId,
+                    },
+                    data: {
+                        room_id: nextRoomId,
+                        starts_at: normalized.starts_at,
+                        ends_at: normalized.ends_at,
+                        total_amount: totalAmount,
+                        notes: dto.notes !== undefined ? normalized.notes : booking.notes,
+                        updated_at: new Date(),
+                    },
+                    select: {
+                        booking_id: true,
+                        room_id: true,
+                        user_id: true,
+                        starts_at: true,
+                        ends_at: true,
+                        status: true,
+                        total_amount: true,
+                        notes: true,
+                        cancelled_at: true,
+                        cancellation_reasons: true,
+                        created_at: true,
+                        updated_at: true,
+                        rehearsal_rooms: {
+                            select: {
+                                room_id: true,
+                                name: true,
+                                studio_id: true,
+                                studios: {
+                                    select: {
+                                        studio_id: true,
+                                        name: true,
+                                        owner_user_id: true,
+                                    },
+                                },
+                            },
+                        },
+                    },
+                });
+
+                await tx.booking_status_history.create({
+                    data: {
+                        booking_id: bookingId,
+                        status: booking.status,
+                        changed_at: new Date(),
+                        changed_by: userId,
+                        note: 'Reserva reprogramada',
+                    },
+                });
+
+                return result;
+            });
+
+            if (notifyUserId) {
+                this.notificationsService
+                    .createNotification(notifyUserId, 'booking_rescheduled', {
+                        booking_id: bookingId,
+                    })
+                    .catch(() => { });
+            }
+
+            return updated;
+        } catch (error) {
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException ||
+                error instanceof BadRequestException ||
+                error instanceof ConflictException
+            ) {
+                throw error;
+            }
+
+            console.error('ERROR RESCHEDULE BOOKING =>', error);
+            throw new InternalServerErrorException(
+                'Error al reprogramar la reserva',
+            );
+        }
+    }
+
+    async getMyBookingHistory(
+        userId: string,
+        query: GetMyBookingHistoryDTO,
+    ) {
+        try {
+            await this.ensureMusicianProfileExists(this.prisma, userId);
+
+            const where: Prisma.bookingsWhereInput = {
+                user_id: userId,
+            };
+
+            if (query.roomId) {
+                where.room_id = query.roomId;
+            }
+
+            if (query.status) {
+                where.status = query.status;
+            }
+
+            if (query.dateFrom || query.dateTo) {
+                const startsAtFilter: Prisma.DateTimeFilter = {};
+
+                if (query.dateFrom) {
+                    const dateFrom = new Date(`${query.dateFrom}T00:00:00.000Z`);
+
+                    if (isNaN(dateFrom.getTime())) {
+                        throw new BadRequestException('dateFrom inválida');
+                    }
+
+                    startsAtFilter.gte = dateFrom;
+                }
+
+                if (query.dateTo) {
+                    const dateTo = new Date(`${query.dateTo}T23:59:59.999Z`);
+
+                    if (isNaN(dateTo.getTime())) {
+                        throw new BadRequestException('dateTo inválida');
+                    }
+
+                    startsAtFilter.lte = dateTo;
+                }
+
+                if (
+                    startsAtFilter.gte &&
+                    startsAtFilter.lte &&
+                    startsAtFilter.gte > startsAtFilter.lte
+                ) {
+                    throw new BadRequestException(
+                        'dateFrom no puede ser mayor que dateTo',
+                    );
+                }
+
+                where.starts_at = startsAtFilter;
+            }
+
+            const limit = query.limit ?? 20;
+
+            const bookings = await this.prisma.bookings.findMany({
+                where,
+                select: {
+                    booking_id: true,
+                    room_id: true,
+                    user_id: true,
+                    starts_at: true,
+                    ends_at: true,
+                    status: true,
+                    total_amount: true,
+                    notes: true,
+                    cancelled_at: true,
+                    cancellation_reasons: true,
+                    created_at: true,
+                    updated_at: true,
+                    rehearsal_rooms: {
+                        select: {
+                            room_id: true,
+                            name: true,
+                            studio_id: true,
+                            studios: {
+                                select: {
+                                    studio_id: true,
+                                    name: true,
+                                },
+                            },
+                        },
+                    },
+                    payments: {
+                        select: {
+                            payment_id: true,
+                            provider: true,
+                            amount: true,
+                            currency: true,
+                            status: true,
+                            status_detail: true,
+                            approved_at: true,
+                            created_at: true,
+                        },
+                        orderBy: {
+                            created_at: 'desc',
+                        },
+                        take: 1,
+                    },
+                },
+                orderBy: [
+                    {
+                        starts_at: 'desc',
+                    },
+                    {
+                        created_at: 'desc',
+                    },
+                ],
+                take: limit,
+            });
+
+            return {
+                user_id: userId,
+                filters: {
+                    room_id: query.roomId ?? null,
+                    status: query.status ?? null,
+                    date_from: query.dateFrom ?? null,
+                    date_to: query.dateTo ?? null,
+                },
+                total: bookings.length,
+                items: bookings,
+            };
+        } catch (error) {
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException ||
+                error instanceof BadRequestException
+            ) {
+                throw error;
+            }
+
+            console.error('ERROR GET MY BOOKING HISTORY =>', error);
+            throw new InternalServerErrorException(
+                'Error al obtener el historial de reservas del músico',
+            );
+        }
+    }
+
+    async getBookingStatusHistory(userId: string, bookingId: string) {
+        try {
+            return await this.prisma.$transaction(async (tx) => {
+                const booking = await this.getBookingOrThrow(tx, bookingId);
+
+                const isBookingOwner = booking.user_id === userId;
+                const isStudioOwner =
+                    booking.rehearsal_rooms.studios.owner_user_id === userId;
+
+                if (!isBookingOwner && !isStudioOwner) {
+                    throw new ForbiddenException(
+                        'No tienes permisos para ver el historial de esta reserva',
+                    );
+                }
+
+                const history = await tx.booking_status_history.findMany({
+                    where: {
+                        booking_id: bookingId,
+                    },
+                    select: {
+                        history_id: true,
+                        booking_id: true,
+                        status: true,
+                        changed_at: true,
+                        changed_by: true,
+                        note: true,
+                        users: {
+                            select: {
+                                user_id: true,
+                                username: true,
+                                display_name: true,
+                                email: true,
+                            },
+                        },
+                    },
+                    orderBy: {
+                        changed_at: 'asc',
+                    },
+                });
+
+                return {
+                    booking_id: bookingId,
+                    total: history.length,
+                    items: history,
+                };
+            });
+        } catch (error) {
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException ||
+                error instanceof BadRequestException
+            ) {
+                throw error;
+            }
+
+            console.error('ERROR GET BOOKING STATUS HISTORY =>', error);
+            throw new InternalServerErrorException(
+                'Error al obtener el historial de estados de la reserva',
+            );
+        }
+    }
+    async completeBooking(userId: string, bookingId: string) {
+        let notifyUserId: string | null = null;
+
+        try {
+            const updated = await this.prisma.$transaction(async (tx) => {
+                const booking = await this.getBookingOrThrow(tx, bookingId);
+
+                const isStudioOwner =
+                    booking.rehearsal_rooms.studios.owner_user_id === userId;
+
+                if (!isStudioOwner) {
+                    throw new ForbiddenException(
+                        'Solo el dueño del estudio puede marcar la reserva como completada',
+                    );
+                }
+
+                if (booking.status !== 'confirmed') {
+                    throw new BadRequestException(
+                        'Solo se pueden completar reservas confirmadas',
+                    );
+                }
+
+                if (booking.ends_at.getTime() > Date.now()) {
+                    throw new BadRequestException(
+                        'No se puede completar una reserva antes de su horario de finalización',
+                    );
+                }
+
+                notifyUserId = booking.user_id;
+
+                const result = await tx.bookings.update({
+                    where: {
+                        booking_id: bookingId,
+                    },
+                    data: {
+                        status: 'completed',
+                        updated_at: new Date(),
+                    },
+                    select: {
+                        booking_id: true,
+                        room_id: true,
+                        user_id: true,
+                        starts_at: true,
+                        ends_at: true,
+                        status: true,
+                        total_amount: true,
+                        notes: true,
+                        cancelled_at: true,
+                        cancellation_reasons: true,
+                        created_at: true,
+                        updated_at: true,
+                        rehearsal_rooms: {
+                            select: {
+                                room_id: true,
+                                name: true,
+                                studio_id: true,
+                                studios: {
+                                    select: {
+                                        studio_id: true,
+                                        name: true,
+                                        owner_user_id: true,
+                                    },
+                                },
+                            },
+                        },
+                        users: {
+                            select: {
+                                user_id: true,
+                                username: true,
+                                display_name: true,
+                                email: true,
+                            },
+                        },
+                    },
+                });
+
+                await tx.booking_status_history.create({
+                    data: {
+                        booking_id: bookingId,
+                        status: 'completed',
+                        changed_at: new Date(),
+                        changed_by: userId,
+                        note: 'Reserva marcada como completada',
+                    },
+                });
+
+                return result;
+            });
+
+            if (notifyUserId) {
+                this.notificationsService
+                    .createNotification(notifyUserId, 'booking_completed', {
+                        booking_id: bookingId,
+                    })
+                    .catch(() => { });
+            }
+
+            return updated;
+        } catch (error) {
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException ||
+                error instanceof BadRequestException
+            ) {
+                throw error;
+            }
+
+            console.error('ERROR COMPLETE BOOKING =>', error);
+            throw new InternalServerErrorException(
+                'Error al marcar la reserva como completada',
+            );
+        }
+    }
+    
     private async getOwnedStudioOrThrow(
         tx: Prisma.TransactionClient,
         userId: string,

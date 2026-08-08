@@ -288,7 +288,18 @@ export class MusicianService {
       },
       is_active: true,
       musician_profile: {
-        isNot: null,
+                ...(query.min_years_experience !== undefined || query.max_years_experience !== undefined
+            ? {
+                years_experience: {
+                    ...(query.min_years_experience !== undefined && {
+                        gte: query.min_years_experience,
+                    }),
+                    ...(query.max_years_experience !== undefined && {
+                        lte: query.max_years_experience,
+                    }),
+                },
+            }
+            : {}),
       },
       NOT: {
         profile_visibility: 'private',

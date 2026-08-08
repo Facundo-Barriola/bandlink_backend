@@ -1,5 +1,8 @@
 import { Type } from 'class-transformer';
-import { IsNumber, IsOptional, Max, Min } from 'class-validator';
+import { IsNumber, IsOptional, Max, Min, IsEnum } from 'class-validator';
+
+export type NearbyType = 'musicians' | 'studios' | 'events' | 'all';
+
 
 export class NearbySearchDTO {
   @IsNumber()
@@ -19,4 +22,7 @@ export class NearbySearchDTO {
   @Max(30)
   @Type(() => Number)
   radius_km!: number;
+
+  @IsEnum(['musicians', 'studios', 'events', 'all'])
+  type?: NearbyType = 'all';
 }

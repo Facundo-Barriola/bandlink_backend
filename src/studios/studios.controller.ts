@@ -109,8 +109,6 @@ export class StudiosController {
     return this.studiosService.updateStudio(req.user.userId, studioId, dto);
   }
 
-
-
   @Patch(':studioId/active')
   @UseGuards(JwtAuthGuard)
   setStudioActive(
@@ -119,6 +117,15 @@ export class StudiosController {
     @Body('is_active') isActive: boolean,
   ) {
     return this.studiosService.setStudioActive(req.user.userId, studioId, isActive);
+  }
+
+  @Delete(':studioId')
+  @UseGuards(JwtAuthGuard)
+  deleteStudio(
+    @Req() req: Request & { user: any },
+    @Param('studioId') studioId: string,
+  ) {
+    return this.studiosService.deleteStudio(req.user.userId, studioId);
   }
 
   @Post(':studioId/rooms')

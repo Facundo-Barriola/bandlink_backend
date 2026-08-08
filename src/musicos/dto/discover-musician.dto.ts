@@ -21,6 +21,18 @@ export class DiscoverMusiciansDTO {
   @IsOptional()
   @Type(() => Number)
   @IsInt()
+  @Min(0)
+  min_years_experience?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  max_years_experience?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
   @Min(1)
   page?: number = 1;
 
@@ -30,4 +42,5 @@ export class DiscoverMusiciansDTO {
   @Min(1)
   @Max(50)
   limit?: number = 12;
+
 }

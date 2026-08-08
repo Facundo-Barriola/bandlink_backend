@@ -16,6 +16,8 @@ import { CancelBookingDTO } from './dto/cancel-booking.dto';
 import { BookingsService } from './bookings.service';
 import { GetMyActiveBookingsDTO } from './dto/get-my-active-bookings.dto';
 import { GetStudioBookingHistoryDTO } from './dto/get-studio-booking-history.dto';
+import { RescheduleBookingDTO } from './dto/reschedule-booking.dto';
+import { GetMyBookingHistoryDTO } from './dto/get-my-booking-history.dto';
 
 @Controller("bookings")
 export class BookingsController {
@@ -51,7 +53,6 @@ export class BookingsController {
     @UseGuards(JwtAuthGuard)
     cancelBooking(
         @Req() req: Request & { user: any },
-        @Param('studioId') studioId: string,
         @Param('bookingId') bookingId: string,
         @Body() dto: CancelBookingDTO,
     ) {
@@ -59,6 +60,20 @@ export class BookingsController {
             req.user.userId,
             bookingId,
             dto.reason,
+        );
+    }
+
+    @Patch(':bookingId/reschedule')
+    @UseGuards(JwtAuthGuard)
+    rescheduleBooking(
+        @Req() req: Request & { user: any },
+        @Param('bookingId') bookingId: string,
+        @Body() dto: RescheduleBookingDTO,
+    ) {
+        return this.bookingsService.rescheduleBooking(
+            req.user.userId,
+            bookingId,
+            dto,
         );
     }
 
@@ -73,6 +88,42 @@ export class BookingsController {
             req.user.userId,
             studioId,
             query,
+        );
+    }
+
+    @Get('me/history')
+    @UseGuards(JwtAuthGuard)
+    getMyBookingHistory(
+        @Req() req: Request & { user: any },
+        @Query() query: GetMyBookingHistoryDTO,
+    ) {
+        return this.bookingsService.getMyBookingHistory(
+            req.user.userId,
+            query,
+        );
+    }
+
+    @Get(':bookingId/status-history')
+    @UseGuards(JwtAuthGuard)
+    getBookingStatusHistory(
+        @Req() req: Request & { user: any },
+        @Param('bookingId') bookingId: string,
+    ) {
+        return this.bookingsService.getBookingStatusHistory(
+            req.user.userId,
+            bookingId,
+        );
+    }
+
+    @Post(':bookingId/complete')
+    @UseGuards(JwtAuthGuard)
+    completeBooking(
+        @Req() req: Request & { user: any },
+        @Param('bookingId') bookingId: string,
+    ) {
+        return this.bookingsService.completeBooking(
+            req.user.userId,
+            bookingId,
         );
     }
 

@@ -32,6 +32,8 @@ export type Friend_requestsMinAggregateOutputType = {
   status: string | null
   created_at: Date | null
   responded_at: Date | null
+  archived_by_from_user: boolean | null
+  archived_by_to_user: boolean | null
 }
 
 export type Friend_requestsMaxAggregateOutputType = {
@@ -42,6 +44,8 @@ export type Friend_requestsMaxAggregateOutputType = {
   status: string | null
   created_at: Date | null
   responded_at: Date | null
+  archived_by_from_user: boolean | null
+  archived_by_to_user: boolean | null
 }
 
 export type Friend_requestsCountAggregateOutputType = {
@@ -52,6 +56,8 @@ export type Friend_requestsCountAggregateOutputType = {
   status: number
   created_at: number
   responded_at: number
+  archived_by_from_user: number
+  archived_by_to_user: number
   _all: number
 }
 
@@ -64,6 +70,8 @@ export type Friend_requestsMinAggregateInputType = {
   status?: true
   created_at?: true
   responded_at?: true
+  archived_by_from_user?: true
+  archived_by_to_user?: true
 }
 
 export type Friend_requestsMaxAggregateInputType = {
@@ -74,6 +82,8 @@ export type Friend_requestsMaxAggregateInputType = {
   status?: true
   created_at?: true
   responded_at?: true
+  archived_by_from_user?: true
+  archived_by_to_user?: true
 }
 
 export type Friend_requestsCountAggregateInputType = {
@@ -84,6 +94,8 @@ export type Friend_requestsCountAggregateInputType = {
   status?: true
   created_at?: true
   responded_at?: true
+  archived_by_from_user?: true
+  archived_by_to_user?: true
   _all?: true
 }
 
@@ -167,6 +179,8 @@ export type Friend_requestsGroupByOutputType = {
   status: string | null
   created_at: Date
   responded_at: Date | null
+  archived_by_from_user: boolean
+  archived_by_to_user: boolean
   _count: Friend_requestsCountAggregateOutputType | null
   _min: Friend_requestsMinAggregateOutputType | null
   _max: Friend_requestsMaxAggregateOutputType | null
@@ -198,6 +212,8 @@ export type friend_requestsWhereInput = {
   status?: Prisma.StringNullableFilter<"friend_requests"> | string | null
   created_at?: Prisma.DateTimeFilter<"friend_requests"> | Date | string
   responded_at?: Prisma.DateTimeNullableFilter<"friend_requests"> | Date | string | null
+  archived_by_from_user?: Prisma.BoolFilter<"friend_requests"> | boolean
+  archived_by_to_user?: Prisma.BoolFilter<"friend_requests"> | boolean
   users_friend_requests_from_user_idTousers?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   users_friend_requests_to_user_idTousers?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }
@@ -210,6 +226,8 @@ export type friend_requestsOrderByWithRelationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   responded_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  archived_by_from_user?: Prisma.SortOrder
+  archived_by_to_user?: Prisma.SortOrder
   users_friend_requests_from_user_idTousers?: Prisma.usersOrderByWithRelationInput
   users_friend_requests_to_user_idTousers?: Prisma.usersOrderByWithRelationInput
 }
@@ -226,6 +244,8 @@ export type friend_requestsWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringNullableFilter<"friend_requests"> | string | null
   created_at?: Prisma.DateTimeFilter<"friend_requests"> | Date | string
   responded_at?: Prisma.DateTimeNullableFilter<"friend_requests"> | Date | string | null
+  archived_by_from_user?: Prisma.BoolFilter<"friend_requests"> | boolean
+  archived_by_to_user?: Prisma.BoolFilter<"friend_requests"> | boolean
   users_friend_requests_from_user_idTousers?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   users_friend_requests_to_user_idTousers?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }, "request_id" | "from_user_id_to_user_id">
@@ -238,6 +258,8 @@ export type friend_requestsOrderByWithAggregationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   responded_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  archived_by_from_user?: Prisma.SortOrder
+  archived_by_to_user?: Prisma.SortOrder
   _count?: Prisma.friend_requestsCountOrderByAggregateInput
   _max?: Prisma.friend_requestsMaxOrderByAggregateInput
   _min?: Prisma.friend_requestsMinOrderByAggregateInput
@@ -254,6 +276,8 @@ export type friend_requestsScalarWhereWithAggregatesInput = {
   status?: Prisma.StringNullableWithAggregatesFilter<"friend_requests"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"friend_requests"> | Date | string
   responded_at?: Prisma.DateTimeNullableWithAggregatesFilter<"friend_requests"> | Date | string | null
+  archived_by_from_user?: Prisma.BoolWithAggregatesFilter<"friend_requests"> | boolean
+  archived_by_to_user?: Prisma.BoolWithAggregatesFilter<"friend_requests"> | boolean
 }
 
 export type friend_requestsCreateInput = {
@@ -262,6 +286,8 @@ export type friend_requestsCreateInput = {
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
   users_friend_requests_from_user_idTousers: Prisma.usersCreateNestedOneWithoutFriend_requests_friend_requests_from_user_idTousersInput
   users_friend_requests_to_user_idTousers: Prisma.usersCreateNestedOneWithoutFriend_requests_friend_requests_to_user_idTousersInput
 }
@@ -274,6 +300,8 @@ export type friend_requestsUncheckedCreateInput = {
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
 export type friend_requestsUpdateInput = {
@@ -282,6 +310,8 @@ export type friend_requestsUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
   users_friend_requests_from_user_idTousers?: Prisma.usersUpdateOneRequiredWithoutFriend_requests_friend_requests_from_user_idTousersNestedInput
   users_friend_requests_to_user_idTousers?: Prisma.usersUpdateOneRequiredWithoutFriend_requests_friend_requests_to_user_idTousersNestedInput
 }
@@ -294,6 +324,8 @@ export type friend_requestsUncheckedUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type friend_requestsCreateManyInput = {
@@ -304,6 +336,8 @@ export type friend_requestsCreateManyInput = {
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
 export type friend_requestsUpdateManyMutationInput = {
@@ -312,6 +346,8 @@ export type friend_requestsUpdateManyMutationInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type friend_requestsUncheckedUpdateManyInput = {
@@ -322,6 +358,8 @@ export type friend_requestsUncheckedUpdateManyInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type Friend_requestsListRelationFilter = {
@@ -347,6 +385,8 @@ export type friend_requestsCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   responded_at?: Prisma.SortOrder
+  archived_by_from_user?: Prisma.SortOrder
+  archived_by_to_user?: Prisma.SortOrder
 }
 
 export type friend_requestsMaxOrderByAggregateInput = {
@@ -357,6 +397,8 @@ export type friend_requestsMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   responded_at?: Prisma.SortOrder
+  archived_by_from_user?: Prisma.SortOrder
+  archived_by_to_user?: Prisma.SortOrder
 }
 
 export type friend_requestsMinOrderByAggregateInput = {
@@ -367,6 +409,8 @@ export type friend_requestsMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   responded_at?: Prisma.SortOrder
+  archived_by_from_user?: Prisma.SortOrder
+  archived_by_to_user?: Prisma.SortOrder
 }
 
 export type friend_requestsCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput = {
@@ -459,6 +503,8 @@ export type friend_requestsCreateWithoutUsers_friend_requests_from_user_idTouser
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
   users_friend_requests_to_user_idTousers: Prisma.usersCreateNestedOneWithoutFriend_requests_friend_requests_to_user_idTousersInput
 }
 
@@ -469,6 +515,8 @@ export type friend_requestsUncheckedCreateWithoutUsers_friend_requests_from_user
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
 export type friend_requestsCreateOrConnectWithoutUsers_friend_requests_from_user_idTousersInput = {
@@ -487,6 +535,8 @@ export type friend_requestsCreateWithoutUsers_friend_requests_to_user_idTousersI
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
   users_friend_requests_from_user_idTousers: Prisma.usersCreateNestedOneWithoutFriend_requests_friend_requests_from_user_idTousersInput
 }
 
@@ -497,6 +547,8 @@ export type friend_requestsUncheckedCreateWithoutUsers_friend_requests_to_user_i
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
 export type friend_requestsCreateOrConnectWithoutUsers_friend_requests_to_user_idTousersInput = {
@@ -536,6 +588,8 @@ export type friend_requestsScalarWhereInput = {
   status?: Prisma.StringNullableFilter<"friend_requests"> | string | null
   created_at?: Prisma.DateTimeFilter<"friend_requests"> | Date | string
   responded_at?: Prisma.DateTimeNullableFilter<"friend_requests"> | Date | string | null
+  archived_by_from_user?: Prisma.BoolFilter<"friend_requests"> | boolean
+  archived_by_to_user?: Prisma.BoolFilter<"friend_requests"> | boolean
 }
 
 export type friend_requestsUpsertWithWhereUniqueWithoutUsers_friend_requests_to_user_idTousersInput = {
@@ -561,6 +615,8 @@ export type friend_requestsCreateManyUsers_friend_requests_from_user_idTousersIn
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
 export type friend_requestsCreateManyUsers_friend_requests_to_user_idTousersInput = {
@@ -570,6 +626,8 @@ export type friend_requestsCreateManyUsers_friend_requests_to_user_idTousersInpu
   status?: string | null
   created_at?: Date | string
   responded_at?: Date | string | null
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
 export type friend_requestsUpdateWithoutUsers_friend_requests_from_user_idTousersInput = {
@@ -578,6 +636,8 @@ export type friend_requestsUpdateWithoutUsers_friend_requests_from_user_idTouser
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
   users_friend_requests_to_user_idTousers?: Prisma.usersUpdateOneRequiredWithoutFriend_requests_friend_requests_to_user_idTousersNestedInput
 }
 
@@ -588,6 +648,8 @@ export type friend_requestsUncheckedUpdateWithoutUsers_friend_requests_from_user
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_user_idTousersInput = {
@@ -597,6 +659,8 @@ export type friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type friend_requestsUpdateWithoutUsers_friend_requests_to_user_idTousersInput = {
@@ -605,6 +669,8 @@ export type friend_requestsUpdateWithoutUsers_friend_requests_to_user_idTousersI
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
   users_friend_requests_from_user_idTousers?: Prisma.usersUpdateOneRequiredWithoutFriend_requests_friend_requests_from_user_idTousersNestedInput
 }
 
@@ -615,6 +681,8 @@ export type friend_requestsUncheckedUpdateWithoutUsers_friend_requests_to_user_i
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_user_idTousersInput = {
@@ -624,6 +692,8 @@ export type friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_us
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by_from_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archived_by_to_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -636,6 +706,8 @@ export type friend_requestsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   status?: boolean
   created_at?: boolean
   responded_at?: boolean
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
   users_friend_requests_from_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   users_friend_requests_to_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["friend_requests"]>
@@ -648,6 +720,8 @@ export type friend_requestsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   status?: boolean
   created_at?: boolean
   responded_at?: boolean
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
   users_friend_requests_from_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   users_friend_requests_to_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["friend_requests"]>
@@ -660,6 +734,8 @@ export type friend_requestsSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   status?: boolean
   created_at?: boolean
   responded_at?: boolean
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
   users_friend_requests_from_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   users_friend_requests_to_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["friend_requests"]>
@@ -672,9 +748,11 @@ export type friend_requestsSelectScalar = {
   status?: boolean
   created_at?: boolean
   responded_at?: boolean
+  archived_by_from_user?: boolean
+  archived_by_to_user?: boolean
 }
 
-export type friend_requestsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"request_id" | "from_user_id" | "to_user_id" | "message" | "status" | "created_at" | "responded_at", ExtArgs["result"]["friend_requests"]>
+export type friend_requestsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"request_id" | "from_user_id" | "to_user_id" | "message" | "status" | "created_at" | "responded_at" | "archived_by_from_user" | "archived_by_to_user", ExtArgs["result"]["friend_requests"]>
 export type friend_requestsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users_friend_requests_from_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   users_friend_requests_to_user_idTousers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -702,6 +780,8 @@ export type $friend_requestsPayload<ExtArgs extends runtime.Types.Extensions.Int
     status: string | null
     created_at: Date
     responded_at: Date | null
+    archived_by_from_user: boolean
+    archived_by_to_user: boolean
   }, ExtArgs["result"]["friend_requests"]>
   composites: {}
 }
@@ -1134,6 +1214,8 @@ export interface friend_requestsFieldRefs {
   readonly status: Prisma.FieldRef<"friend_requests", 'String'>
   readonly created_at: Prisma.FieldRef<"friend_requests", 'DateTime'>
   readonly responded_at: Prisma.FieldRef<"friend_requests", 'DateTime'>
+  readonly archived_by_from_user: Prisma.FieldRef<"friend_requests", 'Boolean'>
+  readonly archived_by_to_user: Prisma.FieldRef<"friend_requests", 'Boolean'>
 }
     
 

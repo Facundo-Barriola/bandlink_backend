@@ -736,7 +736,9 @@ export const Friend_requestsScalarFieldEnum = {
   message: 'message',
   status: 'status',
   created_at: 'created_at',
-  responded_at: 'responded_at'
+  responded_at: 'responded_at',
+  archived_by_from_user: 'archived_by_from_user',
+  archived_by_to_user: 'archived_by_to_user'
 } as const
 
 export type Friend_requestsScalarFieldEnum = (typeof Friend_requestsScalarFieldEnum)[keyof typeof Friend_requestsScalarFieldEnum]
@@ -770,9 +772,9 @@ export const Rehearsal_roomsScalarFieldEnum = {
   capacity: 'capacity',
   base_hourly_price: 'base_hourly_price',
   min_booking_minutes: 'min_booking_minutes',
-  is_active: 'is_active',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  is_active: 'is_active'
 } as const
 
 export type Rehearsal_roomsScalarFieldEnum = (typeof Rehearsal_roomsScalarFieldEnum)[keyof typeof Rehearsal_roomsScalarFieldEnum]

@@ -206,11 +206,11 @@ export type studiosWhereInput = {
   phone?: Prisma.StringNullableFilter<"studios"> | string | null
   is_active?: Prisma.BoolNullableFilter<"studios"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"studios"> | Date | string
+  studio_media?: Prisma.Studio_mediaListRelationFilter
   studio_reviews?: Prisma.Studio_reviewsListRelationFilter
   rehearsal_rooms?: Prisma.Rehearsal_roomsListRelationFilter
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   places?: Prisma.XOR<Prisma.PlacesNullableScalarRelationFilter, Prisma.placesWhereInput> | null
-  studio_media?: Prisma.Studio_mediaListRelationFilter
 }
 
 export type studiosOrderByWithRelationInput = {
@@ -222,11 +222,11 @@ export type studiosOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  studio_media?: Prisma.studio_mediaOrderByRelationAggregateInput
   studio_reviews?: Prisma.studio_reviewsOrderByRelationAggregateInput
   rehearsal_rooms?: Prisma.rehearsal_roomsOrderByRelationAggregateInput
   users?: Prisma.usersOrderByWithRelationInput
   places?: Prisma.placesOrderByWithRelationInput
-  studio_media?: Prisma.studio_mediaOrderByRelationAggregateInput
 }
 
 export type studiosWhereUniqueInput = Prisma.AtLeast<{
@@ -241,11 +241,11 @@ export type studiosWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"studios"> | string | null
   is_active?: Prisma.BoolNullableFilter<"studios"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"studios"> | Date | string
+  studio_media?: Prisma.Studio_mediaListRelationFilter
   studio_reviews?: Prisma.Studio_reviewsListRelationFilter
   rehearsal_rooms?: Prisma.Rehearsal_roomsListRelationFilter
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   places?: Prisma.XOR<Prisma.PlacesNullableScalarRelationFilter, Prisma.placesWhereInput> | null
-  studio_media?: Prisma.Studio_mediaListRelationFilter
 }, "studio_id">
 
 export type studiosOrderByWithAggregationInput = {
@@ -283,11 +283,11 @@ export type studiosCreateInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsCreateNestedManyWithoutStudiosInput
   users: Prisma.usersCreateNestedOneWithoutStudiosInput
   places?: Prisma.placesCreateNestedOneWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosUncheckedCreateInput = {
@@ -299,9 +299,9 @@ export type studiosUncheckedCreateInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedCreateNestedManyWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosUpdateInput = {
@@ -311,11 +311,11 @@ export type studiosUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateManyWithoutStudiosNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutStudiosNestedInput
   places?: Prisma.placesUpdateOneWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateInput = {
@@ -327,9 +327,9 @@ export type studiosUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedUpdateManyWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosCreateManyInput = {
@@ -544,10 +544,10 @@ export type studiosCreateWithoutUsersInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsCreateNestedManyWithoutStudiosInput
   places?: Prisma.placesCreateNestedOneWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosUncheckedCreateWithoutUsersInput = {
@@ -558,9 +558,9 @@ export type studiosUncheckedCreateWithoutUsersInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedCreateNestedManyWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosCreateOrConnectWithoutUsersInput = {
@@ -610,10 +610,10 @@ export type studiosCreateWithoutPlacesInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsCreateNestedManyWithoutStudiosInput
   users: Prisma.usersCreateNestedOneWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosUncheckedCreateWithoutPlacesInput = {
@@ -624,9 +624,9 @@ export type studiosUncheckedCreateWithoutPlacesInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedCreateNestedManyWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosCreateOrConnectWithoutPlacesInput = {
@@ -662,10 +662,10 @@ export type studiosCreateWithoutStudio_reviewsInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
   rehearsal_rooms?: Prisma.rehearsal_roomsCreateNestedManyWithoutStudiosInput
   users: Prisma.usersCreateNestedOneWithoutStudiosInput
   places?: Prisma.placesCreateNestedOneWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosUncheckedCreateWithoutStudio_reviewsInput = {
@@ -677,8 +677,8 @@ export type studiosUncheckedCreateWithoutStudio_reviewsInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
-  rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedCreateNestedManyWithoutStudiosInput
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
+  rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosCreateOrConnectWithoutStudio_reviewsInput = {
@@ -704,10 +704,10 @@ export type studiosUpdateWithoutStudio_reviewsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateManyWithoutStudiosNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutStudiosNestedInput
   places?: Prisma.placesUpdateOneWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateWithoutStudio_reviewsInput = {
@@ -719,8 +719,8 @@ export type studiosUncheckedUpdateWithoutStudio_reviewsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedUpdateManyWithoutStudiosNestedInput
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
+  rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosCreateWithoutRehearsal_roomsInput = {
@@ -730,10 +730,10 @@ export type studiosCreateWithoutRehearsal_roomsInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
   studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutStudiosInput
   users: Prisma.usersCreateNestedOneWithoutStudiosInput
   places?: Prisma.placesCreateNestedOneWithoutStudiosInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosUncheckedCreateWithoutRehearsal_roomsInput = {
@@ -745,8 +745,8 @@ export type studiosUncheckedCreateWithoutRehearsal_roomsInput = {
   phone?: string | null
   is_active?: boolean | null
   created_at?: Date | string
-  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutStudiosInput
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutStudiosInput
 }
 
 export type studiosCreateOrConnectWithoutRehearsal_roomsInput = {
@@ -772,10 +772,10 @@ export type studiosUpdateWithoutRehearsal_roomsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutStudiosNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutStudiosNestedInput
   places?: Prisma.placesUpdateOneWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateWithoutRehearsal_roomsInput = {
@@ -787,8 +787,8 @@ export type studiosUncheckedUpdateWithoutRehearsal_roomsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutStudiosNestedInput
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosCreateWithoutStudio_mediaInput = {
@@ -876,10 +876,10 @@ export type studiosUpdateWithoutUsersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateManyWithoutStudiosNestedInput
   places?: Prisma.placesUpdateOneWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateWithoutUsersInput = {
@@ -890,9 +890,9 @@ export type studiosUncheckedUpdateWithoutUsersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedUpdateManyWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateManyWithoutUsersInput = {
@@ -922,10 +922,10 @@ export type studiosUpdateWithoutPlacesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateManyWithoutStudiosNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateWithoutPlacesInput = {
@@ -936,9 +936,9 @@ export type studiosUncheckedUpdateWithoutPlacesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
   studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutStudiosNestedInput
   rehearsal_rooms?: Prisma.rehearsal_roomsUncheckedUpdateManyWithoutStudiosNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
 }
 
 export type studiosUncheckedUpdateManyWithoutPlacesInput = {
@@ -957,15 +957,15 @@ export type studiosUncheckedUpdateManyWithoutPlacesInput = {
  */
 
 export type StudiosCountOutputType = {
+  studio_media: number
   studio_reviews: number
   rehearsal_rooms: number
-  studio_media: number
 }
 
 export type StudiosCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  studio_media?: boolean | StudiosCountOutputTypeCountStudio_mediaArgs
   studio_reviews?: boolean | StudiosCountOutputTypeCountStudio_reviewsArgs
   rehearsal_rooms?: boolean | StudiosCountOutputTypeCountRehearsal_roomsArgs
-  studio_media?: boolean | StudiosCountOutputTypeCountStudio_mediaArgs
 }
 
 /**
@@ -976,6 +976,13 @@ export type StudiosCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the StudiosCountOutputType
    */
   select?: Prisma.StudiosCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StudiosCountOutputType without action
+ */
+export type StudiosCountOutputTypeCountStudio_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.studio_mediaWhereInput
 }
 
 /**
@@ -992,13 +999,6 @@ export type StudiosCountOutputTypeCountRehearsal_roomsArgs<ExtArgs extends runti
   where?: Prisma.rehearsal_roomsWhereInput
 }
 
-/**
- * StudiosCountOutputType without action
- */
-export type StudiosCountOutputTypeCountStudio_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.studio_mediaWhereInput
-}
-
 
 export type studiosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   studio_id?: boolean
@@ -1009,11 +1009,11 @@ export type studiosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   phone?: boolean
   is_active?: boolean
   created_at?: boolean
+  studio_media?: boolean | Prisma.studios$studio_mediaArgs<ExtArgs>
   studio_reviews?: boolean | Prisma.studios$studio_reviewsArgs<ExtArgs>
   rehearsal_rooms?: boolean | Prisma.studios$rehearsal_roomsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   places?: boolean | Prisma.studios$placesArgs<ExtArgs>
-  studio_media?: boolean | Prisma.studios$studio_mediaArgs<ExtArgs>
   _count?: boolean | Prisma.StudiosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studios"]>
 
@@ -1056,11 +1056,11 @@ export type studiosSelectScalar = {
 
 export type studiosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"studio_id" | "owner_user_id" | "name" | "description" | "place_id" | "phone" | "is_active" | "created_at", ExtArgs["result"]["studios"]>
 export type studiosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  studio_media?: boolean | Prisma.studios$studio_mediaArgs<ExtArgs>
   studio_reviews?: boolean | Prisma.studios$studio_reviewsArgs<ExtArgs>
   rehearsal_rooms?: boolean | Prisma.studios$rehearsal_roomsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   places?: boolean | Prisma.studios$placesArgs<ExtArgs>
-  studio_media?: boolean | Prisma.studios$studio_mediaArgs<ExtArgs>
   _count?: boolean | Prisma.StudiosCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type studiosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1075,11 +1075,11 @@ export type studiosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $studiosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "studios"
   objects: {
+    studio_media: Prisma.$studio_mediaPayload<ExtArgs>[]
     studio_reviews: Prisma.$studio_reviewsPayload<ExtArgs>[]
     rehearsal_rooms: Prisma.$rehearsal_roomsPayload<ExtArgs>[]
     users: Prisma.$usersPayload<ExtArgs>
     places: Prisma.$placesPayload<ExtArgs> | null
-    studio_media: Prisma.$studio_mediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     studio_id: string
@@ -1484,11 +1484,11 @@ readonly fields: studiosFieldRefs;
  */
 export interface Prisma__studiosClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  studio_media<T extends Prisma.studios$studio_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studios$studio_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studio_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studio_reviews<T extends Prisma.studios$studio_reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studios$studio_reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studio_reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rehearsal_rooms<T extends Prisma.studios$rehearsal_roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studios$rehearsal_roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$rehearsal_roomsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   places<T extends Prisma.studios$placesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studios$placesArgs<ExtArgs>>): Prisma.Prisma__placesClient<runtime.Types.Result.GetResult<Prisma.$placesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  studio_media<T extends Prisma.studios$studio_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studios$studio_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studio_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1922,6 +1922,30 @@ export type studiosDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * studios.studio_media
+ */
+export type studios$studio_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the studio_media
+   */
+  select?: Prisma.studio_mediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the studio_media
+   */
+  omit?: Prisma.studio_mediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.studio_mediaInclude<ExtArgs> | null
+  where?: Prisma.studio_mediaWhereInput
+  orderBy?: Prisma.studio_mediaOrderByWithRelationInput | Prisma.studio_mediaOrderByWithRelationInput[]
+  cursor?: Prisma.studio_mediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Studio_mediaScalarFieldEnum | Prisma.Studio_mediaScalarFieldEnum[]
+}
+
+/**
  * studios.studio_reviews
  */
 export type studios$studio_reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1986,30 +2010,6 @@ export type studios$placesArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.placesInclude<ExtArgs> | null
   where?: Prisma.placesWhereInput
-}
-
-/**
- * studios.studio_media
- */
-export type studios$studio_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the studio_media
-   */
-  select?: Prisma.studio_mediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the studio_media
-   */
-  omit?: Prisma.studio_mediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.studio_mediaInclude<ExtArgs> | null
-  where?: Prisma.studio_mediaWhereInput
-  orderBy?: Prisma.studio_mediaOrderByWithRelationInput | Prisma.studio_mediaOrderByWithRelationInput[]
-  cursor?: Prisma.studio_mediaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.Studio_mediaScalarFieldEnum | Prisma.Studio_mediaScalarFieldEnum[]
 }
 
 /**

@@ -14,7 +14,9 @@ import { BandsModule } from './bands/bands.module';
 import { SocialModule } from './social/social.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { GeoModule } from './geo/geo.module';
-
+import { ReviewsModule } from './reviews/reviews.module';
+import { DiscoveryModule } from './discovery/discovery.module';
+import {RemindersModule} from './reminders/reminders.module';
 @Module({
   imports: [
     PrismaModule, 
@@ -29,7 +31,10 @@ import { GeoModule } from './geo/geo.module';
     BandsModule, 
     SocialModule, 
     NotificationsModule,
-    GeoModule
+    GeoModule,
+    ReviewsModule,
+    DiscoveryModule,
+    RemindersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

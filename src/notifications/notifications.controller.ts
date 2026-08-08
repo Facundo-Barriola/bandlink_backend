@@ -5,15 +5,18 @@ import {
   Param,
   Patch,
   Req,
-  UseGuards,
+  UseGuards, Post,
+  Body,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { Request } from 'express';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { NotificationsService } from './notifications.service';
+import { RegisterPushDTO } from './dto/register-push.dto';
 
 @Controller('notifications')
 export class NotificationsController {
-  constructor(private readonly notificationsService: NotificationsService) {}
+  constructor(private readonly notificationsService: NotificationsService) { }
 
   @Get()
   @UseGuards(JwtAuthGuard)
@@ -40,5 +43,21 @@ export class NotificationsController {
     @Param('notificationId') notificationId: string,
   ) {
     return this.notificationsService.markAsRead(req.user.userId, notificationId);
+  }
+
+  @Post('push/register')
+  registerPushToken(
+    @Req() req: Request & { user: any },
+    @Body() dto: RegisterPushDTO,
+  ) {
+    return this.notificationsService.registerPushToken(req.user.userId, dto);
+  }
+
+  @Delete('push/:deviceId')
+  unregisterPushToken(
+    @Req() req: Request & { user: any },
+    @Param('deviceId', ParseUUIDPipe) deviceId: string,
+  ) {
+    return this.notificationsService.unregisterPushToken(req.user.userId, deviceId);
   }
 }

@@ -46,9 +46,9 @@ export type Rehearsal_roomsMinAggregateOutputType = {
   capacity: number | null
   base_hourly_price: runtime.Decimal | null
   min_booking_minutes: number | null
-  is_active: boolean | null
   created_at: Date | null
   updated_at: Date | null
+  is_active: boolean | null
 }
 
 export type Rehearsal_roomsMaxAggregateOutputType = {
@@ -59,9 +59,9 @@ export type Rehearsal_roomsMaxAggregateOutputType = {
   capacity: number | null
   base_hourly_price: runtime.Decimal | null
   min_booking_minutes: number | null
-  is_active: boolean | null
   created_at: Date | null
   updated_at: Date | null
+  is_active: boolean | null
 }
 
 export type Rehearsal_roomsCountAggregateOutputType = {
@@ -72,9 +72,9 @@ export type Rehearsal_roomsCountAggregateOutputType = {
   capacity: number
   base_hourly_price: number
   min_booking_minutes: number
-  is_active: number
   created_at: number
   updated_at: number
+  is_active: number
   _all: number
 }
 
@@ -99,9 +99,9 @@ export type Rehearsal_roomsMinAggregateInputType = {
   capacity?: true
   base_hourly_price?: true
   min_booking_minutes?: true
-  is_active?: true
   created_at?: true
   updated_at?: true
+  is_active?: true
 }
 
 export type Rehearsal_roomsMaxAggregateInputType = {
@@ -112,9 +112,9 @@ export type Rehearsal_roomsMaxAggregateInputType = {
   capacity?: true
   base_hourly_price?: true
   min_booking_minutes?: true
-  is_active?: true
   created_at?: true
   updated_at?: true
+  is_active?: true
 }
 
 export type Rehearsal_roomsCountAggregateInputType = {
@@ -125,9 +125,9 @@ export type Rehearsal_roomsCountAggregateInputType = {
   capacity?: true
   base_hourly_price?: true
   min_booking_minutes?: true
-  is_active?: true
   created_at?: true
   updated_at?: true
+  is_active?: true
   _all?: true
 }
 
@@ -225,9 +225,9 @@ export type Rehearsal_roomsGroupByOutputType = {
   capacity: number | null
   base_hourly_price: runtime.Decimal | null
   min_booking_minutes: number | null
-  is_active: boolean | null
   created_at: Date
   updated_at: Date | null
+  is_active: boolean | null
   _count: Rehearsal_roomsCountAggregateOutputType | null
   _avg: Rehearsal_roomsAvgAggregateOutputType | null
   _sum: Rehearsal_roomsSumAggregateOutputType | null
@@ -261,15 +261,15 @@ export type rehearsal_roomsWhereInput = {
   capacity?: Prisma.IntNullableFilter<"rehearsal_rooms"> | number | null
   base_hourly_price?: Prisma.DecimalNullableFilter<"rehearsal_rooms"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.IntNullableFilter<"rehearsal_rooms"> | number | null
-  is_active?: Prisma.BoolNullableFilter<"rehearsal_rooms"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"rehearsal_rooms"> | Date | string
   updated_at?: Prisma.DateTimeNullableFilter<"rehearsal_rooms"> | Date | string | null
+  is_active?: Prisma.BoolNullableFilter<"rehearsal_rooms"> | boolean | null
   bookings?: Prisma.BookingsListRelationFilter
+  room_media?: Prisma.Room_mediaListRelationFilter
   studios?: Prisma.XOR<Prisma.StudiosScalarRelationFilter, Prisma.studiosWhereInput>
   room_availability_rules?: Prisma.Room_availability_rulesListRelationFilter
   room_blocks?: Prisma.Room_blocksListRelationFilter
   room_equipment?: Prisma.Room_equipmentListRelationFilter
-  room_media?: Prisma.Room_mediaListRelationFilter
 }
 
 export type rehearsal_roomsOrderByWithRelationInput = {
@@ -280,15 +280,15 @@ export type rehearsal_roomsOrderByWithRelationInput = {
   capacity?: Prisma.SortOrderInput | Prisma.SortOrder
   base_hourly_price?: Prisma.SortOrderInput | Prisma.SortOrder
   min_booking_minutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   bookings?: Prisma.bookingsOrderByRelationAggregateInput
+  room_media?: Prisma.room_mediaOrderByRelationAggregateInput
   studios?: Prisma.studiosOrderByWithRelationInput
   room_availability_rules?: Prisma.room_availability_rulesOrderByRelationAggregateInput
   room_blocks?: Prisma.room_blocksOrderByRelationAggregateInput
   room_equipment?: Prisma.room_equipmentOrderByRelationAggregateInput
-  room_media?: Prisma.room_mediaOrderByRelationAggregateInput
 }
 
 export type rehearsal_roomsWhereUniqueInput = Prisma.AtLeast<{
@@ -302,15 +302,15 @@ export type rehearsal_roomsWhereUniqueInput = Prisma.AtLeast<{
   capacity?: Prisma.IntNullableFilter<"rehearsal_rooms"> | number | null
   base_hourly_price?: Prisma.DecimalNullableFilter<"rehearsal_rooms"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.IntNullableFilter<"rehearsal_rooms"> | number | null
-  is_active?: Prisma.BoolNullableFilter<"rehearsal_rooms"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"rehearsal_rooms"> | Date | string
   updated_at?: Prisma.DateTimeNullableFilter<"rehearsal_rooms"> | Date | string | null
+  is_active?: Prisma.BoolNullableFilter<"rehearsal_rooms"> | boolean | null
   bookings?: Prisma.BookingsListRelationFilter
+  room_media?: Prisma.Room_mediaListRelationFilter
   studios?: Prisma.XOR<Prisma.StudiosScalarRelationFilter, Prisma.studiosWhereInput>
   room_availability_rules?: Prisma.Room_availability_rulesListRelationFilter
   room_blocks?: Prisma.Room_blocksListRelationFilter
   room_equipment?: Prisma.Room_equipmentListRelationFilter
-  room_media?: Prisma.Room_mediaListRelationFilter
 }, "room_id">
 
 export type rehearsal_roomsOrderByWithAggregationInput = {
@@ -321,9 +321,9 @@ export type rehearsal_roomsOrderByWithAggregationInput = {
   capacity?: Prisma.SortOrderInput | Prisma.SortOrder
   base_hourly_price?: Prisma.SortOrderInput | Prisma.SortOrder
   min_booking_minutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.rehearsal_roomsCountOrderByAggregateInput
   _avg?: Prisma.rehearsal_roomsAvgOrderByAggregateInput
   _max?: Prisma.rehearsal_roomsMaxOrderByAggregateInput
@@ -342,9 +342,9 @@ export type rehearsal_roomsScalarWhereWithAggregatesInput = {
   capacity?: Prisma.IntNullableWithAggregatesFilter<"rehearsal_rooms"> | number | null
   base_hourly_price?: Prisma.DecimalNullableWithAggregatesFilter<"rehearsal_rooms"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.IntNullableWithAggregatesFilter<"rehearsal_rooms"> | number | null
-  is_active?: Prisma.BoolNullableWithAggregatesFilter<"rehearsal_rooms"> | boolean | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"rehearsal_rooms"> | Date | string
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"rehearsal_rooms"> | Date | string | null
+  is_active?: Prisma.BoolNullableWithAggregatesFilter<"rehearsal_rooms"> | boolean | null
 }
 
 export type rehearsal_roomsCreateInput = {
@@ -354,15 +354,15 @@ export type rehearsal_roomsCreateInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateInput = {
@@ -373,14 +373,14 @@ export type rehearsal_roomsUncheckedCreateInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUpdateInput = {
@@ -390,15 +390,15 @@ export type rehearsal_roomsUpdateInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateInput = {
@@ -409,14 +409,14 @@ export type rehearsal_roomsUncheckedUpdateInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateManyInput = {
@@ -427,9 +427,9 @@ export type rehearsal_roomsCreateManyInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
 }
 
 export type rehearsal_roomsUpdateManyMutationInput = {
@@ -439,9 +439,9 @@ export type rehearsal_roomsUpdateManyMutationInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
 }
 
 export type rehearsal_roomsUncheckedUpdateManyInput = {
@@ -452,9 +452,9 @@ export type rehearsal_roomsUncheckedUpdateManyInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
 }
 
 export type Rehearsal_roomsScalarRelationFilter = {
@@ -470,9 +470,9 @@ export type rehearsal_roomsCountOrderByAggregateInput = {
   capacity?: Prisma.SortOrder
   base_hourly_price?: Prisma.SortOrder
   min_booking_minutes?: Prisma.SortOrder
-  is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
 }
 
 export type rehearsal_roomsAvgOrderByAggregateInput = {
@@ -489,9 +489,9 @@ export type rehearsal_roomsMaxOrderByAggregateInput = {
   capacity?: Prisma.SortOrder
   base_hourly_price?: Prisma.SortOrder
   min_booking_minutes?: Prisma.SortOrder
-  is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
 }
 
 export type rehearsal_roomsMinOrderByAggregateInput = {
@@ -502,9 +502,9 @@ export type rehearsal_roomsMinOrderByAggregateInput = {
   capacity?: Prisma.SortOrder
   base_hourly_price?: Prisma.SortOrder
   min_booking_minutes?: Prisma.SortOrder
-  is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
 }
 
 export type rehearsal_roomsSumOrderByAggregateInput = {
@@ -642,14 +642,14 @@ export type rehearsal_roomsCreateWithoutBookingsInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutBookingsInput = {
@@ -660,13 +660,13 @@ export type rehearsal_roomsUncheckedCreateWithoutBookingsInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutBookingsInput = {
@@ -692,14 +692,14 @@ export type rehearsal_roomsUpdateWithoutBookingsInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutBookingsInput = {
@@ -710,13 +710,13 @@ export type rehearsal_roomsUncheckedUpdateWithoutBookingsInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutRoom_availability_rulesInput = {
@@ -726,14 +726,14 @@ export type rehearsal_roomsCreateWithoutRoom_availability_rulesInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_availability_rulesInput = {
@@ -744,13 +744,13 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_availability_rulesInput = 
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_availability_rulesInput = {
@@ -776,14 +776,14 @@ export type rehearsal_roomsUpdateWithoutRoom_availability_rulesInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_availability_rulesInput = {
@@ -794,13 +794,13 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_availability_rulesInput = 
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutRoom_blocksInput = {
@@ -810,14 +810,14 @@ export type rehearsal_roomsCreateWithoutRoom_blocksInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_blocksInput = {
@@ -828,13 +828,13 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_blocksInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_blocksInput = {
@@ -860,14 +860,14 @@ export type rehearsal_roomsUpdateWithoutRoom_blocksInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_blocksInput = {
@@ -878,13 +878,13 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_blocksInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutRoom_equipmentInput = {
@@ -894,14 +894,14 @@ export type rehearsal_roomsCreateWithoutRoom_equipmentInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_equipmentInput = {
@@ -912,13 +912,13 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_equipmentInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_equipmentInput = {
@@ -944,14 +944,14 @@ export type rehearsal_roomsUpdateWithoutRoom_equipmentInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_equipmentInput = {
@@ -962,13 +962,13 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_equipmentInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutStudiosInput = {
@@ -978,14 +978,14 @@ export type rehearsal_roomsCreateWithoutStudiosInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutStudiosInput = {
@@ -995,14 +995,14 @@ export type rehearsal_roomsUncheckedCreateWithoutStudiosInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutStudiosInput = {
@@ -1042,9 +1042,9 @@ export type rehearsal_roomsScalarWhereInput = {
   capacity?: Prisma.IntNullableFilter<"rehearsal_rooms"> | number | null
   base_hourly_price?: Prisma.DecimalNullableFilter<"rehearsal_rooms"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.IntNullableFilter<"rehearsal_rooms"> | number | null
-  is_active?: Prisma.BoolNullableFilter<"rehearsal_rooms"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"rehearsal_rooms"> | Date | string
   updated_at?: Prisma.DateTimeNullableFilter<"rehearsal_rooms"> | Date | string | null
+  is_active?: Prisma.BoolNullableFilter<"rehearsal_rooms"> | boolean | null
 }
 
 export type rehearsal_roomsCreateWithoutRoom_mediaInput = {
@@ -1054,9 +1054,9 @@ export type rehearsal_roomsCreateWithoutRoom_mediaInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
@@ -1072,9 +1072,9 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_mediaInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
   bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
@@ -1104,9 +1104,9 @@ export type rehearsal_roomsUpdateWithoutRoom_mediaInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
@@ -1122,9 +1122,9 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_mediaInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
@@ -1138,9 +1138,9 @@ export type rehearsal_roomsCreateManyStudiosInput = {
   capacity?: number | null
   base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: number | null
-  is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  is_active?: boolean | null
 }
 
 export type rehearsal_roomsUpdateWithoutStudiosInput = {
@@ -1150,14 +1150,14 @@ export type rehearsal_roomsUpdateWithoutStudiosInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutStudiosInput = {
@@ -1167,14 +1167,14 @@ export type rehearsal_roomsUncheckedUpdateWithoutStudiosInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateManyWithoutStudiosInput = {
@@ -1184,9 +1184,9 @@ export type rehearsal_roomsUncheckedUpdateManyWithoutStudiosInput = {
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
 }
 
 
@@ -1196,18 +1196,18 @@ export type rehearsal_roomsUncheckedUpdateManyWithoutStudiosInput = {
 
 export type Rehearsal_roomsCountOutputType = {
   bookings: number
+  room_media: number
   room_availability_rules: number
   room_blocks: number
   room_equipment: number
-  room_media: number
 }
 
 export type Rehearsal_roomsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | Rehearsal_roomsCountOutputTypeCountBookingsArgs
+  room_media?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_mediaArgs
   room_availability_rules?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_availability_rulesArgs
   room_blocks?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_blocksArgs
   room_equipment?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_equipmentArgs
-  room_media?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_mediaArgs
 }
 
 /**
@@ -1225,6 +1225,13 @@ export type Rehearsal_roomsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Ty
  */
 export type Rehearsal_roomsCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.bookingsWhereInput
+}
+
+/**
+ * Rehearsal_roomsCountOutputType without action
+ */
+export type Rehearsal_roomsCountOutputTypeCountRoom_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.room_mediaWhereInput
 }
 
 /**
@@ -1248,13 +1255,6 @@ export type Rehearsal_roomsCountOutputTypeCountRoom_equipmentArgs<ExtArgs extend
   where?: Prisma.room_equipmentWhereInput
 }
 
-/**
- * Rehearsal_roomsCountOutputType without action
- */
-export type Rehearsal_roomsCountOutputTypeCountRoom_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.room_mediaWhereInput
-}
-
 
 export type rehearsal_roomsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   room_id?: boolean
@@ -1264,15 +1264,15 @@ export type rehearsal_roomsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   capacity?: boolean
   base_hourly_price?: boolean
   min_booking_minutes?: boolean
-  is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_active?: boolean
   bookings?: boolean | Prisma.rehearsal_rooms$bookingsArgs<ExtArgs>
+  room_media?: boolean | Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs>
   studios?: boolean | Prisma.studiosDefaultArgs<ExtArgs>
   room_availability_rules?: boolean | Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs>
   room_blocks?: boolean | Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs>
   room_equipment?: boolean | Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs>
-  room_media?: boolean | Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs>
   _count?: boolean | Prisma.Rehearsal_roomsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rehearsal_rooms"]>
 
@@ -1284,9 +1284,9 @@ export type rehearsal_roomsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   capacity?: boolean
   base_hourly_price?: boolean
   min_booking_minutes?: boolean
-  is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_active?: boolean
   studios?: boolean | Prisma.studiosDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rehearsal_rooms"]>
 
@@ -1298,9 +1298,9 @@ export type rehearsal_roomsSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   capacity?: boolean
   base_hourly_price?: boolean
   min_booking_minutes?: boolean
-  is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_active?: boolean
   studios?: boolean | Prisma.studiosDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rehearsal_rooms"]>
 
@@ -1312,19 +1312,19 @@ export type rehearsal_roomsSelectScalar = {
   capacity?: boolean
   base_hourly_price?: boolean
   min_booking_minutes?: boolean
-  is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_active?: boolean
 }
 
-export type rehearsal_roomsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"room_id" | "studio_id" | "name" | "description" | "capacity" | "base_hourly_price" | "min_booking_minutes" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["rehearsal_rooms"]>
+export type rehearsal_roomsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"room_id" | "studio_id" | "name" | "description" | "capacity" | "base_hourly_price" | "min_booking_minutes" | "created_at" | "updated_at" | "is_active", ExtArgs["result"]["rehearsal_rooms"]>
 export type rehearsal_roomsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | Prisma.rehearsal_rooms$bookingsArgs<ExtArgs>
+  room_media?: boolean | Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs>
   studios?: boolean | Prisma.studiosDefaultArgs<ExtArgs>
   room_availability_rules?: boolean | Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs>
   room_blocks?: boolean | Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs>
   room_equipment?: boolean | Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs>
-  room_media?: boolean | Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs>
   _count?: boolean | Prisma.Rehearsal_roomsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type rehearsal_roomsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1338,11 +1338,11 @@ export type $rehearsal_roomsPayload<ExtArgs extends runtime.Types.Extensions.Int
   name: "rehearsal_rooms"
   objects: {
     bookings: Prisma.$bookingsPayload<ExtArgs>[]
+    room_media: Prisma.$room_mediaPayload<ExtArgs>[]
     studios: Prisma.$studiosPayload<ExtArgs>
     room_availability_rules: Prisma.$room_availability_rulesPayload<ExtArgs>[]
     room_blocks: Prisma.$room_blocksPayload<ExtArgs>[]
     room_equipment: Prisma.$room_equipmentPayload<ExtArgs>[]
-    room_media: Prisma.$room_mediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     room_id: string
@@ -1352,9 +1352,9 @@ export type $rehearsal_roomsPayload<ExtArgs extends runtime.Types.Extensions.Int
     capacity: number | null
     base_hourly_price: runtime.Decimal | null
     min_booking_minutes: number | null
-    is_active: boolean | null
     created_at: Date
     updated_at: Date | null
+    is_active: boolean | null
   }, ExtArgs["result"]["rehearsal_rooms"]>
   composites: {}
 }
@@ -1750,11 +1750,11 @@ readonly fields: rehearsal_roomsFieldRefs;
 export interface Prisma__rehearsal_roomsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   bookings<T extends Prisma.rehearsal_rooms$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$bookingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  room_media<T extends Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studios<T extends Prisma.studiosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studiosDefaultArgs<ExtArgs>>): Prisma.Prisma__studiosClient<runtime.Types.Result.GetResult<Prisma.$studiosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   room_availability_rules<T extends Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_availability_rulesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   room_blocks<T extends Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_blocksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   room_equipment<T extends Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_equipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  room_media<T extends Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1791,9 +1791,9 @@ export interface rehearsal_roomsFieldRefs {
   readonly capacity: Prisma.FieldRef<"rehearsal_rooms", 'Int'>
   readonly base_hourly_price: Prisma.FieldRef<"rehearsal_rooms", 'Decimal'>
   readonly min_booking_minutes: Prisma.FieldRef<"rehearsal_rooms", 'Int'>
-  readonly is_active: Prisma.FieldRef<"rehearsal_rooms", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"rehearsal_rooms", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"rehearsal_rooms", 'DateTime'>
+  readonly is_active: Prisma.FieldRef<"rehearsal_rooms", 'Boolean'>
 }
     
 
@@ -2214,6 +2214,30 @@ export type rehearsal_rooms$bookingsArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * rehearsal_rooms.room_media
+ */
+export type rehearsal_rooms$room_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the room_media
+   */
+  select?: Prisma.room_mediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the room_media
+   */
+  omit?: Prisma.room_mediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.room_mediaInclude<ExtArgs> | null
+  where?: Prisma.room_mediaWhereInput
+  orderBy?: Prisma.room_mediaOrderByWithRelationInput | Prisma.room_mediaOrderByWithRelationInput[]
+  cursor?: Prisma.room_mediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Room_mediaScalarFieldEnum | Prisma.Room_mediaScalarFieldEnum[]
+}
+
+/**
  * rehearsal_rooms.room_availability_rules
  */
 export type rehearsal_rooms$room_availability_rulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2283,30 +2307,6 @@ export type rehearsal_rooms$room_equipmentArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.Room_equipmentScalarFieldEnum | Prisma.Room_equipmentScalarFieldEnum[]
-}
-
-/**
- * rehearsal_rooms.room_media
- */
-export type rehearsal_rooms$room_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the room_media
-   */
-  select?: Prisma.room_mediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the room_media
-   */
-  omit?: Prisma.room_mediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.room_mediaInclude<ExtArgs> | null
-  where?: Prisma.room_mediaWhereInput
-  orderBy?: Prisma.room_mediaOrderByWithRelationInput | Prisma.room_mediaOrderByWithRelationInput[]
-  cursor?: Prisma.room_mediaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.Room_mediaScalarFieldEnum | Prisma.Room_mediaScalarFieldEnum[]
 }
 
 /**

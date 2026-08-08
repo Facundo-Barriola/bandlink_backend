@@ -60,7 +60,11 @@ export class AuthService {
         display_name: true,
         password_hash: true,
         is_active: true,
-        email_verified: true
+        email_verified: true,
+        user_roles: {
+          select: { role: true },
+          take: 1,
+        }
       }
     });
     if (!user) {
@@ -112,6 +116,7 @@ export class AuthService {
         username: user.username,
         displayName: user.display_name,
         emailVerified: user.email_verified,
+        role: (user.user_roles[0]?.role ?? null) as 'musician' | 'studio' | null,
       }
     };
   }

@@ -60,22 +60,31 @@ export class GeoService {
     return { message: 'Dejaste de compartir tu ubicación' };
   }
 
-  async searchNearby(dto: NearbySearchDTO) {
+async searchNearby(dto: NearbySearchDTO) {
     const radiusMeters = dto.radius_km * 1000;
+    const type = dto.type ?? 'all';
 
     const [studios, events, nearbyUserIds] = await Promise.all([
-      this.findNearbyStudios(dto.lat, dto.lng, radiusMeters),
-      this.findNearbyEvents(dto.lat, dto.lng, radiusMeters),
-      this.redisLocation.getNearbyUsers(dto.lat, dto.lng, dto.radius_km),
+      type === 'all' || type === 'studios'
+        ? this.findNearbyStudios(dto.lat, dto.lng, radiusMeters)
+        : Promise.resolve([]),
+      type === 'all' || type === 'events'
+        ? this.findNearbyEvents(dto.lat, dto.lng, radiusMeters)
+        : Promise.resolve([]),
+      type === 'all' || type === 'musicians'
+        ? this.redisLocation.getNearbyUsers(dto.lat, dto.lng, dto.radius_km)
+        : Promise.resolve([]),
     ]);
 
-    const users = nearbyUserIds.length > 0
-      ? await this.enrichNearbyUsers(nearbyUserIds)
-      : [];
+    const users =
+      (type === 'all' || type === 'musicians') && nearbyUserIds.length > 0
+        ? await this.enrichNearbyUsers(nearbyUserIds)
+        : [];
 
     return {
       center: { lat: dto.lat, lng: dto.lng },
       radius_km: dto.radius_km,
+      type,
       results: { studios, events, users },
     };
   }

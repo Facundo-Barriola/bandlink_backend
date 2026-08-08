@@ -216,8 +216,8 @@ export type room_mediaWhereInput = {
   kind?: Prisma.StringFilter<"room_media"> | string
   sort_order?: Prisma.IntNullableFilter<"room_media"> | number | null
   created_at?: Prisma.DateTimeFilter<"room_media"> | Date | string
-  rehearsal_rooms?: Prisma.XOR<Prisma.Rehearsal_roomsScalarRelationFilter, Prisma.rehearsal_roomsWhereInput>
   media?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.mediaWhereInput>
+  rehearsal_rooms?: Prisma.XOR<Prisma.Rehearsal_roomsScalarRelationFilter, Prisma.rehearsal_roomsWhereInput>
 }
 
 export type room_mediaOrderByWithRelationInput = {
@@ -226,8 +226,8 @@ export type room_mediaOrderByWithRelationInput = {
   kind?: Prisma.SortOrder
   sort_order?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
-  rehearsal_rooms?: Prisma.rehearsal_roomsOrderByWithRelationInput
   media?: Prisma.mediaOrderByWithRelationInput
+  rehearsal_rooms?: Prisma.rehearsal_roomsOrderByWithRelationInput
 }
 
 export type room_mediaWhereUniqueInput = Prisma.AtLeast<{
@@ -240,8 +240,8 @@ export type room_mediaWhereUniqueInput = Prisma.AtLeast<{
   kind?: Prisma.StringFilter<"room_media"> | string
   sort_order?: Prisma.IntNullableFilter<"room_media"> | number | null
   created_at?: Prisma.DateTimeFilter<"room_media"> | Date | string
-  rehearsal_rooms?: Prisma.XOR<Prisma.Rehearsal_roomsScalarRelationFilter, Prisma.rehearsal_roomsWhereInput>
   media?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.mediaWhereInput>
+  rehearsal_rooms?: Prisma.XOR<Prisma.Rehearsal_roomsScalarRelationFilter, Prisma.rehearsal_roomsWhereInput>
 }, "room_id_media_id_kind">
 
 export type room_mediaOrderByWithAggregationInput = {
@@ -272,8 +272,8 @@ export type room_mediaCreateInput = {
   kind: string
   sort_order?: number | null
   created_at?: Date | string
-  rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutRoom_mediaInput
   media: Prisma.mediaCreateNestedOneWithoutRoom_mediaInput
+  rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutRoom_mediaInput
 }
 
 export type room_mediaUncheckedCreateInput = {
@@ -288,8 +288,8 @@ export type room_mediaUpdateInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   sort_order?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutRoom_mediaNestedInput
   media?: Prisma.mediaUpdateOneRequiredWithoutRoom_mediaNestedInput
+  rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutRoom_mediaNestedInput
 }
 
 export type room_mediaUncheckedUpdateInput = {
@@ -609,8 +609,8 @@ export type room_mediaSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   kind?: boolean
   sort_order?: boolean
   created_at?: boolean
-  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
   media?: boolean | Prisma.mediaDefaultArgs<ExtArgs>
+  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["room_media"]>
 
 export type room_mediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -619,8 +619,8 @@ export type room_mediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   kind?: boolean
   sort_order?: boolean
   created_at?: boolean
-  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
   media?: boolean | Prisma.mediaDefaultArgs<ExtArgs>
+  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["room_media"]>
 
 export type room_mediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -629,8 +629,8 @@ export type room_mediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   kind?: boolean
   sort_order?: boolean
   created_at?: boolean
-  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
   media?: boolean | Prisma.mediaDefaultArgs<ExtArgs>
+  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["room_media"]>
 
 export type room_mediaSelectScalar = {
@@ -643,23 +643,23 @@ export type room_mediaSelectScalar = {
 
 export type room_mediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"room_id" | "media_id" | "kind" | "sort_order" | "created_at", ExtArgs["result"]["room_media"]>
 export type room_mediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
   media?: boolean | Prisma.mediaDefaultArgs<ExtArgs>
+  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
 }
 export type room_mediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
   media?: boolean | Prisma.mediaDefaultArgs<ExtArgs>
+  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
 }
 export type room_mediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
   media?: boolean | Prisma.mediaDefaultArgs<ExtArgs>
+  rehearsal_rooms?: boolean | Prisma.rehearsal_roomsDefaultArgs<ExtArgs>
 }
 
 export type $room_mediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "room_media"
   objects: {
-    rehearsal_rooms: Prisma.$rehearsal_roomsPayload<ExtArgs>
     media: Prisma.$mediaPayload<ExtArgs>
+    rehearsal_rooms: Prisma.$rehearsal_roomsPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     room_id: string
@@ -1061,8 +1061,8 @@ readonly fields: room_mediaFieldRefs;
  */
 export interface Prisma__room_mediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  rehearsal_rooms<T extends Prisma.rehearsal_roomsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_roomsDefaultArgs<ExtArgs>>): Prisma.Prisma__rehearsal_roomsClient<runtime.Types.Result.GetResult<Prisma.$rehearsal_roomsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   media<T extends Prisma.mediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mediaDefaultArgs<ExtArgs>>): Prisma.Prisma__mediaClient<runtime.Types.Result.GetResult<Prisma.$mediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  rehearsal_rooms<T extends Prisma.rehearsal_roomsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_roomsDefaultArgs<ExtArgs>>): Prisma.Prisma__rehearsal_roomsClient<runtime.Types.Result.GetResult<Prisma.$rehearsal_roomsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

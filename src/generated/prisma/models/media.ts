@@ -308,13 +308,13 @@ export type mediaWhereInput = {
   status?: Prisma.StringNullableFilter<"media"> | string | null
   checksum_sha256?: Prisma.StringNullableFilter<"media"> | string | null
   created_at?: Prisma.DateTimeFilter<"media"> | Date | string
-  message_attachments?: Prisma.Message_attachmentsListRelationFilter
-  post_media?: Prisma.Post_mediaListRelationFilter
-  user_media?: Prisma.User_mediaListRelationFilter
-  room_media?: Prisma.Room_mediaListRelationFilter
-  studio_media?: Prisma.Studio_mediaListRelationFilter
   band_media?: Prisma.Band_mediaListRelationFilter
   event_media?: Prisma.Event_mediaListRelationFilter
+  message_attachments?: Prisma.Message_attachmentsListRelationFilter
+  post_media?: Prisma.Post_mediaListRelationFilter
+  room_media?: Prisma.Room_mediaListRelationFilter
+  studio_media?: Prisma.Studio_mediaListRelationFilter
+  user_media?: Prisma.User_mediaListRelationFilter
 }
 
 export type mediaOrderByWithRelationInput = {
@@ -333,13 +333,13 @@ export type mediaOrderByWithRelationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   checksum_sha256?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
-  message_attachments?: Prisma.message_attachmentsOrderByRelationAggregateInput
-  post_media?: Prisma.post_mediaOrderByRelationAggregateInput
-  user_media?: Prisma.user_mediaOrderByRelationAggregateInput
-  room_media?: Prisma.room_mediaOrderByRelationAggregateInput
-  studio_media?: Prisma.studio_mediaOrderByRelationAggregateInput
   band_media?: Prisma.band_mediaOrderByRelationAggregateInput
   event_media?: Prisma.event_mediaOrderByRelationAggregateInput
+  message_attachments?: Prisma.message_attachmentsOrderByRelationAggregateInput
+  post_media?: Prisma.post_mediaOrderByRelationAggregateInput
+  room_media?: Prisma.room_mediaOrderByRelationAggregateInput
+  studio_media?: Prisma.studio_mediaOrderByRelationAggregateInput
+  user_media?: Prisma.user_mediaOrderByRelationAggregateInput
 }
 
 export type mediaWhereUniqueInput = Prisma.AtLeast<{
@@ -361,13 +361,13 @@ export type mediaWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringNullableFilter<"media"> | string | null
   checksum_sha256?: Prisma.StringNullableFilter<"media"> | string | null
   created_at?: Prisma.DateTimeFilter<"media"> | Date | string
-  message_attachments?: Prisma.Message_attachmentsListRelationFilter
-  post_media?: Prisma.Post_mediaListRelationFilter
-  user_media?: Prisma.User_mediaListRelationFilter
-  room_media?: Prisma.Room_mediaListRelationFilter
-  studio_media?: Prisma.Studio_mediaListRelationFilter
   band_media?: Prisma.Band_mediaListRelationFilter
   event_media?: Prisma.Event_mediaListRelationFilter
+  message_attachments?: Prisma.Message_attachmentsListRelationFilter
+  post_media?: Prisma.Post_mediaListRelationFilter
+  room_media?: Prisma.Room_mediaListRelationFilter
+  studio_media?: Prisma.Studio_mediaListRelationFilter
+  user_media?: Prisma.User_mediaListRelationFilter
 }, "media_id">
 
 export type mediaOrderByWithAggregationInput = {
@@ -430,13 +430,13 @@ export type mediaCreateInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
-  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateInput = {
@@ -455,13 +455,13 @@ export type mediaUncheckedCreateInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
-  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUpdateInput = {
@@ -480,13 +480,13 @@ export type mediaUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
-  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateInput = {
@@ -505,13 +505,13 @@ export type mediaUncheckedUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
-  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateManyInput = {
@@ -763,12 +763,12 @@ export type mediaCreateWithoutMessage_attachmentsInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutMessage_attachmentsInput = {
@@ -787,12 +787,12 @@ export type mediaUncheckedCreateWithoutMessage_attachmentsInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutMessage_attachmentsInput = {
@@ -827,12 +827,12 @@ export type mediaUpdateWithoutMessage_attachmentsInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutMessage_attachmentsInput = {
@@ -851,12 +851,12 @@ export type mediaUncheckedUpdateWithoutMessage_attachmentsInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateWithoutPost_mediaInput = {
@@ -875,12 +875,12 @@ export type mediaCreateWithoutPost_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutPost_mediaInput = {
@@ -899,12 +899,12 @@ export type mediaUncheckedCreateWithoutPost_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutPost_mediaInput = {
@@ -939,12 +939,12 @@ export type mediaUpdateWithoutPost_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutPost_mediaInput = {
@@ -963,12 +963,12 @@ export type mediaUncheckedUpdateWithoutPost_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateWithoutUser_mediaInput = {
@@ -987,12 +987,12 @@ export type mediaCreateWithoutUser_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
+  band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
+  event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
   message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
   post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
   room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
-  band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
-  event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutUser_mediaInput = {
@@ -1011,12 +1011,12 @@ export type mediaUncheckedCreateWithoutUser_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
+  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
+  event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
   message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
   post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
   room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
-  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
-  event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutUser_mediaInput = {
@@ -1051,12 +1051,12 @@ export type mediaUpdateWithoutUser_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
+  event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
   message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
   post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
   room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
   studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
-  band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
-  event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutUser_mediaInput = {
@@ -1075,12 +1075,12 @@ export type mediaUncheckedUpdateWithoutUser_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
   message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
   post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
   room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateWithoutRoom_mediaInput = {
@@ -1099,12 +1099,12 @@ export type mediaCreateWithoutRoom_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
-  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutRoom_mediaInput = {
@@ -1123,12 +1123,12 @@ export type mediaUncheckedCreateWithoutRoom_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
-  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
-  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
+  studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutRoom_mediaInput = {
@@ -1163,12 +1163,12 @@ export type mediaUpdateWithoutRoom_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
-  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutRoom_mediaInput = {
@@ -1187,12 +1187,12 @@ export type mediaUncheckedUpdateWithoutRoom_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
-  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateWithoutStudio_mediaInput = {
@@ -1211,12 +1211,12 @@ export type mediaCreateWithoutStudio_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
-  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutStudio_mediaInput = {
@@ -1235,12 +1235,12 @@ export type mediaUncheckedCreateWithoutStudio_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
-  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
-  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
   event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
+  message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
+  post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutStudio_mediaInput = {
@@ -1275,12 +1275,12 @@ export type mediaUpdateWithoutStudio_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
-  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutStudio_mediaInput = {
@@ -1299,12 +1299,12 @@ export type mediaUncheckedUpdateWithoutStudio_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
-  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
   event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
+  post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateWithoutBand_mediaInput = {
@@ -1323,12 +1323,12 @@ export type mediaCreateWithoutBand_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
+  event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
   message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
   post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
   room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
-  event_media?: Prisma.event_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutBand_mediaInput = {
@@ -1347,12 +1347,12 @@ export type mediaUncheckedCreateWithoutBand_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
+  event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
   message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
   post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
   room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
-  event_media?: Prisma.event_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutBand_mediaInput = {
@@ -1387,12 +1387,12 @@ export type mediaUpdateWithoutBand_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
   message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
   post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
   room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
   studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
-  event_media?: Prisma.event_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutBand_mediaInput = {
@@ -1411,12 +1411,12 @@ export type mediaUncheckedUpdateWithoutBand_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
   message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
   post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
   room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  event_media?: Prisma.event_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaCreateWithoutEvent_mediaInput = {
@@ -1435,12 +1435,12 @@ export type mediaCreateWithoutEvent_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
+  band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
   message_attachments?: Prisma.message_attachmentsCreateNestedManyWithoutMediaInput
   post_media?: Prisma.post_mediaCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
   room_media?: Prisma.room_mediaCreateNestedManyWithoutMediaInput
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutMediaInput
-  band_media?: Prisma.band_mediaCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutMediaInput
 }
 
 export type mediaUncheckedCreateWithoutEvent_mediaInput = {
@@ -1459,12 +1459,12 @@ export type mediaUncheckedCreateWithoutEvent_mediaInput = {
   status?: string | null
   checksum_sha256?: string | null
   created_at?: Date | string
+  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
   message_attachments?: Prisma.message_attachmentsUncheckedCreateNestedManyWithoutMediaInput
   post_media?: Prisma.post_mediaUncheckedCreateNestedManyWithoutMediaInput
-  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
   room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutMediaInput
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutMediaInput
-  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutMediaInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutMediaInput
 }
 
 export type mediaCreateOrConnectWithoutEvent_mediaInput = {
@@ -1499,12 +1499,12 @@ export type mediaUpdateWithoutEvent_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
   message_attachments?: Prisma.message_attachmentsUpdateManyWithoutMediaNestedInput
   post_media?: Prisma.post_mediaUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
   room_media?: Prisma.room_mediaUpdateManyWithoutMediaNestedInput
   studio_media?: Prisma.studio_mediaUpdateManyWithoutMediaNestedInput
-  band_media?: Prisma.band_mediaUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutMediaNestedInput
 }
 
 export type mediaUncheckedUpdateWithoutEvent_mediaInput = {
@@ -1523,12 +1523,12 @@ export type mediaUncheckedUpdateWithoutEvent_mediaInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checksum_sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
   message_attachments?: Prisma.message_attachmentsUncheckedUpdateManyWithoutMediaNestedInput
   post_media?: Prisma.post_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
   room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutMediaNestedInput
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutMediaNestedInput
-  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutMediaNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutMediaNestedInput
 }
 
 
@@ -1537,23 +1537,23 @@ export type mediaUncheckedUpdateWithoutEvent_mediaInput = {
  */
 
 export type MediaCountOutputType = {
-  message_attachments: number
-  post_media: number
-  user_media: number
-  room_media: number
-  studio_media: number
   band_media: number
   event_media: number
+  message_attachments: number
+  post_media: number
+  room_media: number
+  studio_media: number
+  user_media: number
 }
 
 export type MediaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  message_attachments?: boolean | MediaCountOutputTypeCountMessage_attachmentsArgs
-  post_media?: boolean | MediaCountOutputTypeCountPost_mediaArgs
-  user_media?: boolean | MediaCountOutputTypeCountUser_mediaArgs
-  room_media?: boolean | MediaCountOutputTypeCountRoom_mediaArgs
-  studio_media?: boolean | MediaCountOutputTypeCountStudio_mediaArgs
   band_media?: boolean | MediaCountOutputTypeCountBand_mediaArgs
   event_media?: boolean | MediaCountOutputTypeCountEvent_mediaArgs
+  message_attachments?: boolean | MediaCountOutputTypeCountMessage_attachmentsArgs
+  post_media?: boolean | MediaCountOutputTypeCountPost_mediaArgs
+  room_media?: boolean | MediaCountOutputTypeCountRoom_mediaArgs
+  studio_media?: boolean | MediaCountOutputTypeCountStudio_mediaArgs
+  user_media?: boolean | MediaCountOutputTypeCountUser_mediaArgs
 }
 
 /**
@@ -1564,6 +1564,20 @@ export type MediaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the MediaCountOutputType
    */
   select?: Prisma.MediaCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MediaCountOutputType without action
+ */
+export type MediaCountOutputTypeCountBand_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.band_mediaWhereInput
+}
+
+/**
+ * MediaCountOutputType without action
+ */
+export type MediaCountOutputTypeCountEvent_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.event_mediaWhereInput
 }
 
 /**
@@ -1583,13 +1597,6 @@ export type MediaCountOutputTypeCountPost_mediaArgs<ExtArgs extends runtime.Type
 /**
  * MediaCountOutputType without action
  */
-export type MediaCountOutputTypeCountUser_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.user_mediaWhereInput
-}
-
-/**
- * MediaCountOutputType without action
- */
 export type MediaCountOutputTypeCountRoom_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.room_mediaWhereInput
 }
@@ -1604,15 +1611,8 @@ export type MediaCountOutputTypeCountStudio_mediaArgs<ExtArgs extends runtime.Ty
 /**
  * MediaCountOutputType without action
  */
-export type MediaCountOutputTypeCountBand_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.band_mediaWhereInput
-}
-
-/**
- * MediaCountOutputType without action
- */
-export type MediaCountOutputTypeCountEvent_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.event_mediaWhereInput
+export type MediaCountOutputTypeCountUser_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.user_mediaWhereInput
 }
 
 
@@ -1632,13 +1632,13 @@ export type mediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   status?: boolean
   checksum_sha256?: boolean
   created_at?: boolean
-  message_attachments?: boolean | Prisma.media$message_attachmentsArgs<ExtArgs>
-  post_media?: boolean | Prisma.media$post_mediaArgs<ExtArgs>
-  user_media?: boolean | Prisma.media$user_mediaArgs<ExtArgs>
-  room_media?: boolean | Prisma.media$room_mediaArgs<ExtArgs>
-  studio_media?: boolean | Prisma.media$studio_mediaArgs<ExtArgs>
   band_media?: boolean | Prisma.media$band_mediaArgs<ExtArgs>
   event_media?: boolean | Prisma.media$event_mediaArgs<ExtArgs>
+  message_attachments?: boolean | Prisma.media$message_attachmentsArgs<ExtArgs>
+  post_media?: boolean | Prisma.media$post_mediaArgs<ExtArgs>
+  room_media?: boolean | Prisma.media$room_mediaArgs<ExtArgs>
+  studio_media?: boolean | Prisma.media$studio_mediaArgs<ExtArgs>
+  user_media?: boolean | Prisma.media$user_mediaArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
@@ -1698,13 +1698,13 @@ export type mediaSelectScalar = {
 
 export type mediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"media_id" | "url" | "media_type" | "mime_type" | "width" | "height" | "duration_seconds" | "size_bytes" | "provider" | "storage_key" | "original_filename" | "uploaded_by" | "status" | "checksum_sha256" | "created_at", ExtArgs["result"]["media"]>
 export type mediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  message_attachments?: boolean | Prisma.media$message_attachmentsArgs<ExtArgs>
-  post_media?: boolean | Prisma.media$post_mediaArgs<ExtArgs>
-  user_media?: boolean | Prisma.media$user_mediaArgs<ExtArgs>
-  room_media?: boolean | Prisma.media$room_mediaArgs<ExtArgs>
-  studio_media?: boolean | Prisma.media$studio_mediaArgs<ExtArgs>
   band_media?: boolean | Prisma.media$band_mediaArgs<ExtArgs>
   event_media?: boolean | Prisma.media$event_mediaArgs<ExtArgs>
+  message_attachments?: boolean | Prisma.media$message_attachmentsArgs<ExtArgs>
+  post_media?: boolean | Prisma.media$post_mediaArgs<ExtArgs>
+  room_media?: boolean | Prisma.media$room_mediaArgs<ExtArgs>
+  studio_media?: boolean | Prisma.media$studio_mediaArgs<ExtArgs>
+  user_media?: boolean | Prisma.media$user_mediaArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type mediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1713,13 +1713,13 @@ export type mediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $mediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "media"
   objects: {
-    message_attachments: Prisma.$message_attachmentsPayload<ExtArgs>[]
-    post_media: Prisma.$post_mediaPayload<ExtArgs>[]
-    user_media: Prisma.$user_mediaPayload<ExtArgs>[]
-    room_media: Prisma.$room_mediaPayload<ExtArgs>[]
-    studio_media: Prisma.$studio_mediaPayload<ExtArgs>[]
     band_media: Prisma.$band_mediaPayload<ExtArgs>[]
     event_media: Prisma.$event_mediaPayload<ExtArgs>[]
+    message_attachments: Prisma.$message_attachmentsPayload<ExtArgs>[]
+    post_media: Prisma.$post_mediaPayload<ExtArgs>[]
+    room_media: Prisma.$room_mediaPayload<ExtArgs>[]
+    studio_media: Prisma.$studio_mediaPayload<ExtArgs>[]
+    user_media: Prisma.$user_mediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     media_id: string
@@ -2131,13 +2131,13 @@ readonly fields: mediaFieldRefs;
  */
 export interface Prisma__mediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  message_attachments<T extends Prisma.media$message_attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$message_attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$message_attachmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  post_media<T extends Prisma.media$post_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$post_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$post_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  user_media<T extends Prisma.media$user_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$user_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  room_media<T extends Prisma.media$room_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$room_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  studio_media<T extends Prisma.media$studio_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$studio_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studio_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   band_media<T extends Prisma.media$band_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$band_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$band_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   event_media<T extends Prisma.media$event_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$event_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  message_attachments<T extends Prisma.media$message_attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$message_attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$message_attachmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  post_media<T extends Prisma.media$post_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$post_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$post_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  room_media<T extends Prisma.media$room_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$room_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studio_media<T extends Prisma.media$studio_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$studio_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studio_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user_media<T extends Prisma.media$user_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.media$user_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2570,6 +2570,54 @@ export type mediaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * media.band_media
+ */
+export type media$band_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the band_media
+   */
+  select?: Prisma.band_mediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the band_media
+   */
+  omit?: Prisma.band_mediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.band_mediaInclude<ExtArgs> | null
+  where?: Prisma.band_mediaWhereInput
+  orderBy?: Prisma.band_mediaOrderByWithRelationInput | Prisma.band_mediaOrderByWithRelationInput[]
+  cursor?: Prisma.band_mediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Band_mediaScalarFieldEnum | Prisma.Band_mediaScalarFieldEnum[]
+}
+
+/**
+ * media.event_media
+ */
+export type media$event_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the event_media
+   */
+  select?: Prisma.event_mediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the event_media
+   */
+  omit?: Prisma.event_mediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.event_mediaInclude<ExtArgs> | null
+  where?: Prisma.event_mediaWhereInput
+  orderBy?: Prisma.event_mediaOrderByWithRelationInput | Prisma.event_mediaOrderByWithRelationInput[]
+  cursor?: Prisma.event_mediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Event_mediaScalarFieldEnum | Prisma.Event_mediaScalarFieldEnum[]
+}
+
+/**
  * media.message_attachments
  */
 export type media$message_attachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2615,30 +2663,6 @@ export type media$post_mediaArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.Post_mediaScalarFieldEnum | Prisma.Post_mediaScalarFieldEnum[]
-}
-
-/**
- * media.user_media
- */
-export type media$user_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the user_media
-   */
-  select?: Prisma.user_mediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the user_media
-   */
-  omit?: Prisma.user_mediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.user_mediaInclude<ExtArgs> | null
-  where?: Prisma.user_mediaWhereInput
-  orderBy?: Prisma.user_mediaOrderByWithRelationInput | Prisma.user_mediaOrderByWithRelationInput[]
-  cursor?: Prisma.user_mediaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.User_mediaScalarFieldEnum | Prisma.User_mediaScalarFieldEnum[]
 }
 
 /**
@@ -2690,51 +2714,27 @@ export type media$studio_mediaArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * media.band_media
+ * media.user_media
  */
-export type media$band_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type media$user_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the band_media
+   * Select specific fields to fetch from the user_media
    */
-  select?: Prisma.band_mediaSelect<ExtArgs> | null
+  select?: Prisma.user_mediaSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the band_media
+   * Omit specific fields from the user_media
    */
-  omit?: Prisma.band_mediaOmit<ExtArgs> | null
+  omit?: Prisma.user_mediaOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.band_mediaInclude<ExtArgs> | null
-  where?: Prisma.band_mediaWhereInput
-  orderBy?: Prisma.band_mediaOrderByWithRelationInput | Prisma.band_mediaOrderByWithRelationInput[]
-  cursor?: Prisma.band_mediaWhereUniqueInput
+  include?: Prisma.user_mediaInclude<ExtArgs> | null
+  where?: Prisma.user_mediaWhereInput
+  orderBy?: Prisma.user_mediaOrderByWithRelationInput | Prisma.user_mediaOrderByWithRelationInput[]
+  cursor?: Prisma.user_mediaWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.Band_mediaScalarFieldEnum | Prisma.Band_mediaScalarFieldEnum[]
-}
-
-/**
- * media.event_media
- */
-export type media$event_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the event_media
-   */
-  select?: Prisma.event_mediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the event_media
-   */
-  omit?: Prisma.event_mediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.event_mediaInclude<ExtArgs> | null
-  where?: Prisma.event_mediaWhereInput
-  orderBy?: Prisma.event_mediaOrderByWithRelationInput | Prisma.event_mediaOrderByWithRelationInput[]
-  cursor?: Prisma.event_mediaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.Event_mediaScalarFieldEnum | Prisma.Event_mediaScalarFieldEnum[]
+  distinct?: Prisma.User_mediaScalarFieldEnum | Prisma.User_mediaScalarFieldEnum[]
 }
 
 /**
