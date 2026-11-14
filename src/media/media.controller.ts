@@ -144,4 +144,38 @@ export class MediaController {
   ) {
     return this.mediaService.deleteRoomMedia(req.user.userId, roomId, mediaId);
   }
+  @Post('bands/:bandId')
+  @UseGuards(JwtAuthGuard)
+  @UseInterceptors(FileInterceptor('file', { storage: mediaStorage }))
+  uploadBandMedia(
+    @Req() req: Request & { user: any },
+    @Param('bandId', new ParseUUIDPipe()) bandId: string,
+    @UploadedFile() file: Express.Multer.File,
+    @Body() dto: UploadMediaDTO,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Debes enviar un archivo');
+    }
+
+    return this.mediaService.uploadBandMedia(req.user.userId, bandId, file, dto);
+  }
+
+  @Get('bands/:bandId')
+  @UseGuards(JwtAuthGuard)
+  listBandMedia(
+    @Param('bandId', new ParseUUIDPipe()) bandId: string,
+  ) {
+    return this.mediaService.listBandMedia(bandId);
+  }
+
+  @Delete('bands/:bandId/:mediaId')
+  @UseGuards(JwtAuthGuard)
+  deleteBandMedia(
+    @Req() req: Request & { user: any },
+    @Param('bandId', new ParseUUIDPipe()) bandId: string,
+    @Param('mediaId', new ParseUUIDPipe()) mediaId: string,
+  ) {
+    return this.mediaService.deleteBandMedia(req.user.userId, bandId, mediaId);
+  }
+
 }

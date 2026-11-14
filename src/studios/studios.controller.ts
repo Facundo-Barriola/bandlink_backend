@@ -8,10 +8,18 @@ import {
   Param,
   Patch,
   Delete,
-  Query
+  Query,
+  UseInterceptors,
+  UploadedFile,
+  BadRequestException,
 } from '@nestjs/common';
 import { Request } from 'express';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { extname, join } from 'path';
+import { mkdirSync } from 'fs';
+import { randomUUID } from 'crypto';
 import { StudiosService } from './studios.service';
 import { CreateStudioDTO } from './dto/create-studio.dto';
 import { UpdateStudioDTO } from './dto/update-studio.dto';
@@ -28,6 +36,20 @@ import { SearchEquipmentDTO } from './dto/search-equipment.dto';
 import { GetRoomAvailabilityDTO } from './dto/get-room-availability.dto';
 import { CreateRoomBlockDTO } from './dto/create-room-block.dto';
 import { UpdateRoomBlockDTO } from './dto/update-room-block.dto';
+
+const avatarStorage = diskStorage({
+  destination: (_req, _file, cb) => {
+    const uploadPath = join(process.cwd(), 'uploads', 'media');
+    mkdirSync(uploadPath, { recursive: true });
+    cb(null, uploadPath);
+  },
+  filename: (_req, file, cb) => {
+    const safeExt = extname(file.originalname || '');
+    cb(null, `${randomUUID()}${safeExt}`);
+  },
+});
+
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 @Controller('studios')
 export class StudiosController {
@@ -97,6 +119,21 @@ export class StudiosController {
   @UseGuards(JwtAuthGuard)
   getStudioById(@Param('studioId') studioId: string) {
     return this.studiosService.getStudioById(studioId);
+  }
+
+  @Patch(':studioId/avatar')
+  @UseGuards(JwtAuthGuard)
+  @UseInterceptors(FileInterceptor('file', { storage: avatarStorage }))
+  updateStudioAvatar(
+    @Req() req: Request & { user: any },
+    @Param('studioId') studioId: string,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    if (!file) throw new BadRequestException('Debes enviar un archivo');
+    if (!ALLOWED_IMAGE_TYPES.includes(file.mimetype)) {
+      throw new BadRequestException('Solo se permiten imágenes (jpeg, png, webp)');
+    }
+    return this.studiosService.updateStudioAvatar(req.user.userId, studioId, file);
   }
 
   @Patch(':studioId')

@@ -16,6 +16,8 @@ import { CreateEquipmentDTO } from './dto/create-equipment.dto';
 import { UpdateRoomBlockDTO } from './dto/update-room-block.dto';
 import { CreateRoomBlockDTO } from './dto/create-room-block.dto';
 import { BookingsService } from 'src/bookings/bookings.service';
+import { unlink } from 'fs/promises';
+import { join } from 'path';
 
 type TimeInterval = {
     start: Date;
@@ -126,6 +128,7 @@ export class StudiosService {
                 description: true,
                 phone: true,
                 is_active: true,
+                profile_picture_url: true,
                 created_at: true,
                 users: {
                     select: {
@@ -2236,6 +2239,35 @@ export class StudiosService {
                 'Ya existe un equipamiento con ese nombre y categoría',
             );
         }
+    }
+
+    async updateStudioAvatar(userId: string, studioId: string, file: Express.Multer.File) {
+        const studio = await this.prisma.studios.findUnique({
+            where: { studio_id: studioId },
+            select: { studio_id: true, owner_user_id: true, profile_picture_url: true },
+        });
+
+        if (!studio) throw new NotFoundException('Estudio no encontrado');
+        if (studio.owner_user_id !== userId) throw new ForbiddenException('No tienes permisos para administrar este estudio');
+
+        // Eliminar foto anterior si existía
+        if (studio.profile_picture_url) {
+            const oldKey = studio.profile_picture_url.split('/uploads/media/')[1];
+            if (oldKey) {
+                const oldPath = join(process.cwd(), 'uploads', 'media', oldKey);
+                await unlink(oldPath).catch(() => {});
+            }
+        }
+
+        const newUrl = `/uploads/media/${file.filename}`;
+
+        const updated = await this.prisma.studios.update({
+            where: { studio_id: studioId },
+            data: { profile_picture_url: newUrl },
+            select: { studio_id: true, profile_picture_url: true },
+        });
+
+        return { message: 'Foto de perfil del estudio actualizada', profile_picture_url: updated.profile_picture_url };
     }
 
 }

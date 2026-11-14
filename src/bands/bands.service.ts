@@ -142,6 +142,42 @@ export class BandsService {
     }
   }
 
+  async getBandsByUser(userId: string) {
+    try {
+      return await this.prisma.bands.findMany({
+        where: {
+          OR: [
+            { owner_user_id: userId },
+            {
+              band_members: {
+                user_id: userId,
+                left_at: null,
+              },
+            },
+          ],
+        },
+        select: {
+          band_id: true,
+          owner_user_id: true,
+          name: true,
+          description: true,
+          is_active: true,
+          created_at: true,
+          places: {
+            select: {
+              place_id: true,
+              city: true,
+              country: true,
+            },
+          },
+        },
+      });
+    } catch (error) {
+      console.error('ERROR GET BANDS BY USER =>', error);
+      throw new InternalServerErrorException('Error al obtener las bandas del usuario');
+    }
+  }
+
   async getBand(bandId: string) {
     const band = await this.prisma.bands.findUnique({
       where: { band_id: bandId },

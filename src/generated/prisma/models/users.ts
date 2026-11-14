@@ -35,6 +35,7 @@ export type UsersMinAggregateOutputType = {
   birthdate: Date | null
   place_id: string | null
   profile_visibility: string | null
+  profile_picture_url: string | null
   is_active: boolean | null
   email_verified: boolean | null
   created_at: Date | null
@@ -52,6 +53,7 @@ export type UsersMaxAggregateOutputType = {
   birthdate: Date | null
   place_id: string | null
   profile_visibility: string | null
+  profile_picture_url: string | null
   is_active: boolean | null
   email_verified: boolean | null
   created_at: Date | null
@@ -69,6 +71,7 @@ export type UsersCountAggregateOutputType = {
   birthdate: number
   place_id: number
   profile_visibility: number
+  profile_picture_url: number
   is_active: number
   email_verified: number
   created_at: number
@@ -88,6 +91,7 @@ export type UsersMinAggregateInputType = {
   birthdate?: true
   place_id?: true
   profile_visibility?: true
+  profile_picture_url?: true
   is_active?: true
   email_verified?: true
   created_at?: true
@@ -105,6 +109,7 @@ export type UsersMaxAggregateInputType = {
   birthdate?: true
   place_id?: true
   profile_visibility?: true
+  profile_picture_url?: true
   is_active?: true
   email_verified?: true
   created_at?: true
@@ -122,6 +127,7 @@ export type UsersCountAggregateInputType = {
   birthdate?: true
   place_id?: true
   profile_visibility?: true
+  profile_picture_url?: true
   is_active?: true
   email_verified?: true
   created_at?: true
@@ -212,6 +218,7 @@ export type UsersGroupByOutputType = {
   birthdate: Date | null
   place_id: string | null
   profile_visibility: string | null
+  profile_picture_url: string | null
   is_active: boolean | null
   email_verified: boolean
   created_at: Date
@@ -250,6 +257,7 @@ export type usersWhereInput = {
   birthdate?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   place_id?: Prisma.UuidNullableFilter<"users"> | string | null
   profile_visibility?: Prisma.StringNullableFilter<"users"> | string | null
+  profile_picture_url?: Prisma.StringNullableFilter<"users"> | string | null
   is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
   email_verified?: Prisma.BoolFilter<"users"> | boolean
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
@@ -308,6 +316,7 @@ export type usersOrderByWithRelationInput = {
   birthdate?: Prisma.SortOrderInput | Prisma.SortOrder
   place_id?: Prisma.SortOrderInput | Prisma.SortOrder
   profile_visibility?: Prisma.SortOrderInput | Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   email_verified?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -369,6 +378,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   birthdate?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   place_id?: Prisma.UuidNullableFilter<"users"> | string | null
   profile_visibility?: Prisma.StringNullableFilter<"users"> | string | null
+  profile_picture_url?: Prisma.StringNullableFilter<"users"> | string | null
   is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
   email_verified?: Prisma.BoolFilter<"users"> | boolean
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
@@ -427,6 +437,7 @@ export type usersOrderByWithAggregationInput = {
   birthdate?: Prisma.SortOrderInput | Prisma.SortOrder
   place_id?: Prisma.SortOrderInput | Prisma.SortOrder
   profile_visibility?: Prisma.SortOrderInput | Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   email_verified?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -450,6 +461,7 @@ export type usersScalarWhereWithAggregatesInput = {
   birthdate?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   place_id?: Prisma.UuidNullableWithAggregatesFilter<"users"> | string | null
   profile_visibility?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  profile_picture_url?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   is_active?: Prisma.BoolNullableWithAggregatesFilter<"users"> | boolean | null
   email_verified?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"users"> | Date | string
@@ -466,6 +478,7 @@ export type usersCreateInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -524,6 +537,7 @@ export type usersUncheckedCreateInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -580,6 +594,7 @@ export type usersUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -638,6 +653,7 @@ export type usersUncheckedUpdateInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -695,6 +711,7 @@ export type usersCreateManyInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -711,6 +728,7 @@ export type usersUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -728,6 +746,7 @@ export type usersUncheckedUpdateManyInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -750,6 +769,7 @@ export type usersCountOrderByAggregateInput = {
   birthdate?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   profile_visibility?: Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   email_verified?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -767,6 +787,7 @@ export type usersMaxOrderByAggregateInput = {
   birthdate?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   profile_visibility?: Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   email_verified?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -784,6 +805,7 @@ export type usersMinOrderByAggregateInput = {
   birthdate?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   profile_visibility?: Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   email_verified?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -1431,6 +1453,7 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -1488,6 +1511,7 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -1559,6 +1583,7 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1616,6 +1641,7 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1671,6 +1697,7 @@ export type usersCreateWithoutOauth_accountsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -1728,6 +1755,7 @@ export type usersUncheckedCreateWithoutOauth_accountsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -1799,6 +1827,7 @@ export type usersUpdateWithoutOauth_accountsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1856,6 +1885,7 @@ export type usersUncheckedUpdateWithoutOauth_accountsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1911,6 +1941,7 @@ export type usersCreateWithoutPassword_reset_tokensInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -1968,6 +1999,7 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2039,6 +2071,7 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2096,6 +2129,7 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2151,6 +2185,7 @@ export type usersCreateWithoutSessionsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2208,6 +2243,7 @@ export type usersUncheckedCreateWithoutSessionsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2279,6 +2315,7 @@ export type usersUpdateWithoutSessionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2336,6 +2373,7 @@ export type usersUncheckedUpdateWithoutSessionsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2391,6 +2429,7 @@ export type usersCreateWithoutUser_rolesInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2448,6 +2487,7 @@ export type usersUncheckedCreateWithoutUser_rolesInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2519,6 +2559,7 @@ export type usersUpdateWithoutUser_rolesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2576,6 +2617,7 @@ export type usersUncheckedUpdateWithoutUser_rolesInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2631,6 +2673,7 @@ export type usersCreateWithoutBand_invite_band_invite_from_user_idTousersInput =
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2688,6 +2731,7 @@ export type usersUncheckedCreateWithoutBand_invite_band_invite_from_user_idTouse
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2748,6 +2792,7 @@ export type usersCreateWithoutBand_invite_band_invite_to_user_idTousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2805,6 +2850,7 @@ export type usersUncheckedCreateWithoutBand_invite_band_invite_to_user_idTousers
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -2876,6 +2922,7 @@ export type usersUpdateWithoutBand_invite_band_invite_from_user_idTousersInput =
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2933,6 +2980,7 @@ export type usersUncheckedUpdateWithoutBand_invite_band_invite_from_user_idTouse
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2999,6 +3047,7 @@ export type usersUpdateWithoutBand_invite_band_invite_to_user_idTousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3056,6 +3105,7 @@ export type usersUncheckedUpdateWithoutBand_invite_band_invite_to_user_idTousers
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3111,6 +3161,7 @@ export type usersCreateWithoutBand_membersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3168,6 +3219,7 @@ export type usersUncheckedCreateWithoutBand_membersInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3239,6 +3291,7 @@ export type usersUpdateWithoutBand_membersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3296,6 +3349,7 @@ export type usersUncheckedUpdateWithoutBand_membersInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3351,6 +3405,7 @@ export type usersCreateWithoutBandsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3408,6 +3463,7 @@ export type usersUncheckedCreateWithoutBandsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3479,6 +3535,7 @@ export type usersUpdateWithoutBandsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3536,6 +3593,7 @@ export type usersUncheckedUpdateWithoutBandsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3591,6 +3649,7 @@ export type usersCreateWithoutOpening_applicationsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3648,6 +3707,7 @@ export type usersUncheckedCreateWithoutOpening_applicationsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3719,6 +3779,7 @@ export type usersUpdateWithoutOpening_applicationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3776,6 +3837,7 @@ export type usersUncheckedUpdateWithoutOpening_applicationsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3831,6 +3893,7 @@ export type usersCreateWithoutBooking_status_historyInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3888,6 +3951,7 @@ export type usersUncheckedCreateWithoutBooking_status_historyInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -3959,6 +4023,7 @@ export type usersUpdateWithoutBooking_status_historyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4016,6 +4081,7 @@ export type usersUncheckedUpdateWithoutBooking_status_historyInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4071,6 +4137,7 @@ export type usersCreateWithoutBookingsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4128,6 +4195,7 @@ export type usersUncheckedCreateWithoutBookingsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4199,6 +4267,7 @@ export type usersUpdateWithoutBookingsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4256,6 +4325,7 @@ export type usersUncheckedUpdateWithoutBookingsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4311,6 +4381,7 @@ export type usersCreateWithoutConversation_membersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4368,6 +4439,7 @@ export type usersUncheckedCreateWithoutConversation_membersInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4439,6 +4511,7 @@ export type usersUpdateWithoutConversation_membersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4496,6 +4569,7 @@ export type usersUncheckedUpdateWithoutConversation_membersInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4551,6 +4625,7 @@ export type usersCreateWithoutMessage_readsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4608,6 +4683,7 @@ export type usersUncheckedCreateWithoutMessage_readsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4679,6 +4755,7 @@ export type usersUpdateWithoutMessage_readsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4736,6 +4813,7 @@ export type usersUncheckedUpdateWithoutMessage_readsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4791,6 +4869,7 @@ export type usersCreateWithoutMessagesInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4848,6 +4927,7 @@ export type usersUncheckedCreateWithoutMessagesInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -4919,6 +4999,7 @@ export type usersUpdateWithoutMessagesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4976,6 +5057,7 @@ export type usersUncheckedUpdateWithoutMessagesInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5031,6 +5113,7 @@ export type usersCreateWithoutEvent_attendeesInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5088,6 +5171,7 @@ export type usersUncheckedCreateWithoutEvent_attendeesInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5159,6 +5243,7 @@ export type usersUpdateWithoutEvent_attendeesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5216,6 +5301,7 @@ export type usersUncheckedUpdateWithoutEvent_attendeesInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5271,6 +5357,7 @@ export type usersCreateWithoutEvent_invites_event_invites_from_user_idTousersInp
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5328,6 +5415,7 @@ export type usersUncheckedCreateWithoutEvent_invites_event_invites_from_user_idT
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5388,6 +5476,7 @@ export type usersCreateWithoutEvent_invites_event_invites_to_user_idTousersInput
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5445,6 +5534,7 @@ export type usersUncheckedCreateWithoutEvent_invites_event_invites_to_user_idTou
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5516,6 +5606,7 @@ export type usersUpdateWithoutEvent_invites_event_invites_from_user_idTousersInp
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5573,6 +5664,7 @@ export type usersUncheckedUpdateWithoutEvent_invites_event_invites_from_user_idT
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5639,6 +5731,7 @@ export type usersUpdateWithoutEvent_invites_event_invites_to_user_idTousersInput
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5696,6 +5789,7 @@ export type usersUncheckedUpdateWithoutEvent_invites_event_invites_to_user_idTou
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5751,6 +5845,7 @@ export type usersCreateWithoutEventsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5808,6 +5903,7 @@ export type usersUncheckedCreateWithoutEventsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -5879,6 +5975,7 @@ export type usersUpdateWithoutEventsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5936,6 +6033,7 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5991,6 +6089,7 @@ export type usersCreateWithoutPlacesInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6047,6 +6146,7 @@ export type usersUncheckedCreateWithoutPlacesInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6133,6 +6233,7 @@ export type usersScalarWhereInput = {
   birthdate?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   place_id?: Prisma.UuidNullableFilter<"users"> | string | null
   profile_visibility?: Prisma.StringNullableFilter<"users"> | string | null
+  profile_picture_url?: Prisma.StringNullableFilter<"users"> | string | null
   is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
   email_verified?: Prisma.BoolFilter<"users"> | boolean
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
@@ -6149,6 +6250,7 @@ export type usersCreateWithoutUser_mediaInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6206,6 +6308,7 @@ export type usersUncheckedCreateWithoutUser_mediaInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6277,6 +6380,7 @@ export type usersUpdateWithoutUser_mediaInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6334,6 +6438,7 @@ export type usersUncheckedUpdateWithoutUser_mediaInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6389,6 +6494,7 @@ export type usersCreateWithoutMusician_genreInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6446,6 +6552,7 @@ export type usersUncheckedCreateWithoutMusician_genreInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6517,6 +6624,7 @@ export type usersUpdateWithoutMusician_genreInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6574,6 +6682,7 @@ export type usersUncheckedUpdateWithoutMusician_genreInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6629,6 +6738,7 @@ export type usersCreateWithoutMusician_instrumentInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6686,6 +6796,7 @@ export type usersUncheckedCreateWithoutMusician_instrumentInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6757,6 +6868,7 @@ export type usersUpdateWithoutMusician_instrumentInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6814,6 +6926,7 @@ export type usersUncheckedUpdateWithoutMusician_instrumentInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6869,6 +6982,7 @@ export type usersCreateWithoutMusician_profileInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6926,6 +7040,7 @@ export type usersUncheckedCreateWithoutMusician_profileInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -6997,6 +7112,7 @@ export type usersUpdateWithoutMusician_profileInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7054,6 +7170,7 @@ export type usersUncheckedUpdateWithoutMusician_profileInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7109,6 +7226,7 @@ export type usersCreateWithoutEmail_outboxInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7166,6 +7284,7 @@ export type usersUncheckedCreateWithoutEmail_outboxInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7237,6 +7356,7 @@ export type usersUpdateWithoutEmail_outboxInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7294,6 +7414,7 @@ export type usersUncheckedUpdateWithoutEmail_outboxInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7349,6 +7470,7 @@ export type usersCreateWithoutNotificationsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7406,6 +7528,7 @@ export type usersUncheckedCreateWithoutNotificationsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7477,6 +7600,7 @@ export type usersUpdateWithoutNotificationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7534,6 +7658,7 @@ export type usersUncheckedUpdateWithoutNotificationsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7589,6 +7714,7 @@ export type usersCreateWithoutPush_subscriptionsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7646,6 +7772,7 @@ export type usersUncheckedCreateWithoutPush_subscriptionsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7717,6 +7844,7 @@ export type usersUpdateWithoutPush_subscriptionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7774,6 +7902,7 @@ export type usersUncheckedUpdateWithoutPush_subscriptionsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7829,6 +7958,7 @@ export type usersCreateWithoutReports_reports_reporter_user_idTousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7886,6 +8016,7 @@ export type usersUncheckedCreateWithoutReports_reports_reporter_user_idTousersIn
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -7946,6 +8077,7 @@ export type usersCreateWithoutReports_reports_resolved_byTousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8003,6 +8135,7 @@ export type usersUncheckedCreateWithoutReports_reports_resolved_byTousersInput =
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8074,6 +8207,7 @@ export type usersUpdateWithoutReports_reports_reporter_user_idTousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8131,6 +8265,7 @@ export type usersUncheckedUpdateWithoutReports_reports_reporter_user_idTousersIn
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8197,6 +8332,7 @@ export type usersUpdateWithoutReports_reports_resolved_byTousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8254,6 +8390,7 @@ export type usersUncheckedUpdateWithoutReports_reports_resolved_byTousersInput =
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8309,6 +8446,7 @@ export type usersCreateWithoutStudio_reviewsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8366,6 +8504,7 @@ export type usersUncheckedCreateWithoutStudio_reviewsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8437,6 +8576,7 @@ export type usersUpdateWithoutStudio_reviewsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8494,6 +8634,7 @@ export type usersUncheckedUpdateWithoutStudio_reviewsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8549,6 +8690,7 @@ export type usersCreateWithoutUser_reviews_user_reviews_user_reviewed_idTousersI
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8606,6 +8748,7 @@ export type usersUncheckedCreateWithoutUser_reviews_user_reviews_user_reviewed_i
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8666,6 +8809,7 @@ export type usersCreateWithoutUser_reviews_user_reviews_user_reviewer_idTousersI
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8723,6 +8867,7 @@ export type usersUncheckedCreateWithoutUser_reviews_user_reviews_user_reviewer_i
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -8794,6 +8939,7 @@ export type usersUpdateWithoutUser_reviews_user_reviews_user_reviewed_idTousersI
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8851,6 +8997,7 @@ export type usersUncheckedUpdateWithoutUser_reviews_user_reviews_user_reviewed_i
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8917,6 +9064,7 @@ export type usersUpdateWithoutUser_reviews_user_reviews_user_reviewer_idTousersI
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8974,6 +9122,7 @@ export type usersUncheckedUpdateWithoutUser_reviews_user_reviews_user_reviewer_i
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9029,6 +9178,7 @@ export type usersCreateWithoutBlocks_blocks_blocked_user_idTousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9086,6 +9236,7 @@ export type usersUncheckedCreateWithoutBlocks_blocks_blocked_user_idTousersInput
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9146,6 +9297,7 @@ export type usersCreateWithoutBlocks_blocks_blocker_user_idTousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9203,6 +9355,7 @@ export type usersUncheckedCreateWithoutBlocks_blocks_blocker_user_idTousersInput
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9274,6 +9427,7 @@ export type usersUpdateWithoutBlocks_blocks_blocked_user_idTousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9331,6 +9485,7 @@ export type usersUncheckedUpdateWithoutBlocks_blocks_blocked_user_idTousersInput
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9397,6 +9552,7 @@ export type usersUpdateWithoutBlocks_blocks_blocker_user_idTousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9454,6 +9610,7 @@ export type usersUncheckedUpdateWithoutBlocks_blocks_blocker_user_idTousersInput
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9509,6 +9666,7 @@ export type usersCreateWithoutFollowsInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9566,6 +9724,7 @@ export type usersUncheckedCreateWithoutFollowsInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9637,6 +9796,7 @@ export type usersUpdateWithoutFollowsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9694,6 +9854,7 @@ export type usersUncheckedUpdateWithoutFollowsInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9749,6 +9910,7 @@ export type usersCreateWithoutFriend_requests_friend_requests_from_user_idTouser
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9806,6 +9968,7 @@ export type usersUncheckedCreateWithoutFriend_requests_friend_requests_from_user
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9866,6 +10029,7 @@ export type usersCreateWithoutFriend_requests_friend_requests_to_user_idTousersI
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9923,6 +10087,7 @@ export type usersUncheckedCreateWithoutFriend_requests_friend_requests_to_user_i
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -9994,6 +10159,7 @@ export type usersUpdateWithoutFriend_requests_friend_requests_from_user_idTouser
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10051,6 +10217,7 @@ export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_from_user
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10117,6 +10284,7 @@ export type usersUpdateWithoutFriend_requests_friend_requests_to_user_idTousersI
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10174,6 +10342,7 @@ export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_to_user_i
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10229,6 +10398,7 @@ export type usersCreateWithoutFriendships_friendships_user_id1TousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -10286,6 +10456,7 @@ export type usersUncheckedCreateWithoutFriendships_friendships_user_id1TousersIn
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -10346,6 +10517,7 @@ export type usersCreateWithoutFriendships_friendships_user_id2TousersInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -10403,6 +10575,7 @@ export type usersUncheckedCreateWithoutFriendships_friendships_user_id2TousersIn
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -10474,6 +10647,7 @@ export type usersUpdateWithoutFriendships_friendships_user_id1TousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10531,6 +10705,7 @@ export type usersUncheckedUpdateWithoutFriendships_friendships_user_id1TousersIn
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10597,6 +10772,7 @@ export type usersUpdateWithoutFriendships_friendships_user_id2TousersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10654,6 +10830,7 @@ export type usersUncheckedUpdateWithoutFriendships_friendships_user_id2TousersIn
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10709,6 +10886,7 @@ export type usersCreateWithoutRoom_blocksInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -10766,6 +10944,7 @@ export type usersUncheckedCreateWithoutRoom_blocksInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -10837,6 +11016,7 @@ export type usersUpdateWithoutRoom_blocksInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10894,6 +11074,7 @@ export type usersUncheckedUpdateWithoutRoom_blocksInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10949,6 +11130,7 @@ export type usersCreateWithoutStudiosInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -11006,6 +11188,7 @@ export type usersUncheckedCreateWithoutStudiosInput = {
   birthdate?: Date | string | null
   place_id?: string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -11077,6 +11260,7 @@ export type usersUpdateWithoutStudiosInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11134,6 +11318,7 @@ export type usersUncheckedUpdateWithoutStudiosInput = {
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11189,6 +11374,7 @@ export type usersCreateManyPlacesInput = {
   phone?: string | null
   birthdate?: Date | string | null
   profile_visibility?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   email_verified?: boolean
   created_at?: Date | string
@@ -11205,6 +11391,7 @@ export type usersUpdateWithoutPlacesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11261,6 +11448,7 @@ export type usersUncheckedUpdateWithoutPlacesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11317,6 +11505,7 @@ export type usersUncheckedUpdateManyWithoutPlacesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11707,6 +11896,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   birthdate?: boolean
   place_id?: boolean
   profile_visibility?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   email_verified?: boolean
   created_at?: boolean
@@ -11766,6 +11956,7 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   birthdate?: boolean
   place_id?: boolean
   profile_visibility?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   email_verified?: boolean
   created_at?: boolean
@@ -11784,6 +11975,7 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   birthdate?: boolean
   place_id?: boolean
   profile_visibility?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   email_verified?: boolean
   created_at?: boolean
@@ -11802,13 +11994,14 @@ export type usersSelectScalar = {
   birthdate?: boolean
   place_id?: boolean
   profile_visibility?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   email_verified?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "username" | "password_hash" | "display_name" | "bio" | "phone" | "birthdate" | "place_id" | "profile_visibility" | "is_active" | "email_verified" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "username" | "password_hash" | "display_name" | "bio" | "phone" | "birthdate" | "place_id" | "profile_visibility" | "profile_picture_url" | "is_active" | "email_verified" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
   oauth_accounts?: boolean | Prisma.users$oauth_accountsArgs<ExtArgs>
@@ -11916,6 +12109,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     birthdate: Date | null
     place_id: string | null
     profile_visibility: string | null
+    profile_picture_url: string | null
     is_active: boolean | null
     email_verified: boolean
     created_at: Date
@@ -12394,6 +12588,7 @@ export interface usersFieldRefs {
   readonly birthdate: Prisma.FieldRef<"users", 'DateTime'>
   readonly place_id: Prisma.FieldRef<"users", 'String'>
   readonly profile_visibility: Prisma.FieldRef<"users", 'String'>
+  readonly profile_picture_url: Prisma.FieldRef<"users", 'String'>
   readonly is_active: Prisma.FieldRef<"users", 'Boolean'>
   readonly email_verified: Prisma.FieldRef<"users", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"users", 'DateTime'>

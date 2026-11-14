@@ -31,6 +31,7 @@ export type StudiosMinAggregateOutputType = {
   description: string | null
   place_id: string | null
   phone: string | null
+  profile_picture_url: string | null
   is_active: boolean | null
   created_at: Date | null
 }
@@ -42,6 +43,7 @@ export type StudiosMaxAggregateOutputType = {
   description: string | null
   place_id: string | null
   phone: string | null
+  profile_picture_url: string | null
   is_active: boolean | null
   created_at: Date | null
 }
@@ -53,6 +55,7 @@ export type StudiosCountAggregateOutputType = {
   description: number
   place_id: number
   phone: number
+  profile_picture_url: number
   is_active: number
   created_at: number
   _all: number
@@ -66,6 +69,7 @@ export type StudiosMinAggregateInputType = {
   description?: true
   place_id?: true
   phone?: true
+  profile_picture_url?: true
   is_active?: true
   created_at?: true
 }
@@ -77,6 +81,7 @@ export type StudiosMaxAggregateInputType = {
   description?: true
   place_id?: true
   phone?: true
+  profile_picture_url?: true
   is_active?: true
   created_at?: true
 }
@@ -88,6 +93,7 @@ export type StudiosCountAggregateInputType = {
   description?: true
   place_id?: true
   phone?: true
+  profile_picture_url?: true
   is_active?: true
   created_at?: true
   _all?: true
@@ -172,6 +178,7 @@ export type StudiosGroupByOutputType = {
   description: string | null
   place_id: string | null
   phone: string | null
+  profile_picture_url: string | null
   is_active: boolean | null
   created_at: Date
   _count: StudiosCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type studiosWhereInput = {
   description?: Prisma.StringNullableFilter<"studios"> | string | null
   place_id?: Prisma.UuidNullableFilter<"studios"> | string | null
   phone?: Prisma.StringNullableFilter<"studios"> | string | null
+  profile_picture_url?: Prisma.StringNullableFilter<"studios"> | string | null
   is_active?: Prisma.BoolNullableFilter<"studios"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"studios"> | Date | string
   studio_media?: Prisma.Studio_mediaListRelationFilter
@@ -220,6 +228,7 @@ export type studiosOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   place_id?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   studio_media?: Prisma.studio_mediaOrderByRelationAggregateInput
@@ -239,6 +248,7 @@ export type studiosWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"studios"> | string | null
   place_id?: Prisma.UuidNullableFilter<"studios"> | string | null
   phone?: Prisma.StringNullableFilter<"studios"> | string | null
+  profile_picture_url?: Prisma.StringNullableFilter<"studios"> | string | null
   is_active?: Prisma.BoolNullableFilter<"studios"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"studios"> | Date | string
   studio_media?: Prisma.Studio_mediaListRelationFilter
@@ -255,6 +265,7 @@ export type studiosOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   place_id?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.studiosCountOrderByAggregateInput
@@ -272,6 +283,7 @@ export type studiosScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"studios"> | string | null
   place_id?: Prisma.UuidNullableWithAggregatesFilter<"studios"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"studios"> | string | null
+  profile_picture_url?: Prisma.StringNullableWithAggregatesFilter<"studios"> | string | null
   is_active?: Prisma.BoolNullableWithAggregatesFilter<"studios"> | boolean | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"studios"> | Date | string
 }
@@ -281,6 +293,7 @@ export type studiosCreateInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
@@ -297,6 +310,7 @@ export type studiosUncheckedCreateInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
@@ -309,6 +323,7 @@ export type studiosUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
@@ -325,6 +340,7 @@ export type studiosUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
@@ -339,6 +355,7 @@ export type studiosCreateManyInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
 }
@@ -348,6 +365,7 @@ export type studiosUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -359,6 +377,7 @@ export type studiosUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -385,6 +404,7 @@ export type studiosCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
@@ -396,6 +416,7 @@ export type studiosMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
@@ -407,6 +428,7 @@ export type studiosMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profile_picture_url?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
@@ -542,6 +564,7 @@ export type studiosCreateWithoutUsersInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
@@ -556,6 +579,7 @@ export type studiosUncheckedCreateWithoutUsersInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
@@ -599,6 +623,7 @@ export type studiosScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"studios"> | string | null
   place_id?: Prisma.UuidNullableFilter<"studios"> | string | null
   phone?: Prisma.StringNullableFilter<"studios"> | string | null
+  profile_picture_url?: Prisma.StringNullableFilter<"studios"> | string | null
   is_active?: Prisma.BoolNullableFilter<"studios"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"studios"> | Date | string
 }
@@ -608,6 +633,7 @@ export type studiosCreateWithoutPlacesInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
@@ -622,6 +648,7 @@ export type studiosUncheckedCreateWithoutPlacesInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
@@ -660,6 +687,7 @@ export type studiosCreateWithoutStudio_reviewsInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
@@ -675,6 +703,7 @@ export type studiosUncheckedCreateWithoutStudio_reviewsInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
@@ -702,6 +731,7 @@ export type studiosUpdateWithoutStudio_reviewsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
@@ -717,6 +747,7 @@ export type studiosUncheckedUpdateWithoutStudio_reviewsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
@@ -728,6 +759,7 @@ export type studiosCreateWithoutRehearsal_roomsInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaCreateNestedManyWithoutStudiosInput
@@ -743,6 +775,7 @@ export type studiosUncheckedCreateWithoutRehearsal_roomsInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_media?: Prisma.studio_mediaUncheckedCreateNestedManyWithoutStudiosInput
@@ -770,6 +803,7 @@ export type studiosUpdateWithoutRehearsal_roomsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
@@ -785,6 +819,7 @@ export type studiosUncheckedUpdateWithoutRehearsal_roomsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
@@ -796,6 +831,7 @@ export type studiosCreateWithoutStudio_mediaInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutStudiosInput
@@ -811,6 +847,7 @@ export type studiosUncheckedCreateWithoutStudio_mediaInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutStudiosInput
@@ -838,6 +875,7 @@ export type studiosUpdateWithoutStudio_mediaInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutStudiosNestedInput
@@ -853,6 +891,7 @@ export type studiosUncheckedUpdateWithoutStudio_mediaInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutStudiosNestedInput
@@ -865,6 +904,7 @@ export type studiosCreateManyUsersInput = {
   description?: string | null
   place_id?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
 }
@@ -874,6 +914,7 @@ export type studiosUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
@@ -888,6 +929,7 @@ export type studiosUncheckedUpdateWithoutUsersInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
@@ -901,6 +943,7 @@ export type studiosUncheckedUpdateManyWithoutUsersInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -911,6 +954,7 @@ export type studiosCreateManyPlacesInput = {
   name: string
   description?: string | null
   phone?: string | null
+  profile_picture_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
 }
@@ -920,6 +964,7 @@ export type studiosUpdateWithoutPlacesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUpdateManyWithoutStudiosNestedInput
@@ -934,6 +979,7 @@ export type studiosUncheckedUpdateWithoutPlacesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio_media?: Prisma.studio_mediaUncheckedUpdateManyWithoutStudiosNestedInput
@@ -947,6 +993,7 @@ export type studiosUncheckedUpdateManyWithoutPlacesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1007,6 +1054,7 @@ export type studiosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   place_id?: boolean
   phone?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   created_at?: boolean
   studio_media?: boolean | Prisma.studios$studio_mediaArgs<ExtArgs>
@@ -1024,6 +1072,7 @@ export type studiosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   place_id?: boolean
   phone?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   created_at?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -1037,6 +1086,7 @@ export type studiosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   place_id?: boolean
   phone?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   created_at?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -1050,11 +1100,12 @@ export type studiosSelectScalar = {
   description?: boolean
   place_id?: boolean
   phone?: boolean
+  profile_picture_url?: boolean
   is_active?: boolean
   created_at?: boolean
 }
 
-export type studiosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"studio_id" | "owner_user_id" | "name" | "description" | "place_id" | "phone" | "is_active" | "created_at", ExtArgs["result"]["studios"]>
+export type studiosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"studio_id" | "owner_user_id" | "name" | "description" | "place_id" | "phone" | "profile_picture_url" | "is_active" | "created_at", ExtArgs["result"]["studios"]>
 export type studiosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   studio_media?: boolean | Prisma.studios$studio_mediaArgs<ExtArgs>
   studio_reviews?: boolean | Prisma.studios$studio_reviewsArgs<ExtArgs>
@@ -1088,6 +1139,7 @@ export type $studiosPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string | null
     place_id: string | null
     phone: string | null
+    profile_picture_url: string | null
     is_active: boolean | null
     created_at: Date
   }, ExtArgs["result"]["studios"]>
@@ -1524,6 +1576,7 @@ export interface studiosFieldRefs {
   readonly description: Prisma.FieldRef<"studios", 'String'>
   readonly place_id: Prisma.FieldRef<"studios", 'String'>
   readonly phone: Prisma.FieldRef<"studios", 'String'>
+  readonly profile_picture_url: Prisma.FieldRef<"studios", 'String'>
   readonly is_active: Prisma.FieldRef<"studios", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"studios", 'DateTime'>
 }

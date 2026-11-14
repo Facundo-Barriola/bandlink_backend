@@ -6,6 +6,8 @@ import {
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UpdateMeDTO } from './dto/update-me.dto';
 import { Prisma } from '../generated/prisma/client';
+import { unlink } from 'fs/promises';
+import { join } from 'path';
 
 @Injectable()
 export class UsersService {
@@ -26,6 +28,7 @@ export class UsersService {
         birthdate: true,
         place_id: true,
         profile_visibility: true,
+        profile_picture_url: true,
         is_active: true,
         email_verified: true,
         created_at: true,
@@ -138,5 +141,34 @@ export class UsersService {
         'Error al actualizar la información del usuario',
       );
     }
+  }
+
+  async updateAvatar(userId: string, file: Express.Multer.File) {
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { profile_picture_url: true },
+    });
+
+    if (!user) {
+      throw new NotFoundException('Usuario no encontrado');
+    }
+
+    if (user.profile_picture_url) {
+      const oldKey = user.profile_picture_url.split('/uploads/media/')[1];
+      if (oldKey) {
+        const oldPath = join(process.cwd(), 'uploads', 'media', oldKey);
+        await unlink(oldPath).catch(() => {});
+      }
+    }
+
+    const newUrl = `/uploads/media/${file.filename}`;
+
+    const updated = await this.prisma.users.update({
+      where: { user_id: userId },
+      data: { profile_picture_url: newUrl, updated_at: new Date() },
+      select: { user_id: true, profile_picture_url: true },
+    });
+
+    return { message: 'Foto de perfil actualizada', profile_picture_url: updated.profile_picture_url };
   }
 }

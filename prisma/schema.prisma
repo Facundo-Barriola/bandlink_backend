@@ -108,6 +108,7 @@ model users {
   birthdate                                           DateTime?                   @db.Date
   place_id                                            String?                     @db.Uuid
   profile_visibility                                  String?
+  profile_picture_url                                 String?
   is_active                                           Boolean?                    @default(true)
   email_verified                                      Boolean                     @default(false)
   created_at                                          DateTime                    @default(now()) @db.Timestamptz(6)
@@ -930,14 +931,15 @@ model room_equipment {
 }
 
 model studios {
-  studio_id       String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  owner_user_id   String            @db.Uuid
-  name            String
-  description     String?
-  place_id        String?           @db.Uuid
-  phone           String?
-  is_active       Boolean?          @default(true)
-  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  studio_id           String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  owner_user_id       String            @db.Uuid
+  name                String
+  description         String?
+  place_id            String?           @db.Uuid
+  phone               String?
+  profile_picture_url String?
+  is_active           Boolean?          @default(true)
+  created_at          DateTime          @default(now()) @db.Timestamptz(6)
   studio_media    studio_media[]
   studio_reviews  studio_reviews[]
   rehearsal_rooms rehearsal_rooms[]

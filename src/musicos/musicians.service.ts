@@ -216,6 +216,7 @@ export class MusicianService {
         phone: true,
         birthdate: true,
         profile_visibility: true,
+        profile_picture_url: true,
         created_at: true,
 
         places: {
@@ -236,10 +237,12 @@ export class MusicianService {
 
         musician_instrument: {
           select: {
+            musician_instrument_id: true,
             level: true,
             is_primary: true,
             instrument: {
               select: {
+                instrument_id: true,
                 name: true,
                 category: true,
               },
@@ -431,6 +434,7 @@ export class MusicianService {
         display_name: true,
         bio: true,
         profile_visibility: true,
+        profile_picture_url: true,
         created_at: true,
 
         places: {

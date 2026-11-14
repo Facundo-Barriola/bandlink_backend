@@ -51,6 +51,12 @@ export class BandsController {
     return this.bandsService.getReceivedBandInvites(req.user.userId);
   }
 
+  @Get('user/:userId')
+  @UseGuards(JwtAuthGuard)
+  getBandsByUser(@Param('userId') userId: string) {
+    return this.bandsService.getBandsByUser(userId);
+  }
+
   @Get(':bandId')
   @UseGuards(JwtAuthGuard)
   getBand(@Param('bandId') bandId: string) {

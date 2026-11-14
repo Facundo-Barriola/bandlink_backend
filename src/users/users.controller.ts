@@ -1,8 +1,30 @@
-import { Controller, Get, Patch, Body, Req, UseGuards } from '@nestjs/common';
+import {
+    Controller, Get, Patch, Body, Req, UseGuards,
+    UseInterceptors, UploadedFile, BadRequestException,
+} from '@nestjs/common';
 import { Request } from 'express';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { extname, join } from 'path';
+import { mkdirSync } from 'fs';
+import { randomUUID } from 'crypto';
 import { UsersService } from './users.service';
 import { UpdateMeDTO } from './dto/update-me.dto';
+
+const avatarStorage = diskStorage({
+    destination: (_req, _file, cb) => {
+        const uploadPath = join(process.cwd(), 'uploads', 'media');
+        mkdirSync(uploadPath, { recursive: true });
+        cb(null, uploadPath);
+    },
+    filename: (_req, file, cb) => {
+        const safeExt = extname(file.originalname || '');
+        cb(null, `${randomUUID()}${safeExt}`);
+    },
+});
+
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 @Controller('users')
 export class UsersController {
@@ -21,5 +43,19 @@ export class UsersController {
         @Body() dto: UpdateMeDTO,
     ) {
         return this.usersService.updateMe(req.user.userId, dto);
+    }
+
+    @Patch('me/avatar')
+    @UseGuards(JwtAuthGuard)
+    @UseInterceptors(FileInterceptor('file', { storage: avatarStorage }))
+    updateAvatar(
+        @Req() req: Request & { user: any },
+        @UploadedFile() file: Express.Multer.File,
+    ) {
+        if (!file) throw new BadRequestException('Debes enviar un archivo');
+        if (!ALLOWED_IMAGE_TYPES.includes(file.mimetype)) {
+            throw new BadRequestException('Solo se permiten imágenes (jpeg, png, webp)');
+        }
+        return this.usersService.updateAvatar(req.user.userId, file);
     }
 }

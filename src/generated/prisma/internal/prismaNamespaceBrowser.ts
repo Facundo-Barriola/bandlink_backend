@@ -205,6 +205,7 @@ export const UsersScalarFieldEnum = {
   birthdate: 'birthdate',
   place_id: 'place_id',
   profile_visibility: 'profile_visibility',
+  profile_picture_url: 'profile_picture_url',
   is_active: 'is_active',
   email_verified: 'email_verified',
   created_at: 'created_at',
@@ -825,6 +826,7 @@ export const StudiosScalarFieldEnum = {
   description: 'description',
   place_id: 'place_id',
   phone: 'phone',
+  profile_picture_url: 'profile_picture_url',
   is_active: 'is_active',
   created_at: 'created_at'
 } as const

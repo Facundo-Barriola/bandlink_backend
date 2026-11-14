@@ -163,6 +163,7 @@ export class MediaService {
                         user_media: true,
                         studio_media: true,
                         room_media: true,
+                        band_media: true,
                         post_media: true,
                         message_attachments: true,
                     },
@@ -178,6 +179,7 @@ export class MediaService {
             media._count.user_media +
             media._count.studio_media +
             media._count.room_media +
+            media._count.band_media +
             media._count.post_media +
             media._count.message_attachments;
 
@@ -571,4 +573,180 @@ export class MediaService {
             );
         }
     }
+    // ── Band media ──────────────────────────────────────────────────────────────
+
+    private async ensureBandMember(
+        tx: Prisma.TransactionClient,
+        userId: string,
+        bandId: string,
+    ) {
+        const band = await tx.bands.findUnique({
+            where: { band_id: bandId },
+            select: { band_id: true, owner_user_id: true },
+        });
+
+        if (!band) throw new NotFoundException('Banda no encontrada');
+
+        if (band.owner_user_id === userId) return band;
+
+        const member = await tx.band_members.findFirst({
+            where: { band_id: bandId, user_id: userId, left_at: null },
+            select: { band_member_id: true },
+        });
+
+        if (!member) throw new ForbiddenException('No sos miembro de esta banda');
+
+        return band;
+    }
+
+    async uploadBandMedia(
+        userId: string,
+        bandId: string,
+        file: Express.Multer.File,
+        dto: UploadMediaDTO,
+    ) {
+        this.validateFile(file);
+        let oldStorageKey: string | null = null;
+
+        try {
+            const result = await this.prisma.$transaction(async (tx) => {
+                const band = await this.ensureBandMember(tx, userId, bandId);
+
+                if (dto.kind === 'avatar' && band.owner_user_id !== userId) {
+                    throw new ForbiddenException(
+                        'Solo el dueño puede cambiar la foto de perfil de la banda',
+                    );
+                }
+
+                // Replace existing avatar if uploading a new one
+                if (dto.kind === 'avatar') {
+                    const existingAvatar = await tx.band_media.findFirst({
+                        where: { band_id: bandId, kind: 'avatar' },
+                        select: { media_id: true },
+                    });
+                    if (existingAvatar) {
+                        await tx.band_media.deleteMany({
+                            where: { band_id: bandId, kind: 'avatar' },
+                        });
+                        oldStorageKey = await this.deleteMediaIfOrphan(
+                            tx,
+                            existingAvatar.media_id,
+                        );
+                    }
+                }
+
+                const media = await this.createMediaRecord(tx, userId, file);
+
+                await tx.band_media.create({
+                    data: {
+                        band_id: bandId,
+                        media_id: media.media_id,
+                        kind: dto.kind,
+                        sort_order: dto.sort_order ?? 0,
+                    },
+                });
+
+                return { message: 'Media de la banda subida correctamente', media };
+            });
+
+            if (oldStorageKey) await this.deletePhysicalFile(oldStorageKey);
+
+            return result;
+        } catch (error) {
+            await this.deletePhysicalFile(file.filename);
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException
+            ) throw error;
+            throw new InternalServerErrorException('Error al subir la media de la banda');
+        }
+    }
+
+    async listBandMedia(bandId: string) {
+        const band = await this.prisma.bands.findUnique({
+            where: { band_id: bandId },
+            select: { band_id: true },
+        });
+
+        if (!band) throw new NotFoundException('Banda no encontrada');
+
+        return this.prisma.band_media.findMany({
+            where: { band_id: bandId },
+            select: {
+                kind: true,
+                sort_order: true,
+                created_at: true,
+                media: {
+                    select: {
+                        media_id: true,
+                        url: true,
+                        original_filename: true,
+                        media_type: true,
+                        mime_type: true,
+                        size_bytes: true,
+                        uploaded_by: true,
+                        created_at: true,
+                    },
+                },
+            },
+            orderBy: [{ sort_order: 'asc' }, { created_at: 'asc' }],
+        });
+    }
+
+    async deleteBandMedia(userId: string, bandId: string, mediaId: string) {
+        let storageKeyToDelete: string | null = null;
+
+        try {
+            await this.prisma.$transaction(async (tx) => {
+                const band = await tx.bands.findUnique({
+                    where: { band_id: bandId },
+                    select: { owner_user_id: true },
+                });
+
+                if (!band) throw new NotFoundException('Banda no encontrada');
+
+                const relation = await tx.band_media.findFirst({
+                    where: { band_id: bandId, media_id: mediaId },
+                    select: {
+                        media_id: true,
+                        media: { select: { uploaded_by: true } },
+                    },
+                });
+
+                if (!relation) {
+                    throw new NotFoundException('Media no encontrada para esta banda');
+                }
+
+                const isOwner = band.owner_user_id === userId;
+                const isUploader = relation.media.uploaded_by === userId;
+
+                if (!isOwner && !isUploader) {
+                    throw new ForbiddenException(
+                        'No tenés permisos para eliminar esta media',
+                    );
+                }
+
+                await tx.band_media.deleteMany({
+                    where: { band_id: bandId, media_id: mediaId },
+                });
+
+                storageKeyToDelete = await this.deleteMediaIfOrphan(tx, mediaId);
+            });
+
+            if (storageKeyToDelete) {
+                await this.deletePhysicalFile(storageKeyToDelete);
+            }
+
+            return { message: 'Media de la banda eliminada correctamente' };
+        } catch (error) {
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException
+            ) throw error;
+            throw new InternalServerErrorException(
+                'Error al eliminar la media de la banda',
+            );
+        }
+    }
+
 }

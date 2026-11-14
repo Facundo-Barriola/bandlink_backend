@@ -116,7 +116,7 @@ export class AuthService {
         username: user.username,
         displayName: user.display_name,
         emailVerified: user.email_verified,
-        role: (user.user_roles[0]?.role ?? null) as 'musician' | 'studio' | null,
+        role: (user.user_roles[0]?.role ?? null) as 'MUSICIAN' | 'STUDIO_OWNER' | null,
       }
     };
   }
@@ -211,6 +211,7 @@ export class AuthService {
       throw new InternalServerErrorException('No se pudo crear el usuario');
     }
   }
+
 
   async forgotPassword(dto: ForgotPasswordDTO) {
     const genericMessage = 'Te enviamos instrucciones para restablecer la contraseña';

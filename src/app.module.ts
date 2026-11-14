@@ -17,6 +17,7 @@ import { GeoModule } from './geo/geo.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { DiscoveryModule } from './discovery/discovery.module';
 import {RemindersModule} from './reminders/reminders.module';
+import { ChatModule } from './chat/chat.module';
 @Module({
   imports: [
     PrismaModule, 
@@ -35,6 +36,7 @@ import {RemindersModule} from './reminders/reminders.module';
     ReviewsModule,
     DiscoveryModule,
     RemindersModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService],
