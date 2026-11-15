@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsIn, IsInt, IsOptional, IsString, IsUUID, MaxLength, Max, Min,  IsDate } from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsString, IsUUID, MaxLength, Min,  IsDate } from 'class-validator';
 
 
 export class CreateEventDTO {
@@ -9,11 +9,11 @@ export class CreateEventDTO {
     host_band_id?: string;
 
     @IsString()
-    @Max(30)
+    @MaxLength(30)
     title!: string;
 
     @IsString()
-    @Max(255)
+    @MaxLength(255)
     @IsOptional()
     description?: string;
 

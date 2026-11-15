@@ -635,6 +635,8 @@ export const PaymentsScalarFieldEnum = {
   mp_preference_id: 'mp_preference_id',
   mp_payment_id: 'mp_payment_id',
   mp_merchant_order_id: 'mp_merchant_order_id',
+  mp_collector_id: 'mp_collector_id',
+  marketplace_fee: 'marketplace_fee',
   external_reference: 'external_reference',
   raw_last_response: 'raw_last_response',
   created_at: 'created_at',

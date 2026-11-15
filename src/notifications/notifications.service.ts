@@ -9,6 +9,7 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { PushService } from './push.service';
 import { RegisterPushDTO } from './dto/register-push.dto';
+import { NotificationsGateway } from './notifications.gateway';
 
 
 const PUSH_TITLES: Record<string, string> = {
@@ -25,12 +26,30 @@ const PUSH_TITLES: Record<string, string> = {
   booking_reminder: 'Recordatorio de reserva',
 };
 
+const NOTIFICATION_SELECT = {
+  notification_id: true,
+  notification_type: true,
+  payload: true,
+  read_at: true,
+  created_at: true,
+} satisfies Prisma.notificationsSelect;
+
+/** Claves del payload que identifican a la persona que generó la notificación. */
+type BookingCtx = {
+  booking_id: string;
+  starts_at: Date | null;
+  rehearsal_rooms: { name: string | null; studios: { studio_id: string; name: string | null } | null } | null;
+};
+
+const USER_KEYS = ['from_user_id', 'by_user_id', 'follower_user_id', 'sender_user_id', 'user_id'];
+
 @Injectable()
 export class NotificationsService {
   private readonly logger = new Logger(NotificationsService.name);
 
   constructor(private readonly prisma: PrismaService,
     private readonly push: PushService,
+    private readonly gateway: NotificationsGateway,
   ) {}
 
   async createNotification(
@@ -39,13 +58,17 @@ export class NotificationsService {
     payload: Prisma.InputJsonValue = {},
   ): Promise<void> {
     try {
-      await this.prisma.notifications.create({
+      const created = await this.prisma.notifications.create({
         data: {
           user_id: userId,
           notification_type: type,
           payload,
         },
+        select: NOTIFICATION_SELECT,
       });
+      // Tiempo real: se la mandamos ya enriquecida al usuario si está conectado
+      const [enriched] = await this.enrich([created]);
+      this.gateway.emitToUser(userId, 'notification', enriched);
     } catch (error) {
       console.error('ERROR CREATE NOTIFICATION =>', error);
     }
@@ -53,23 +76,98 @@ export class NotificationsService {
   }
 
   async getMyNotifications(userId: string) {
-    return this.prisma.notifications.findMany({
+    const rows = await this.prisma.notifications.findMany({
       where: {
         user_id: userId,
         created_at: {
           gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
         },
       },
-      select: {
-        notification_id: true,
-        notification_type: true,
-        payload: true,
-        read_at: true,
-        created_at: true,
-      },
+      select: NOTIFICATION_SELECT,
       orderBy: { created_at: 'desc' },
       take: 50,
     });
+    return this.enrich(rows);
+  }
+
+  /**
+   * Los payloads solo guardan ids. Para mostrar textos como "Juan aceptó tu
+   * solicitud" resolvemos en lote los nombres de usuarios, eventos, bandas y salas.
+   */
+  private async enrich<T extends { payload: Prisma.JsonValue | null }>(rows: T[]) {
+    const userIds = new Set<string>();
+    const eventIds = new Set<string>();
+    const bandIds = new Set<string>();
+    const studioIds = new Set<string>();
+    const bookingIds = new Set<string>();
+
+    const str = (v: unknown) => (typeof v === 'string' && v.length > 0 ? v : null);
+
+    for (const r of rows) {
+      const p = (r.payload ?? {}) as Record<string, unknown>;
+      for (const k of USER_KEYS) { const v = str(p[k]); if (v) userIds.add(v); }
+      const ev = str(p.event_id); if (ev) eventIds.add(ev);
+      const bd = str(p.band_id); if (bd) bandIds.add(bd);
+      const st = str(p.studio_id); if (st) studioIds.add(st);
+      const bk = str(p.booking_id); if (bk) bookingIds.add(bk);
+    }
+
+    try {
+      const [users, events, bands, studios, bookings] = await Promise.all([
+        userIds.size
+          ? this.prisma.users.findMany({ where: { user_id: { in: [...userIds] } }, select: { user_id: true, display_name: true, username: true } })
+          : [],
+        eventIds.size
+          ? this.prisma.events.findMany({ where: { event_id: { in: [...eventIds] } }, select: { event_id: true, title: true } })
+          : [],
+        bandIds.size
+          ? this.prisma.bands.findMany({ where: { band_id: { in: [...bandIds] } }, select: { band_id: true, name: true } })
+          : [],
+        studioIds.size
+          ? this.prisma.studios.findMany({ where: { studio_id: { in: [...studioIds] } }, select: { studio_id: true, name: true } })
+          : [],
+        bookingIds.size
+          ? this.prisma.bookings.findMany({
+              where: { booking_id: { in: [...bookingIds] } },
+              select: {
+                booking_id: true,
+                starts_at: true,
+                rehearsal_rooms: { select: { name: true, studios: { select: { studio_id: true, name: true } } } },
+              },
+            })
+          : [],
+      ]);
+
+      const userName = new Map<string, string>(users.map((u) => [u.user_id, u.display_name || u.username] as [string, string]));
+      const eventTitle = new Map<string, string>(events.map((e) => [e.event_id, e.title] as [string, string]));
+      const bandName = new Map<string, string>(bands.map((b) => [b.band_id, b.name] as [string, string]));
+      const studioName = new Map<string, string>(studios.map((s) => [s.studio_id, s.name] as [string, string]));
+      const bookingInfo = new Map<string, BookingCtx>(bookings.map((b) => [b.booking_id, b] as [string, BookingCtx]));
+
+      return rows.map((r) => {
+        const p = (r.payload ?? {}) as Record<string, unknown>;
+        const actorId = USER_KEYS.map((k) => str(p[k])).find(Boolean) ?? null;
+        const booking = str(p.booking_id) ? bookingInfo.get(str(p.booking_id)!) : undefined;
+        return {
+          ...r,
+          context: {
+            actor_name: actorId ? userName.get(actorId) ?? null : null,
+            event_title: (str(p.event_id) && eventTitle.get(str(p.event_id)!)) || str(p.event_title),
+            band_name: str(p.band_id) ? bandName.get(str(p.band_id)!) ?? null : null,
+            studio_name:
+              (str(p.studio_id) && studioName.get(str(p.studio_id)!)) ||
+              booking?.rehearsal_rooms?.studios?.name ||
+              str(p.studio_name),
+            studio_id: str(p.studio_id) ?? booking?.rehearsal_rooms?.studios?.studio_id ?? null,
+            room_name: booking?.rehearsal_rooms?.name ?? str(p.room_name),
+            starts_at: booking?.starts_at?.toISOString() ?? str(p.starts_at),
+          },
+        };
+      });
+    } catch (error) {
+      console.error('ERROR ENRICH NOTIFICATIONS =>', error);
+      return rows.map((r) => ({ ...r, context: {} }));
+    }
   }
 
   async markAsRead(userId: string, notificationId: string) {

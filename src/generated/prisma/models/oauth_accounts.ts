@@ -215,7 +215,7 @@ export type oauth_accountsWhereInput = {
   oauth_account_id?: Prisma.UuidFilter<"oauth_accounts"> | string
   user_id?: Prisma.UuidFilter<"oauth_accounts"> | string
   provider?: Prisma.StringFilter<"oauth_accounts"> | string
-  provider_user_id?: Prisma.UuidFilter<"oauth_accounts"> | string
+  provider_user_id?: Prisma.StringFilter<"oauth_accounts"> | string
   access_token?: Prisma.StringNullableFilter<"oauth_accounts"> | string | null
   refresh_token?: Prisma.StringNullableFilter<"oauth_accounts"> | string | null
   token_expires_at?: Prisma.DateTimeNullableFilter<"oauth_accounts"> | Date | string | null
@@ -248,7 +248,7 @@ export type oauth_accountsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.oauth_accountsWhereInput | Prisma.oauth_accountsWhereInput[]
   user_id?: Prisma.UuidFilter<"oauth_accounts"> | string
   provider?: Prisma.StringFilter<"oauth_accounts"> | string
-  provider_user_id?: Prisma.UuidFilter<"oauth_accounts"> | string
+  provider_user_id?: Prisma.StringFilter<"oauth_accounts"> | string
   access_token?: Prisma.StringNullableFilter<"oauth_accounts"> | string | null
   refresh_token?: Prisma.StringNullableFilter<"oauth_accounts"> | string | null
   token_expires_at?: Prisma.DateTimeNullableFilter<"oauth_accounts"> | Date | string | null
@@ -281,7 +281,7 @@ export type oauth_accountsScalarWhereWithAggregatesInput = {
   oauth_account_id?: Prisma.UuidWithAggregatesFilter<"oauth_accounts"> | string
   user_id?: Prisma.UuidWithAggregatesFilter<"oauth_accounts"> | string
   provider?: Prisma.StringWithAggregatesFilter<"oauth_accounts"> | string
-  provider_user_id?: Prisma.UuidWithAggregatesFilter<"oauth_accounts"> | string
+  provider_user_id?: Prisma.StringWithAggregatesFilter<"oauth_accounts"> | string
   access_token?: Prisma.StringNullableWithAggregatesFilter<"oauth_accounts"> | string | null
   refresh_token?: Prisma.StringNullableWithAggregatesFilter<"oauth_accounts"> | string | null
   token_expires_at?: Prisma.DateTimeNullableWithAggregatesFilter<"oauth_accounts"> | Date | string | null
@@ -538,7 +538,7 @@ export type oauth_accountsScalarWhereInput = {
   oauth_account_id?: Prisma.UuidFilter<"oauth_accounts"> | string
   user_id?: Prisma.UuidFilter<"oauth_accounts"> | string
   provider?: Prisma.StringFilter<"oauth_accounts"> | string
-  provider_user_id?: Prisma.UuidFilter<"oauth_accounts"> | string
+  provider_user_id?: Prisma.StringFilter<"oauth_accounts"> | string
   access_token?: Prisma.StringNullableFilter<"oauth_accounts"> | string | null
   refresh_token?: Prisma.StringNullableFilter<"oauth_accounts"> | string | null
   token_expires_at?: Prisma.DateTimeNullableFilter<"oauth_accounts"> | Date | string | null

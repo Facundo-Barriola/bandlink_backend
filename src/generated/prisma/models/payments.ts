@@ -28,10 +28,12 @@ export type AggregatePayments = {
 
 export type PaymentsAvgAggregateOutputType = {
   amount: runtime.Decimal | null
+  marketplace_fee: runtime.Decimal | null
 }
 
 export type PaymentsSumAggregateOutputType = {
   amount: runtime.Decimal | null
+  marketplace_fee: runtime.Decimal | null
 }
 
 export type PaymentsMinAggregateOutputType = {
@@ -45,6 +47,8 @@ export type PaymentsMinAggregateOutputType = {
   mp_preference_id: string | null
   mp_payment_id: string | null
   mp_merchant_order_id: string | null
+  mp_collector_id: string | null
+  marketplace_fee: runtime.Decimal | null
   external_reference: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -62,6 +66,8 @@ export type PaymentsMaxAggregateOutputType = {
   mp_preference_id: string | null
   mp_payment_id: string | null
   mp_merchant_order_id: string | null
+  mp_collector_id: string | null
+  marketplace_fee: runtime.Decimal | null
   external_reference: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -79,6 +85,8 @@ export type PaymentsCountAggregateOutputType = {
   mp_preference_id: number
   mp_payment_id: number
   mp_merchant_order_id: number
+  mp_collector_id: number
+  marketplace_fee: number
   external_reference: number
   raw_last_response: number
   created_at: number
@@ -90,10 +98,12 @@ export type PaymentsCountAggregateOutputType = {
 
 export type PaymentsAvgAggregateInputType = {
   amount?: true
+  marketplace_fee?: true
 }
 
 export type PaymentsSumAggregateInputType = {
   amount?: true
+  marketplace_fee?: true
 }
 
 export type PaymentsMinAggregateInputType = {
@@ -107,6 +117,8 @@ export type PaymentsMinAggregateInputType = {
   mp_preference_id?: true
   mp_payment_id?: true
   mp_merchant_order_id?: true
+  mp_collector_id?: true
+  marketplace_fee?: true
   external_reference?: true
   created_at?: true
   updated_at?: true
@@ -124,6 +136,8 @@ export type PaymentsMaxAggregateInputType = {
   mp_preference_id?: true
   mp_payment_id?: true
   mp_merchant_order_id?: true
+  mp_collector_id?: true
+  marketplace_fee?: true
   external_reference?: true
   created_at?: true
   updated_at?: true
@@ -141,6 +155,8 @@ export type PaymentsCountAggregateInputType = {
   mp_preference_id?: true
   mp_payment_id?: true
   mp_merchant_order_id?: true
+  mp_collector_id?: true
+  marketplace_fee?: true
   external_reference?: true
   raw_last_response?: true
   created_at?: true
@@ -246,6 +262,8 @@ export type PaymentsGroupByOutputType = {
   mp_preference_id: string | null
   mp_payment_id: string | null
   mp_merchant_order_id: string | null
+  mp_collector_id: string | null
+  marketplace_fee: runtime.Decimal | null
   external_reference: string | null
   raw_last_response: runtime.JsonValue | null
   created_at: Date
@@ -287,6 +305,8 @@ export type paymentsWhereInput = {
   mp_preference_id?: Prisma.StringNullableFilter<"payments"> | string | null
   mp_payment_id?: Prisma.StringNullableFilter<"payments"> | string | null
   mp_merchant_order_id?: Prisma.StringNullableFilter<"payments"> | string | null
+  mp_collector_id?: Prisma.StringNullableFilter<"payments"> | string | null
+  marketplace_fee?: Prisma.DecimalNullableFilter<"payments"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.StringNullableFilter<"payments"> | string | null
   raw_last_response?: Prisma.JsonNullableFilter<"payments">
   created_at?: Prisma.DateTimeFilter<"payments"> | Date | string
@@ -308,6 +328,8 @@ export type paymentsOrderByWithRelationInput = {
   mp_preference_id?: Prisma.SortOrderInput | Prisma.SortOrder
   mp_payment_id?: Prisma.SortOrderInput | Prisma.SortOrder
   mp_merchant_order_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  mp_collector_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrderInput | Prisma.SortOrder
   external_reference?: Prisma.SortOrderInput | Prisma.SortOrder
   raw_last_response?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -332,6 +354,8 @@ export type paymentsWhereUniqueInput = Prisma.AtLeast<{
   mp_preference_id?: Prisma.StringNullableFilter<"payments"> | string | null
   mp_payment_id?: Prisma.StringNullableFilter<"payments"> | string | null
   mp_merchant_order_id?: Prisma.StringNullableFilter<"payments"> | string | null
+  mp_collector_id?: Prisma.StringNullableFilter<"payments"> | string | null
+  marketplace_fee?: Prisma.DecimalNullableFilter<"payments"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.StringNullableFilter<"payments"> | string | null
   raw_last_response?: Prisma.JsonNullableFilter<"payments">
   created_at?: Prisma.DateTimeFilter<"payments"> | Date | string
@@ -353,6 +377,8 @@ export type paymentsOrderByWithAggregationInput = {
   mp_preference_id?: Prisma.SortOrderInput | Prisma.SortOrder
   mp_payment_id?: Prisma.SortOrderInput | Prisma.SortOrder
   mp_merchant_order_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  mp_collector_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrderInput | Prisma.SortOrder
   external_reference?: Prisma.SortOrderInput | Prisma.SortOrder
   raw_last_response?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -379,6 +405,8 @@ export type paymentsScalarWhereWithAggregatesInput = {
   mp_preference_id?: Prisma.StringNullableWithAggregatesFilter<"payments"> | string | null
   mp_payment_id?: Prisma.StringNullableWithAggregatesFilter<"payments"> | string | null
   mp_merchant_order_id?: Prisma.StringNullableWithAggregatesFilter<"payments"> | string | null
+  mp_collector_id?: Prisma.StringNullableWithAggregatesFilter<"payments"> | string | null
+  marketplace_fee?: Prisma.DecimalNullableWithAggregatesFilter<"payments"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.StringNullableWithAggregatesFilter<"payments"> | string | null
   raw_last_response?: Prisma.JsonNullableWithAggregatesFilter<"payments">
   created_at?: Prisma.DateTimeWithAggregatesFilter<"payments"> | Date | string
@@ -396,6 +424,8 @@ export type paymentsCreateInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -417,6 +447,8 @@ export type paymentsUncheckedCreateInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -436,6 +468,8 @@ export type paymentsUpdateInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -457,6 +491,8 @@ export type paymentsUncheckedUpdateInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +513,8 @@ export type paymentsCreateManyInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -494,6 +532,8 @@ export type paymentsUpdateManyMutationInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -512,6 +552,8 @@ export type paymentsUncheckedUpdateManyInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -545,6 +587,8 @@ export type paymentsCountOrderByAggregateInput = {
   mp_preference_id?: Prisma.SortOrder
   mp_payment_id?: Prisma.SortOrder
   mp_merchant_order_id?: Prisma.SortOrder
+  mp_collector_id?: Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrder
   external_reference?: Prisma.SortOrder
   raw_last_response?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -554,6 +598,7 @@ export type paymentsCountOrderByAggregateInput = {
 
 export type paymentsAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrder
 }
 
 export type paymentsMaxOrderByAggregateInput = {
@@ -567,6 +612,8 @@ export type paymentsMaxOrderByAggregateInput = {
   mp_preference_id?: Prisma.SortOrder
   mp_payment_id?: Prisma.SortOrder
   mp_merchant_order_id?: Prisma.SortOrder
+  mp_collector_id?: Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrder
   external_reference?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -584,6 +631,8 @@ export type paymentsMinOrderByAggregateInput = {
   mp_preference_id?: Prisma.SortOrder
   mp_payment_id?: Prisma.SortOrder
   mp_merchant_order_id?: Prisma.SortOrder
+  mp_collector_id?: Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrder
   external_reference?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -592,6 +641,7 @@ export type paymentsMinOrderByAggregateInput = {
 
 export type paymentsSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  marketplace_fee?: Prisma.SortOrder
 }
 
 export type paymentsCreateNestedManyWithoutBookingsInput = {
@@ -674,6 +724,8 @@ export type paymentsCreateWithoutBookingsInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -693,6 +745,8 @@ export type paymentsUncheckedCreateWithoutBookingsInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -742,6 +796,8 @@ export type paymentsScalarWhereInput = {
   mp_preference_id?: Prisma.StringNullableFilter<"payments"> | string | null
   mp_payment_id?: Prisma.StringNullableFilter<"payments"> | string | null
   mp_merchant_order_id?: Prisma.StringNullableFilter<"payments"> | string | null
+  mp_collector_id?: Prisma.StringNullableFilter<"payments"> | string | null
+  marketplace_fee?: Prisma.DecimalNullableFilter<"payments"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.StringNullableFilter<"payments"> | string | null
   raw_last_response?: Prisma.JsonNullableFilter<"payments">
   created_at?: Prisma.DateTimeFilter<"payments"> | Date | string
@@ -759,6 +815,8 @@ export type paymentsCreateWithoutPayment_webhooksInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -779,6 +837,8 @@ export type paymentsUncheckedCreateWithoutPayment_webhooksInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -813,6 +873,8 @@ export type paymentsUpdateWithoutPayment_webhooksInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -833,6 +895,8 @@ export type paymentsUncheckedUpdateWithoutPayment_webhooksInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -851,6 +915,8 @@ export type paymentsCreateWithoutRefundsInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -871,6 +937,8 @@ export type paymentsUncheckedCreateWithoutRefundsInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -905,6 +973,8 @@ export type paymentsUpdateWithoutRefundsInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -925,6 +995,8 @@ export type paymentsUncheckedUpdateWithoutRefundsInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -943,6 +1015,8 @@ export type paymentsCreateManyBookingsInput = {
   mp_preference_id?: string | null
   mp_payment_id?: string | null
   mp_merchant_order_id?: string | null
+  mp_collector_id?: string | null
+  marketplace_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
@@ -960,6 +1034,8 @@ export type paymentsUpdateWithoutBookingsInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -979,6 +1055,8 @@ export type paymentsUncheckedUpdateWithoutBookingsInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -998,6 +1076,8 @@ export type paymentsUncheckedUpdateManyWithoutBookingsInput = {
   mp_preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mp_merchant_order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mp_collector_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marketplace_fee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   external_reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   raw_last_response?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1056,6 +1136,8 @@ export type paymentsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   mp_preference_id?: boolean
   mp_payment_id?: boolean
   mp_merchant_order_id?: boolean
+  mp_collector_id?: boolean
+  marketplace_fee?: boolean
   external_reference?: boolean
   raw_last_response?: boolean
   created_at?: boolean
@@ -1078,6 +1160,8 @@ export type paymentsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   mp_preference_id?: boolean
   mp_payment_id?: boolean
   mp_merchant_order_id?: boolean
+  mp_collector_id?: boolean
+  marketplace_fee?: boolean
   external_reference?: boolean
   raw_last_response?: boolean
   created_at?: boolean
@@ -1097,6 +1181,8 @@ export type paymentsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   mp_preference_id?: boolean
   mp_payment_id?: boolean
   mp_merchant_order_id?: boolean
+  mp_collector_id?: boolean
+  marketplace_fee?: boolean
   external_reference?: boolean
   raw_last_response?: boolean
   created_at?: boolean
@@ -1116,6 +1202,8 @@ export type paymentsSelectScalar = {
   mp_preference_id?: boolean
   mp_payment_id?: boolean
   mp_merchant_order_id?: boolean
+  mp_collector_id?: boolean
+  marketplace_fee?: boolean
   external_reference?: boolean
   raw_last_response?: boolean
   created_at?: boolean
@@ -1123,7 +1211,7 @@ export type paymentsSelectScalar = {
   approved_at?: boolean
 }
 
-export type paymentsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"payment_id" | "booking_id" | "provider" | "amount" | "currency" | "status" | "status_detail" | "mp_preference_id" | "mp_payment_id" | "mp_merchant_order_id" | "external_reference" | "raw_last_response" | "created_at" | "updated_at" | "approved_at", ExtArgs["result"]["payments"]>
+export type paymentsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"payment_id" | "booking_id" | "provider" | "amount" | "currency" | "status" | "status_detail" | "mp_preference_id" | "mp_payment_id" | "mp_merchant_order_id" | "mp_collector_id" | "marketplace_fee" | "external_reference" | "raw_last_response" | "created_at" | "updated_at" | "approved_at", ExtArgs["result"]["payments"]>
 export type paymentsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   payment_webhooks?: boolean | Prisma.payments$payment_webhooksArgs<ExtArgs>
   bookings?: boolean | Prisma.bookingsDefaultArgs<ExtArgs>
@@ -1155,6 +1243,14 @@ export type $paymentsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     mp_preference_id: string | null
     mp_payment_id: string | null
     mp_merchant_order_id: string | null
+    /**
+     * Cuenta de Mercado Pago (user_id) que cobró el pago: la de la sala en modo marketplace
+     */
+    mp_collector_id: string | null
+    /**
+     * Comisión de BandLink retenida en el pago (marketplace_fee)
+     */
+    marketplace_fee: runtime.Decimal | null
     external_reference: string | null
     raw_last_response: runtime.JsonValue | null
     created_at: Date
@@ -1596,6 +1692,8 @@ export interface paymentsFieldRefs {
   readonly mp_preference_id: Prisma.FieldRef<"payments", 'String'>
   readonly mp_payment_id: Prisma.FieldRef<"payments", 'String'>
   readonly mp_merchant_order_id: Prisma.FieldRef<"payments", 'String'>
+  readonly mp_collector_id: Prisma.FieldRef<"payments", 'String'>
+  readonly marketplace_fee: Prisma.FieldRef<"payments", 'Decimal'>
   readonly external_reference: Prisma.FieldRef<"payments", 'String'>
   readonly raw_last_response: Prisma.FieldRef<"payments", 'Json'>
   readonly created_at: Prisma.FieldRef<"payments", 'DateTime'>

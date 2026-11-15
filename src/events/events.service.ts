@@ -925,6 +925,14 @@ export class EventsService {
           lng: true,
         },
       },
+      event_band_attendance: {
+        where: { status: EVENT_STATUS_ATTENDING },
+        select: {
+          band_id: true,
+          status: true,
+          bands: { select: { band_id: true, name: true } },
+        },
+      },
       _count: {
         select: {
           event_attendees: true,

@@ -13,6 +13,7 @@ import { Prisma } from 'src/generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import type { Response as ExpressResponse } from 'express';
 import { NotificationsService } from 'src/notifications/notifications.service';
+import { MpAccountsService } from './mp-accounts.service';
 
 
 const MERCADO_PAGO_API_BASE = 'https://api.mercadopago.com';
@@ -20,10 +21,26 @@ const MERCADO_PAGO_API_BASE = 'https://api.mercadopago.com';
 export class PaymentsService {
     constructor(private readonly prisma: PrismaService,
         private readonly notificationsService: NotificationsService,
+        private readonly mpAccounts: MpAccountsService,
     ) { }
 
     async createCheckoutProPreference(userId: string, bookingId: string) {
         try {
+            // Marketplace: el pago se crea con el token de la sala para que el dinero
+            // vaya a su cuenta. Se resuelve fuera de la transacción (puede renovar el token).
+            const ownerRow = await this.prisma.bookings.findUnique({
+                where: { booking_id: bookingId },
+                select: { rehearsal_rooms: { select: { studios: { select: { owner_user_id: true } } } } },
+            });
+            const seller = ownerRow
+                ? await this.mpAccounts.getSellerCredentials(ownerRow.rehearsal_rooms.studios.owner_user_id)
+                : null;
+            if (ownerRow && !seller && process.env.MP_ALLOW_PLATFORM_COLLECTION !== 'true') {
+                throw new BadRequestException(
+                    'Esta sala todavía no habilitó el pago online. Podés confirmar la reserva y pagar en la sala.',
+                );
+            }
+
             return await this.prisma.$transaction(async (tx) => {
                 const booking = await tx.bookings.findUnique({
                     where: {
@@ -151,12 +168,22 @@ export class PaymentsService {
                     select: {
                         payment_id: true,
                         mp_preference_id: true,
+                        mp_collector_id: true,
                         raw_last_response: true,
                         created_at: true,
                     },
                 });
 
-                if (existingPendingPayment?.raw_last_response) {
+                // Solo reutilizamos el link si es reciente y se creó con la misma cuenta cobradora;
+                // si cambió la configuración (otra cuenta, otra comisión) se genera uno nuevo.
+                const REUSE_WINDOW_MS = 30 * 60 * 1000;
+                const sameCollector =
+                    (existingPendingPayment?.mp_collector_id ?? null) === (seller?.mpUserId ?? null);
+                const isRecent =
+                    !!existingPendingPayment &&
+                    Date.now() - existingPendingPayment.created_at.getTime() < REUSE_WINDOW_MS;
+
+                if (existingPendingPayment?.raw_last_response && sameCollector && isRecent) {
                     const raw = existingPendingPayment.raw_last_response as any;
 
                     return {
@@ -168,16 +195,15 @@ export class PaymentsService {
                     };
                 }
 
+                const marketplaceFee = seller ? this.mpAccounts.calculateFee(amount) : 0;
+
                 const preferenceResponse = await this.createMercadoPagoPreference({
                     external_reference: externalReference,
+                    // Comisión de BandLink (Split de pagos 1:1)
+                    ...(seller && marketplaceFee > 0 ? { marketplace_fee: marketplaceFee } : {}),
                     notification_url: `${backendUrl}/payments/webhooks/mercadopago`,
-                    payer: {
-                        email: booking.users.email,
-                        name:
-                            booking.users.display_name ||
-                            booking.users.username ||
-                            undefined,
-                    },
+                    // No enviamos payer: si el email del músico no coincide con la cuenta
+                    // logueada en MercadoPago (ej. comprador de prueba), el checkout bloquea el pago.
                     items: [
                         {
                             id: booking.booking_id,
@@ -193,8 +219,9 @@ export class PaymentsService {
                         pending: `${frontendUrl}/bookings/${booking.booking_id}/payment/pending`,
                         failure: `${frontendUrl}/bookings/${booking.booking_id}/payment/failure`,
                     },
-                    auto_return: 'approved',
-                });
+                    // MP rechaza auto_return si las back_urls no son https (ej. localhost)
+                    ...(frontendUrl.startsWith('https://') ? { auto_return: 'approved' } : {}),
+                }, seller?.accessToken);
 
                 const payment = await tx.payments.create({
                     data: {
@@ -207,6 +234,8 @@ export class PaymentsService {
                         mp_preference_id: preferenceResponse.id ?? null,
                         mp_payment_id: '',
                         mp_merchant_order_id: '',
+                        mp_collector_id: seller?.mpUserId ?? null,
+                        marketplace_fee: seller ? new Prisma.Decimal(marketplaceFee) : null,
                         external_reference: externalReference,
                         raw_last_response: preferenceResponse,
                         updated_at: new Date(),
@@ -362,9 +391,21 @@ export class PaymentsService {
         body: Record<string, any>,
     ) {
         try {
+            // MP también notifica otros tópicos (ej. merchant_order) a la misma URL.
+            // Solo procesamos pagos; el resto se confirma con 200 para que no reintente.
+            const topic = body?.type ?? body?.topic ?? query?.type ?? query?.topic ?? null;
+
+            if (topic && topic !== 'payment') {
+                return {
+                    received: true,
+                    ignored: true,
+                    reason: `Tópico ${topic} no procesado`,
+                };
+            }
+
+            // body.id es el id de la notificación, no del pago: no lo usamos.
             const paymentProviderId =
                 body?.data?.id ??
-                body?.id ??
                 query?.['data.id'] ??
                 query?.data_id ??
                 query?.id;
@@ -377,8 +418,15 @@ export class PaymentsService {
                 };
             }
 
-            const providerPayment = await this.getMercadoPagoPayment(
+            // En modo marketplace el pago pertenece a la cuenta de la sala (user_id del aviso)
+            const collectorId = body?.user_id ?? query?.user_id ?? null;
+            const seller = collectorId
+                ? await this.mpAccounts.getCredentialsByMpUserId(String(collectorId))
+                : null;
+
+            const providerPayment = await this.getMercadoPagoPaymentWithFallback(
                 String(paymentProviderId),
+                seller?.accessToken,
             );
 
             const preferenceId = providerPayment?.order?.id
@@ -754,9 +802,14 @@ export class PaymentsService {
                 );
             }
 
+            const collector = payment.mp_collector_id
+                ? await this.mpAccounts.getCredentialsByMpUserId(payment.mp_collector_id)
+                : null;
+
             const refundResponse = await this.createMercadoPagoRefund(
                 payment.mp_payment_id,
                 refundAmount,
+                collector?.accessToken,
             );
 
             const providerRefundId = String(refundResponse?.id ?? '');
@@ -954,8 +1007,9 @@ export class PaymentsService {
     private async createMercadoPagoRefund(
         mercadoPagoPaymentId: string,
         amount?: number,
+        sellerAccessToken?: string,
     ) {
-        const accessToken = this.getRequiredEnv(
+        const accessToken = sellerAccessToken ?? this.getRequiredEnv(
         'MP_ACCESS_TOKEN',
         'Falta configurar MP_ACCESS_TOKEN',
         );
@@ -1093,6 +1147,8 @@ export class PaymentsService {
                 mp_preference_id: true,
                 mp_payment_id: true,
                 mp_merchant_order_id: true,
+                mp_collector_id: true,
+                marketplace_fee: true,
                 external_reference: true,
                 raw_last_response: true,
                 created_at: true,
@@ -1384,8 +1440,8 @@ export class PaymentsService {
         }
     }
 
-    private async createMercadoPagoPreference(body: Record<string, any>) {
-        const accessToken = this.getRequiredEnv(
+    private async createMercadoPagoPreference(body: Record<string, any>, sellerAccessToken?: string) {
+        const accessToken = sellerAccessToken ?? this.getRequiredEnv(
             'MP_ACCESS_TOKEN',
             'Falta configurar MP_ACCESS_TOKEN',
         );
@@ -1415,8 +1471,20 @@ export class PaymentsService {
         return data;
     }
 
-    private async getMercadoPagoPayment(paymentId: string) {
-        const accessToken = this.getRequiredEnv(
+    /** Prueba primero con el token de la sala y, si falla, con el de la plataforma. */
+    private async getMercadoPagoPaymentWithFallback(paymentId: string, sellerAccessToken?: string) {
+        if (sellerAccessToken) {
+            try {
+                return await this.getMercadoPagoPayment(paymentId, sellerAccessToken);
+            } catch {
+                // sigue con el token de la plataforma
+            }
+        }
+        return this.getMercadoPagoPayment(paymentId);
+    }
+
+    private async getMercadoPagoPayment(paymentId: string, sellerAccessToken?: string) {
+        const accessToken = sellerAccessToken ?? this.getRequiredEnv(
             'MP_ACCESS_TOKEN',
             'Falta configurar MP_ACCESS_TOKEN',
         );

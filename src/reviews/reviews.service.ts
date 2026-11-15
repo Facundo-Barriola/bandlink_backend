@@ -533,7 +533,6 @@ export class ReviewsService {
           user_id: true,
           username: true,
           display_name: true,
-          email: true,
         },
       },
     } satisfies Prisma.studio_reviewsSelect;
@@ -552,7 +551,6 @@ export class ReviewsService {
           user_id: true,
           username: true,
           display_name: true,
-          email: true,
         },
       },
       users_user_reviews_user_reviewer_idTousers: {
@@ -560,7 +558,6 @@ export class ReviewsService {
           user_id: true,
           username: true,
           display_name: true,
-          email: true,
         },
       },
     } satisfies Prisma.user_reviewsSelect;
@@ -583,7 +580,6 @@ export class ReviewsService {
           user_id: true,
           username: true,
           display_name: true,
-          email: true,
         },
       },
     } satisfies Prisma.reportsSelect;

@@ -3,12 +3,14 @@ import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { AuthModule } from 'src/auth/auth.module';
 import { PushService } from './push.service';
+import { NotificationsGateway } from './notifications.gateway';
+import { JwtModule } from '@nestjs/jwt';
 
 @Global()
 @Module({
-  imports: [AuthModule],
+  imports: [AuthModule, JwtModule.register({ secret: process.env.JWT_SECRET })],
   controllers: [NotificationsController],
-  providers: [NotificationsService, PushService],
+  providers: [NotificationsService, PushService, NotificationsGateway],
   exports: [NotificationsService],
 })
 export class NotificationsModule {}

@@ -143,6 +143,7 @@ async searchNearby(dto: NearbySearchDTO) {
         FROM events.events e
         INNER JOIN geo.places p ON e.place_id = p.place_id
         WHERE e.is_cancelled = false
+          AND (e.visibility IS NULL OR e.visibility = 'public')
           AND p.geom IS NOT NULL
           AND (e.ends_at IS NULL OR e.ends_at > NOW())
           AND ST_DWithin(
