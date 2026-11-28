@@ -1,0 +1,13 @@
+# Caddy saca y renueva los certificados HTTPS (Let's Encrypt) solo.
+# Los dominios tienen que apuntar (registro A) a la IP del VPS antes de levantar.
+
+{$APP_DOMAIN} {
+	encode gzip
+	reverse_proxy frontend:3000
+}
+
+{$API_DOMAIN} {
+	encode gzip
+	# Incluye los WebSockets de /chat y /notifications (Caddy hace el upgrade solo)
+	reverse_proxy backend:3001
+}

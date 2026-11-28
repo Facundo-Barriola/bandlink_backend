@@ -290,6 +290,11 @@ export class ChatService {
       select: { message_id: true },
     });
 
+    // Abrir el chat también da por leídas sus notificaciones de "nuevo mensaje"
+    await this.notifications
+      .markReadByPayload(userId, 'new_message', 'conversation_id', conversationId)
+      .catch(() => {});
+
     if (unread.length === 0) return { message: 'No hay mensajes sin leer' };
 
     await this.prisma.message_reads.createMany({
@@ -354,7 +359,7 @@ export class ChatService {
           sender_user_id: senderId,
           sender_name: senderName,
           preview,
-        }),
+        }, 'conversation_id'),
       ),
     );
   }

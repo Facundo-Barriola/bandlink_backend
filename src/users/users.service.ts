@@ -143,6 +143,23 @@ export class UsersService {
     }
   }
 
+  /** Foto del usuario; si no tiene y es dueño de una sala, la de su sala. */
+  async getAvatarUrl(userId: string): Promise<string | null> {
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { profile_picture_url: true },
+    });
+    if (!user) return null;
+    if (user.profile_picture_url) return user.profile_picture_url;
+
+    const studio = await this.prisma.studios.findFirst({
+      where: { owner_user_id: userId, profile_picture_url: { not: null } },
+      select: { profile_picture_url: true },
+      orderBy: { created_at: 'asc' },
+    });
+    return studio?.profile_picture_url ?? null;
+  }
+
   async updateAvatar(userId: string, file: Express.Multer.File) {
     const user = await this.prisma.users.findUnique({
       where: { user_id: userId },

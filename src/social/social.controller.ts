@@ -41,6 +41,12 @@ export class SocialController {
     return this.socialService.getSentRequests(req.user.userId);
   }
 
+  @Get('friend-requests/handled')
+  @UseGuards(JwtAuthGuard)
+  getHandledRequests(@Req() req: Request & { user: any }) {
+    return this.socialService.getHandledRequests(req.user.userId);
+  }
+
   @Get('friend-requests/archived')
   @UseGuards(JwtAuthGuard)
   getArchivedRequests(@Req() req: Request & { user: any }) {

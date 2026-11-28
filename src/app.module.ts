@@ -18,8 +18,11 @@ import { ReviewsModule } from './reviews/reviews.module';
 import { DiscoveryModule } from './discovery/discovery.module';
 import {RemindersModule} from './reminders/reminders.module';
 import { ChatModule } from './chat/chat.module';
+import { ScheduleModule } from '@nestjs/schedule';
 @Module({
   imports: [
+    // Sin esto los @Cron de recordatorios nunca se ejecutan
+    ScheduleModule.forRoot(),
     PrismaModule, 
     AuthModule, 
     MusiciansModule, 

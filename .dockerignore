@@ -1,0 +1,9 @@
+node_modules
+dist
+uploads
+.env
+.env.*
+.git
+coverage
+*.log
+bandlink-backend.zip

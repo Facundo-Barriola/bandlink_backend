@@ -22,9 +22,14 @@ async function bootstrap() {
   app.enableCors({
     origin: (origin, callback) => {
       // Permite requests sin origin (Postman, curl, etc.) y cualquier origen en dev
+      // En producción se agregan los dominios de CORS_ORIGINS (separados por coma) o FRONTEND_URL.
       const allowed = [
         'http://localhost:3000',
         'http://192.168.56.1:3000',
+        ...(process.env.CORS_ORIGINS ?? process.env.FRONTEND_URL ?? '')
+          .split(',')
+          .map((o) => o.trim().replace(/\/$/, ''))
+          .filter(Boolean),
       ];
       if (!origin || allowed.includes(origin)) {
         callback(null, true);

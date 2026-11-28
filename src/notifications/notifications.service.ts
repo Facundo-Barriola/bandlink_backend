@@ -52,20 +52,57 @@ export class NotificationsService {
     private readonly gateway: NotificationsGateway,
   ) {}
 
+  /**
+   * @param groupBy clave del payload (ej. 'conversation_id'). Si ya hay una notificación
+   *   SIN LEER del mismo tipo con el mismo valor, se actualiza (y se suma `count`) en vez
+   *   de crear otra. Evita una notificación por cada mensaje de un chat.
+   */
   async createNotification(
     userId: string,
     type: string,
     payload: Prisma.InputJsonValue = {},
+    groupBy?: string,
   ): Promise<void> {
     try {
-      const created = await this.prisma.notifications.create({
-        data: {
-          user_id: userId,
-          notification_type: type,
-          payload,
-        },
-        select: NOTIFICATION_SELECT,
-      });
+      const groupValue =
+        groupBy && payload && typeof payload === 'object' && !Array.isArray(payload)
+          ? (payload as Record<string, unknown>)[groupBy]
+          : undefined;
+
+      const existing =
+        typeof groupValue === 'string'
+          ? await this.prisma.notifications.findFirst({
+              where: {
+                user_id: userId,
+                notification_type: type,
+                read_at: null,
+                payload: { path: [groupBy!], equals: groupValue },
+              },
+              select: { notification_id: true, payload: true },
+              orderBy: { created_at: 'desc' },
+            })
+          : null;
+
+      const created = existing
+        ? await this.prisma.notifications.update({
+            where: { notification_id: existing.notification_id },
+            data: {
+              payload: {
+                ...(payload as Record<string, unknown>),
+                count: Number((existing.payload as Record<string, unknown> | null)?.count ?? 1) + 1,
+              } as Prisma.InputJsonValue,
+              created_at: new Date(),
+            },
+            select: NOTIFICATION_SELECT,
+          })
+        : await this.prisma.notifications.create({
+            data: {
+              user_id: userId,
+              notification_type: type,
+              payload,
+            },
+            select: NOTIFICATION_SELECT,
+          });
       // Tiempo real: se la mandamos ya enriquecida al usuario si está conectado
       const [enriched] = await this.enrich([created]);
       this.gateway.emitToUser(userId, 'notification', enriched);
@@ -205,9 +242,27 @@ export class NotificationsService {
     return { message: `${result.count} notificaciones marcadas como leídas` };
   }
 
+  /** Marca como leídas las notificaciones de un tipo asociadas a un valor del payload. */
+  async markReadByPayload(userId: string, type: string, key: string, value: string) {
+    await this.prisma.notifications.updateMany({
+      where: {
+        user_id: userId,
+        notification_type: type,
+        read_at: null,
+        payload: { path: [key], equals: value },
+      },
+      data: { read_at: new Date() },
+    });
+  }
+
   async getUnreadCount(userId: string) {
+    // Misma ventana que getMyNotifications: si no, el badge cuenta notificaciones que no se ven
     const count = await this.prisma.notifications.count({
-      where: { user_id: userId, read_at: null },
+      where: {
+        user_id: userId,
+        read_at: null,
+        created_at: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) },
+      },
     });
 
     return { unread_count: count };

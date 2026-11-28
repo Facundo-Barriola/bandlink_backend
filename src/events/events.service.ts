@@ -825,7 +825,7 @@ export class EventsService {
           starts_at: event.starts_at,
           ends_at: event.ends_at,
           visibility: event.visibility,
-          share_url: `${process.env.FRONTEND_URL ?? 'http://localhost:3000'}/events/${event.event_id}`,
+          share_url: `${process.env.FRONTEND_URL ?? 'http://localhost:3000'}/eventos/${event.event_id}`,
           place: event.places,
           host: event.users,
           band: event.bands,

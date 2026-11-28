@@ -242,11 +242,69 @@ export class SocialService {
     });
   }
 
+  // Solicitudes ya gestionadas (aceptadas/rechazadas) que el usuario no archivó — CU23
+  async getHandledRequests(userId: string): Promise<FriendRequestRow[]> {
+    const requests = await this.prisma.friend_requests.findMany({
+      where: {
+        status: { not: FRIEND_REQUEST_STATUS.PENDING },
+        OR: [
+          { from_user_id: userId, archived_by_from_user: false },
+          { to_user_id: userId, archived_by_to_user: false },
+        ],
+      },
+      select: {
+        request_id: true,
+        from_user_id: true,
+        to_user_id: true,
+        message: true,
+        status: true,
+        created_at: true,
+        responded_at: true,
+        users_friend_requests_from_user_idTousers: {
+          select: { user_id: true, username: true, display_name: true },
+        },
+        users_friend_requests_to_user_idTousers: {
+          select: { user_id: true, username: true, display_name: true },
+        },
+      },
+      orderBy: { responded_at: 'desc' },
+    });
+
+    return requests.map((request) => {
+      const isSent = request.from_user_id === userId;
+      const otherUser = isSent
+        ? request.users_friend_requests_to_user_idTousers
+        : request.users_friend_requests_from_user_idTousers;
+
+      return {
+        request_id: request.request_id,
+        from_user_id: request.from_user_id,
+        to_user_id: request.to_user_id,
+        message: request.message,
+        status: request.status,
+        created_at: request.created_at,
+        responded_at: request.responded_at,
+        direction: isSent ? 'sent' : 'received',
+        other_user_id: otherUser.user_id,
+        other_username: otherUser.username,
+        other_display_name: otherUser.display_name,
+      };
+    });
+  }
+
   async archiveRequest(userId: string, requestId: string) {
     const request = await this.getRequestOrThrow(this.prisma, requestId);
 
     if (request.from_user_id !== userId && request.to_user_id !== userId) {
       throw new ForbiddenException('No puedes archivar esta solicitud');
+    }
+
+    const alreadyArchived =
+      request.from_user_id === userId
+        ? request.archived_by_from_user
+        : request.archived_by_to_user;
+    if (alreadyArchived) {
+      throw new BadRequestException('La solicitud ya fue archivada previamente');
     }
 
     const data =
@@ -836,6 +894,8 @@ export class SocialService {
         from_user_id: true,
         to_user_id: true,
         status: true,
+        archived_by_from_user: true,
+        archived_by_to_user: true,
       },
     });
 

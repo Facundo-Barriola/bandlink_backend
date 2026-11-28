@@ -1,8 +1,9 @@
 import {
-    Controller, Get, Patch, Body, Req, UseGuards,
+    Controller, Get, Patch, Body, Req, Res, Param, ParseUUIDPipe, UseGuards,
     UseInterceptors, UploadedFile, BadRequestException,
 } from '@nestjs/common';
 import { Request } from 'express';
+import type { Response } from 'express';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -29,6 +30,22 @@ const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp
 @Controller('users')
 export class UsersController {
     constructor(private readonly usersService: UsersService) { }
+
+    /**
+     * Foto de perfil pública de cualquier usuario (para <img src>, sin token).
+     * Redirige a /uploads/... o responde 404 si no tiene foto (el front muestra la inicial).
+     */
+    @Get(':userId/avatar')
+    async getAvatar(
+        @Param('userId', ParseUUIDPipe) userId: string,
+        @Res() res: Response,
+    ) {
+        const url = await this.usersService.getAvatarUrl(userId);
+        // Cache corto: el navegador no repite el pedido en cada render y un cambio de foto se ve en minutos
+        res.setHeader('Cache-Control', 'public, max-age=300');
+        if (!url) return res.status(404).end();
+        return res.redirect(302, url);
+    }
 
     @Get('me')
     @UseGuards(JwtAuthGuard)
