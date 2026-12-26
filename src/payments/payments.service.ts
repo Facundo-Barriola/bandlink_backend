@@ -6,7 +6,7 @@ import {
     InternalServerErrorException,
     NotFoundException,
 } from '@nestjs/common';
-import { randomUUID } from 'crypto';
+import { createHmac, randomUUID, timingSafeEqual } from 'crypto';
 import type { Response } from 'express';
 import { Resend } from 'resend';
 import { Prisma } from 'src/generated/prisma/client';
@@ -14,9 +14,19 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import type { Response as ExpressResponse } from 'express';
 import { NotificationsService } from 'src/notifications/notifications.service';
 import { MpAccountsService } from './mp-accounts.service';
+import { freeCancellationHours, isWithinFreeCancellation } from 'src/common/cancellation-policy.util';
 
 
 const MERCADO_PAGO_API_BASE = 'https://api.mercadopago.com';
+
+/** Estados de una reserva que un pago aprobado puede confirmar. */
+const CONFIRMABLE_BOOKING_STATUSES = ['hold', 'pending', 'pending_payment', 'expired'];
+
+export interface CancellationRefund {
+    status: 'refunded' | 'not_eligible' | 'no_payment' | 'failed';
+    amount?: number;
+}
+
 @Injectable()
 export class PaymentsService {
     constructor(private readonly prisma: PrismaService,
@@ -386,6 +396,34 @@ export class PaymentsService {
         }
     }
 
+    /**
+     * Valida el header x-signature de Mercado Pago. Se activa configurando
+     * MP_WEBHOOK_SECRET (Tus integraciones → Webhooks → Clave secreta).
+     */
+    isWebhookSignatureValid(
+        signature: string | undefined,
+        requestId: string | undefined,
+        dataId: string | undefined,
+    ): boolean {
+        const secret = process.env.MP_WEBHOOK_SECRET;
+        if (!secret) return true;
+        if (!signature) return false;
+
+        const parts = Object.fromEntries(
+            signature.split(',').map((part) => part.split('=', 2).map((x) => x.trim())),
+        ) as Record<string, string | undefined>;
+        if (!parts.ts || !parts.v1) return false;
+
+        // Los valores que no vienen en el aviso se omiten del texto firmado
+        const manifest =
+            (dataId ? `id:${dataId.toLowerCase()};` : '') +
+            (requestId ? `request-id:${requestId};` : '') +
+            `ts:${parts.ts};`;
+        const expected = Buffer.from(createHmac('sha256', secret).update(manifest).digest('hex'));
+        const received = Buffer.from(parts.v1);
+        return expected.length === received.length && timingSafeEqual(expected, received);
+    }
+
     async processMercadoPagoWebhook(
         query: Record<string, any>,
         body: Record<string, any>,
@@ -529,17 +567,15 @@ export class PaymentsService {
                             ? { mp_merchant_order_id: String(providerPayment.order.id) }
                             : {}),
                         raw_last_response: providerPayment,
-                        approved_at:
-                            providerPayment?.status === 'approved'
-                                ? new Date()
-                                : null,
+                        // Un aviso posterior (ej. reembolso) no tiene que borrar la fecha de aprobación
+                        ...(providerPayment?.status === 'approved' && { approved_at: new Date() }),
                         updated_at: new Date(),
                     },
                 });
 
                 if (
                     providerPayment?.status === 'approved' &&
-                    internalPayment.bookings.status !== 'confirmed'
+                    CONFIRMABLE_BOOKING_STATUSES.includes(internalPayment.bookings.status ?? '')
                 ) {
                     await tx.bookings.update({
                         where: {
@@ -609,6 +645,14 @@ export class PaymentsService {
                     };
                 }
             });
+
+            // El pago entró después de cancelar la reserva: se devuelve
+            if (
+                providerPayment?.status === 'approved' &&
+                internalPayment.bookings.status?.startsWith('cancelled')
+            ) {
+                await this.refundCancelledBooking(internalPayment.booking_id, true);
+            }
 
             if (notifData) {
                 const { type, userId, bookingId, paymentId } = notifData;
@@ -699,6 +743,8 @@ export class PaymentsService {
                 can_retry: canRetry,
                 can_refund: canRefund,
                 can_download_receipt: canDownloadReceipt,
+                refund_on_cancel: access.isStudioOwner || isWithinFreeCancellation(access.booking.starts_at),
+                free_cancellation_hours: freeCancellationHours(),
             };
         } catch (error) {
             if (
@@ -763,72 +809,115 @@ export class PaymentsService {
                 );
             }
 
+            return await this.executeRefund(bookingId, dto);
+        } catch (error) {
+            if (
+                error instanceof NotFoundException ||
+                error instanceof ForbiddenException ||
+                error instanceof BadRequestException ||
+                error instanceof ConflictException
+            ) {
+                throw error;
+            }
+
+            console.error('ERROR REFUND BOOKING PAYMENT =>', error);
+            throw new InternalServerErrorException(
+                'Error al procesar el reembolso del pago',
+            );
+        }
+    }
+
+    /**
+     * Reembolso automático al cancelar una reserva (CU31). Nunca lanza: la cancelación
+     * ya se hizo y un problema con Mercado Pago no tiene que revertirla.
+     */
+    async refundCancelledBooking(bookingId: string, eligible: boolean): Promise<CancellationRefund> {
+        try {
             const payment = await this.getLatestApprovedPaymentRowByBooking(bookingId);
+            if (!payment?.mp_payment_id) return { status: 'no_payment' };
 
-            if (!payment) {
-                throw new NotFoundException(
-                    'No se encontró un pago aprobado para esta reserva',
-                );
+            const { total_refunded } = await this.getRefundSummary(payment.payment_id);
+            if (total_refunded >= Number(payment.amount ?? 0)) {
+                return { status: 'refunded', amount: total_refunded };
             }
+            if (!eligible) return { status: 'not_eligible' };
 
-            if (!payment.mp_payment_id) {
-                throw new BadRequestException(
-                    'El pago no tiene mp_payment_id para procesar el reembolso',
-                );
-            }
+            const result = await this.executeRefund(bookingId, { reason: 'Reserva cancelada' });
+            return { status: 'refunded', amount: result.refunded_amount };
+        } catch (error) {
+            console.error('ERROR AUTO REFUND =>', error);
+            return { status: 'failed' };
+        }
+    }
 
-            const totalAmount = payment.amount ? Number(payment.amount) : 0;
-            const refundSummary = await this.getRefundSummary(payment.payment_id);
-            const alreadyRefunded = refundSummary.total_refunded;
-            const refundableAmount = Number((totalAmount - alreadyRefunded).toFixed(2));
+    private async executeRefund(
+        bookingId: string,
+        dto: { amount?: number; reason?: string },
+    ) {
+        const payment = await this.getLatestApprovedPaymentRowByBooking(bookingId);
 
-            if (refundableAmount <= 0) {
-                throw new ConflictException('El pago ya fue reembolsado completamente');
-            }
-
-            if (dto.amount !== undefined && dto.amount <= 0) {
-                throw new BadRequestException(
-                    'El monto del reembolso debe ser mayor a 0',
-                );
-            }
-
-            const refundAmount = Number(
-                (dto.amount ?? refundableAmount).toFixed(2),
+        if (!payment) {
+            throw new NotFoundException(
+                'No se encontró un pago aprobado para esta reserva',
             );
+        }
 
-            if (refundAmount > refundableAmount) {
-                throw new BadRequestException(
-                    'El monto solicitado supera el saldo reembolsable del pago',
-                );
-            }
-
-            const collector = payment.mp_collector_id
-                ? await this.mpAccounts.getCredentialsByMpUserId(payment.mp_collector_id)
-                : null;
-
-            const refundResponse = await this.createMercadoPagoRefund(
-                payment.mp_payment_id,
-                refundAmount,
-                collector?.accessToken,
+        if (!payment.mp_payment_id) {
+            throw new BadRequestException(
+                'El pago no tiene mp_payment_id para procesar el reembolso',
             );
+        }
 
-            const providerRefundId = String(refundResponse?.id ?? '');
+        const totalAmount = payment.amount ? Number(payment.amount) : 0;
+        const refundSummary = await this.getRefundSummary(payment.payment_id);
+        const alreadyRefunded = refundSummary.total_refunded;
+        const refundableAmount = Number((totalAmount - alreadyRefunded).toFixed(2));
 
-            if (!providerRefundId) {
-                throw new BadRequestException(
-                    'Mercado Pago no devolvió un identificador de reembolso',
-                );
-            }
-            console.log('REFUND MP OK =>', {
-                providerRefundId,
-                bookingId,
-                paymentId: payment.payment_id,
-                refundAmount,
-            });
+        if (refundableAmount <= 0) {
+            throw new ConflictException('El pago ya fue reembolsado completamente');
+        }
 
-                    const totalRefundedAfter = Number(
-            (alreadyRefunded + refundAmount).toFixed(2),
+        if (dto.amount !== undefined && dto.amount <= 0) {
+            throw new BadRequestException(
+                'El monto del reembolso debe ser mayor a 0',
+            );
+        }
+
+        const refundAmount = Number(
+            (dto.amount ?? refundableAmount).toFixed(2),
         );
+
+        if (refundAmount > refundableAmount) {
+            throw new BadRequestException(
+                'El monto solicitado supera el saldo reembolsable del pago',
+            );
+        }
+
+        const collector = payment.mp_collector_id
+            ? await this.mpAccounts.getCredentialsByMpUserId(payment.mp_collector_id)
+            : null;
+
+        const refundResponse = await this.createMercadoPagoRefund(
+            payment.mp_payment_id,
+            refundAmount,
+            collector?.accessToken,
+        );
+
+        const providerRefundId = String(refundResponse?.id ?? '');
+
+        if (!providerRefundId) {
+            throw new BadRequestException(
+                'Mercado Pago no devolvió un identificador de reembolso',
+            );
+        }
+        console.log('REFUND MP OK =>', {
+            providerRefundId,
+            bookingId,
+            paymentId: payment.payment_id,
+            refundAmount,
+        });
+
+        const totalRefundedAfter = Number((alreadyRefunded + refundAmount).toFixed(2));
         const isFullyRefunded = totalRefundedAfter >= totalAmount;
 
         await this.prisma.$transaction(async (tx) => {
@@ -845,13 +934,22 @@ export class PaymentsService {
                 where: { payment_id: payment.payment_id },
                 data: {
                     ...(isFullyRefunded && { status: 'refunded' }),
-                    status_detail: isFullyRefunded
-                        ? 'fully_refunded'
-                        : 'partially_refunded',
+                    status_detail: isFullyRefunded ? 'fully_refunded' : 'partially_refunded',
                     updated_at: new Date(),
                 },
             });
         });
+
+        const booking = await this.prisma.bookings.findUnique({
+            where: { booking_id: bookingId },
+            select: { user_id: true },
+        });
+        if (booking) {
+            await this.notificationsService.createNotification(booking.user_id, 'payment_refunded', {
+                booking_id: bookingId,
+                amount: refundAmount,
+            });
+        }
 
         return {
             booking_id: bookingId,
@@ -859,87 +957,10 @@ export class PaymentsService {
             provider_refund_id: providerRefundId,
             refunded_amount: refundAmount,
             total_refunded: totalRefundedAfter,
-            remaining_refundable_amount: Number(
-                (totalAmount - totalRefundedAfter).toFixed(2),
-            ),
+            remaining_refundable_amount: Number((totalAmount - totalRefundedAfter).toFixed(2)),
             status: isFullyRefunded ? 'fully_refunded' : 'partially_refunded',
             reason: dto.reason ?? null,
         };
-
-/*            await this.prisma.$executeRaw`
-      INSERT INTO payments.refunds (
-        refund_id,
-        payment_id,
-        provider_refund_id,
-        amount,
-        status,
-        created_at,
-        updated_at
-      )
-      VALUES (
-        ${randomUUID()}::uuid,
-        ${payment.payment_id}::uuid,
-        ${providerRefundId},
-        ${refundAmount},
-        ${String(refundResponse?.status ?? 'approved')},
-        NOW(),
-        NOW()
-      )
-    `;
-
-            const totalRefundedAfter = Number(
-                (alreadyRefunded + refundAmount).toFixed(2),
-            );
-
-            if (totalRefundedAfter >= totalAmount) {
-                await this.prisma.$executeRaw`
-        UPDATE payments.payments
-        SET
-          status = 'refunded',
-          status_detail = 'fully_refunded',
-          updated_at = NOW()
-        WHERE payment_id = ${payment.payment_id}::uuid
-      `;
-            } else {
-                await this.prisma.$executeRaw`
-        UPDATE payments.payments
-        SET
-          status_detail = 'partially_refunded',
-          updated_at = NOW()
-        WHERE payment_id = ${payment.payment_id}::uuid
-      `;
-            }
-
-            return {
-                booking_id: bookingId,
-                payment_id: payment.payment_id,
-                provider_refund_id: providerRefundId,
-                refunded_amount: refundAmount,
-                total_refunded: totalRefundedAfter,
-                remaining_refundable_amount: Number(
-                    (totalAmount - totalRefundedAfter).toFixed(2),
-                ),
-                status:
-                    totalRefundedAfter >= totalAmount
-                        ? 'fully_refunded'
-                        : 'partially_refunded',
-                reason: dto.reason ?? null,
-            };*/
-        } catch (error) {
-            if (
-                error instanceof NotFoundException ||
-                error instanceof ForbiddenException ||
-                error instanceof BadRequestException ||
-                error instanceof ConflictException
-            ) {
-                throw error;
-            }
-
-            console.error('ERROR REFUND BOOKING PAYMENT =>', error);
-            throw new InternalServerErrorException(
-                'Error al procesar el reembolso del pago',
-            );
-        }
     }
 
     private async sendApprovedPaymentEmail(
@@ -1528,9 +1549,11 @@ export class PaymentsService {
     }
 
     private formatDateRange(startsAt: Date, endsAt: Date) {
+        // Las reservas se guardan en hora de pared (ver wall-clock.util)
         const formatter = new Intl.DateTimeFormat('es-AR', {
             dateStyle: 'short',
             timeStyle: 'short',
+            timeZone: 'UTC',
         });
 
         return `${formatter.format(startsAt)} - ${formatter.format(endsAt)}`;

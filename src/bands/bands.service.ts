@@ -18,6 +18,7 @@ import { InviteBandDTO } from './dto/invite-band.dto';
 import { ApplyOpeningDTO } from './dto/apply-opening.dto';
 import { AddBandGenreDTO } from './dto/add-band-genre.dto';
 import { UpdateBandMemberRoleDTO } from './dto/update-band-member-role.dto';
+import { ChatGateway } from 'src/chat/chat.gateway';
 
 const BAND_MEMBER_STATUS = {
   ACTIVE: 'Activo',
@@ -53,7 +54,17 @@ const OPENING_APPLICATION_STATUS = {
 export class BandsService {
   constructor(private readonly prisma: PrismaService,
     private readonly notificationsService: NotificationsService,
+    private readonly chatGateway: ChatGateway,
   ) { }
+
+  /** Mantiene el chat de la banda al día con sus miembros. No frena la operación si falla. */
+  private async syncBandChat(bandId: string) {
+    try {
+      await this.chatGateway.syncBand(bandId);
+    } catch (error) {
+      console.error('ERROR SYNC BAND CHAT =>', error);
+    }
+  }
 
   async createBand(userId: string, dto: CreateBandDTO) {
     try {
@@ -186,6 +197,7 @@ export class BandsService {
         owner_user_id: true,
         name: true,
         description: true,
+        spotify_url: true,
         is_active: true,
         created_at: true,
         updated_at: true,
@@ -246,6 +258,7 @@ export class BandsService {
           ...(dto.name !== undefined && { name: dto.name }),
           ...(dto.description !== undefined && { description: dto.description }),
           ...(dto.place_id !== undefined && { place_id: dto.place_id }),
+          ...(dto.spotify_url !== undefined && { spotify_url: dto.spotify_url }),
           ...(dto.is_active !== undefined && { is_active: dto.is_active }),
           updated_at: new Date(),
         },
@@ -254,6 +267,7 @@ export class BandsService {
           owner_user_id: true,
           name: true,
           description: true,
+          spotify_url: true,
           place_id: true,
           is_active: true,
           updated_at: true,
@@ -324,7 +338,7 @@ export class BandsService {
 
     if (member.role === 'owner') {
       throw new BadRequestException(
-        'El creador no puede abandonar la banda. Elimínala si deseas salir.',
+        'El dueño no puede abandonar la banda. Transferí la banda a otro integrante o disolvela.',
       );
     }
 
@@ -332,6 +346,7 @@ export class BandsService {
       where: { band_member_id: member.band_member_id },
       data: { left_at: new Date(), status: 'Inactivo' },
     });
+    await this.syncBandChat(bandId);
 
     return { message: 'Saliste de la banda correctamente' };
   }
@@ -366,7 +381,7 @@ export class BandsService {
         'band_member_kicked',
         { band_id: bandId },
       );
-
+      await this.syncBandChat(bandId);
 
       return { message: 'Miembro expulsado correctamente' };
     } catch (error) {
@@ -973,6 +988,7 @@ export class BandsService {
 
         return updatedInvite;
       });
+      await this.syncBandChat(result.band_id);
 
       this.notificationsService
         .createNotification(result.from_user_id, 'band_invite_accepted', {
@@ -1670,6 +1686,7 @@ export class BandsService {
 
         return updatedApplication;
       });
+      await this.syncBandChat(result.band_openings.band_id);
 
       this.notificationsService
         .createNotification(result.user_id, 'opening_application_accepted', {
@@ -1905,6 +1922,52 @@ export class BandsService {
       console.error('ERROR UPDATE MEMBER ROLE =>', error);
       throw new InternalServerErrorException('Error al actualizar rol del miembro');
     }
+  }
+
+  /** Pasa la banda a otro integrante activo; el dueño anterior queda como miembro (CU19). */
+  async transferOwnership(userId: string, bandId: string, memberId: string) {
+    await this.ensureOwner(userId, bandId);
+
+    const member = await this.prisma.band_members.findFirst({
+      where: {
+        band_member_id: memberId,
+        band_id: bandId,
+        left_at: null,
+        status: BAND_MEMBER_STATUS.ACTIVE,
+      },
+      select: { band_member_id: true, user_id: true },
+    });
+
+    if (!member) {
+      throw new NotFoundException('Miembro no encontrado');
+    }
+
+    if (member.user_id === userId) {
+      throw new BadRequestException('Ya eres el dueño de la banda');
+    }
+
+    // El orden importa: hay un índice único que permite un solo dueño activo por banda
+    await this.prisma.$transaction([
+      this.prisma.band_members.updateMany({
+        where: { band_id: bandId, role: BAND_MEMBER_ROLE.OWNER },
+        data: { role: BAND_MEMBER_ROLE.MEMBER },
+      }),
+      this.prisma.band_members.update({
+        where: { band_member_id: memberId },
+        data: { role: BAND_MEMBER_ROLE.OWNER },
+      }),
+      this.prisma.bands.update({
+        where: { band_id: bandId },
+        data: { owner_user_id: member.user_id, updated_at: new Date() },
+      }),
+    ]);
+
+    await this.notificationsService.createNotification(member.user_id, 'band_ownership_received', {
+      band_id: bandId,
+      from_user_id: userId,
+    });
+
+    return { message: 'Banda transferida correctamente' };
   }
 
   private async ensureBandManager(userId: string, bandId: string) {

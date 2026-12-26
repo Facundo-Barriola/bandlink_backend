@@ -18,6 +18,9 @@ import { ReviewsModule } from './reviews/reviews.module';
 import { DiscoveryModule } from './discovery/discovery.module';
 import {RemindersModule} from './reminders/reminders.module';
 import { ChatModule } from './chat/chat.module';
+import { AccountModule } from './account/account.module';
+import { RehearsalsModule } from './rehearsals/rehearsals.module';
+import { SosModule } from './sos/sos.module';
 import { ScheduleModule } from '@nestjs/schedule';
 @Module({
   imports: [
@@ -40,6 +43,9 @@ import { ScheduleModule } from '@nestjs/schedule';
     DiscoveryModule,
     RemindersModule,
     ChatModule,
+    AccountModule,
+    RehearsalsModule,
+    SosModule,
   ],
   controllers: [AppController],
   providers: [AppService],

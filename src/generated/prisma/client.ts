@@ -324,3 +324,28 @@ export type band_media = Prisma.band_mediaModel
  * 
  */
 export type event_media = Prisma.event_mediaModel
+/**
+ * Model musician_availability
+ * 
+ */
+export type musician_availability = Prisma.musician_availabilityModel
+/**
+ * Model rehearsal_plans
+ * 
+ */
+export type rehearsal_plans = Prisma.rehearsal_plansModel
+/**
+ * Model rehearsal_options
+ * 
+ */
+export type rehearsal_options = Prisma.rehearsal_optionsModel
+/**
+ * Model rehearsal_responses
+ * 
+ */
+export type rehearsal_responses = Prisma.rehearsal_responsesModel
+/**
+ * Model sos_requests
+ * 
+ */
+export type sos_requests = Prisma.sos_requestsModel

@@ -65,6 +65,8 @@ docker compose -f docker-compose.prod.yml exec backend pnpm seed
 - **Mercado Pago** → en tu app de MP:
   - Redirect URL de OAuth: `https://API_DOMAIN/payments/mp/oauth/callback`
   - Webhook / notificaciones: `https://API_DOMAIN/payments/webhooks/mercadopago`
+  - Clave secreta del webhook: copiarla en `MP_WEBHOOK_SECRET`. Después hacé un pago de prueba: si la reserva
+    no se confirma y el log muestra 401 en el webhook, la clave no coincide.
 - **Mapbox** → en el token público, restringir URLs a `https://APP_DOMAIN`.
 - **Resend** → verificar el dominio del remitente de `MAIL_FROM`.
 - **Firebase** → agregar `APP_DOMAIN` en *Authentication → Authorized domains* si usás push web.
@@ -76,6 +78,8 @@ cd ~/bandlink/bandlink-frontend && git pull
 cd ~/bandlink/bandlink-backend/infra/prod
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
 ```
+
+O desde GitHub: *Actions → Deploy → Run workflow* (secrets `VPS_HOST`, `VPS_USER` y `VPS_SSH_KEY`).
 
 ## 10. Backups de la base
 ```bash

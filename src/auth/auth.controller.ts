@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards, Get, Req, Delete } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards, Get, Req } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDTO } from './dto/login.dto';
 import { RegisterDTO } from './dto/register.dto';
@@ -7,22 +7,20 @@ import { ResetPasswordDTO } from './dto/resetPassword.dto';
 import { ForgotPasswordDTO } from './dto/forgotPassword.dto';
 import { RefreshTokenDTO } from './dto/refresh-token.dto';
 import { VerifyEmailDTO } from './dto/verify-email.dto';
+import { RateLimit, RateLimitGuard } from 'src/common/rate-limit.guard';
 import { ChangePasswordDTO } from './dto/change-password.dto';
 
 @Controller('auth')
+@UseGuards(RateLimitGuard)
 export class AuthController {
     constructor(private readonly authService: AuthService) { }
 
+    // Express resuelve la IP real detrás de Caddy con 'trust proxy' (ver main.ts)
     private getIp(req: any) {
-        const xForwardedFor = req.headers['x-forwarded-for'];
-
-        if (typeof xForwardedFor === 'string') {
-            return xForwardedFor.split(',')[0].trim();
-        }
-
         return req.ip ?? null;
     }
 
+    @RateLimit(10, 15)
     @Post('login')
     login(@Body() dto: LoginDTO, @Req() req: any) {
         return this.authService.login(dto, {
@@ -31,16 +29,19 @@ export class AuthController {
         });
     }
 
+    @RateLimit(10, 60)
     @Post('register')
     register(@Body() dto: RegisterDTO) {
         return this.authService.registerUser(dto);
     }
 
+    @RateLimit(10, 15)
     @Post('resetPassword')
     resetPassword(@Body() dto: ResetPasswordDTO) {
         return this.authService.resetPassword(dto);
     }
 
+    @RateLimit(5, 15)
     @Post('forgotPassword')
     forgotPassword(@Body() dto: ForgotPasswordDTO) {
         return this.authService.forgotPassword(dto);
@@ -83,16 +84,9 @@ export class AuthController {
         return this.authService.verifyEmail(dto.token);
     }
     @UseGuards(JwtAuthGuard)
+    @RateLimit(5, 15)
     @Post('resend-verification')
     resendVerification(@Req() req: any) {
         return this.authService.resendVerificationEmail(req.user.userId);
     }
-
-    @UseGuards(JwtAuthGuard)
-    @Delete('delete')
-    deleteAccount(@Req() req: any) {
-        return this.authService.deleteAccount(req.user.userId);
-    }
-
-
 }

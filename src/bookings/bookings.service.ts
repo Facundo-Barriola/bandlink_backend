@@ -13,12 +13,16 @@ import { GetStudioBookingHistoryDTO } from "./dto/get-studio-booking-history.dto
 import { NotificationsService } from "src/notifications/notifications.service";
 import { RescheduleBookingDTO } from './dto/reschedule-booking.dto';
 import { GetMyBookingHistoryDTO } from './dto/get-my-booking-history.dto';
+import { PaymentsService } from 'src/payments/payments.service';
+import { wallClockNow } from 'src/common/wall-clock.util';
+import { isWithinFreeCancellation } from 'src/common/cancellation-policy.util';
 
 @Injectable()
 export class BookingsService {
     constructor(
         private readonly prisma: PrismaService,
-        private readonly notificationsService: NotificationsService
+        private readonly notificationsService: NotificationsService,
+        private readonly paymentsService: PaymentsService,
     ) { }
 
     async createBookingHold(
@@ -140,6 +144,51 @@ export class BookingsService {
     }
 
 
+    /**
+     * Reserva ya confirmada, a pagar en la sala. La usa el ensayo inteligente dentro de
+     * su propia transacción. Lanza ConflictException si el turno ya no está libre.
+     */
+    async createConfirmedBooking(
+        tx: Prisma.TransactionClient,
+        input: { userId: string; roomId: string; startsAt: Date; endsAt: Date; notes: string },
+    ) {
+        const room = await tx.rehearsal_rooms.findUnique({
+            where: { room_id: input.roomId },
+            select: { is_active: true, base_hourly_price: true },
+        });
+        if (!room?.is_active || !room.base_hourly_price) {
+            throw new ConflictException('La sala ya no está disponible');
+        }
+
+        const window = this.normalizeBookingWindowInput({
+            starts_at: input.startsAt,
+            ends_at: input.endsAt,
+            notes: input.notes,
+        });
+        await this.ensureBookingWindowAvailable(tx, input.roomId, window.starts_at, window.ends_at);
+
+        return tx.bookings.create({
+            data: {
+                room_id: input.roomId,
+                user_id: input.userId,
+                starts_at: window.starts_at,
+                ends_at: window.ends_at,
+                status: 'confirmed',
+                total_amount: this.calculateBookingAmount(room.base_hourly_price, window.duration_minutes),
+                notes: window.notes,
+                booking_status_history: {
+                    create: {
+                        status: 'confirmed',
+                        changed_at: new Date(),
+                        changed_by: input.userId,
+                        note: 'Reservada por votación de la banda',
+                    },
+                },
+            },
+            select: { booking_id: true },
+        });
+    }
+
     async confirmBooking(
         userId: string,
         bookingId: string,
@@ -258,7 +307,7 @@ export class BookingsService {
         reason?: string,
     ) {
         try {
-            return await this.prisma.$transaction(async (tx) => {
+            const { updated, cancelledByStudio } = await this.prisma.$transaction(async (tx) => {
                 const booking = await this.getBookingOrThrow(tx, bookingId);
 
                 const isBookingOwner = booking.user_id === userId;
@@ -274,7 +323,8 @@ export class BookingsService {
                 if (
                     booking.status === 'cancelled_by_user' ||
                     booking.status === 'cancelled_by_studio' ||
-                    booking.status === 'expired'
+                    booking.status === 'expired' ||
+                    booking.status === 'completed'
                 ) {
                     throw new BadRequestException(
                         'La reserva ya no puede cancelarse',
@@ -331,8 +381,18 @@ export class BookingsService {
                     { booking_id: bookingId },
                 );
 
-                return updated;
+                return { updated, cancelledByStudio: isStudioOwner };
             });
+
+            // La sala siempre reembolsa; el músico, solo si cancela con la anticipación mínima.
+            // El reembolso va fuera de la transacción: llama a Mercado Pago. Si falla, la
+            // reserva queda cancelada igual y la sala puede reintentarlo desde Reservas.
+            const refund = await this.paymentsService.refundCancelledBooking(
+                bookingId,
+                cancelledByStudio || isWithinFreeCancellation(updated.starts_at),
+            );
+
+            return { ...updated, refund };
         } catch (error) {
             if (
                 error instanceof NotFoundException ||
@@ -357,7 +417,7 @@ export class BookingsService {
                 where: {
                     user_id: userId,
                     ends_at: {
-                        gt: new Date(),
+                        gt: wallClockNow(),
                     },
                     status: {
                         in: ['hold', 'pending', 'pending_payment', 'confirmed'],
@@ -541,7 +601,7 @@ export class BookingsService {
                             studio_id: studioId,
                         },
                         ends_at: {
-                            gt: new Date(),
+                            gt: wallClockNow(),
                         },
                         status: {
                             in: ['hold', 'pending', 'pending_payment', 'confirmed'],
@@ -1199,7 +1259,7 @@ export class BookingsService {
                     );
                 }
 
-                if (booking.ends_at.getTime() > Date.now()) {
+                if (booking.ends_at.getTime() > wallClockNow().getTime()) {
                     throw new BadRequestException(
                         'No se puede completar una reserva antes de su horario de finalización',
                     );
@@ -1391,7 +1451,7 @@ export class BookingsService {
             );
         }
 
-        if (startsAt.getTime() <= Date.now()) {
+        if (startsAt.getTime() <= wallClockNow().getTime()) {
             throw new BadRequestException(
                 'La reserva debe realizarse para una fecha futura',
             );
@@ -1466,6 +1526,10 @@ export class BookingsService {
         endsAt: Date,
         ignoreBookingId?: string,
     ) {
+        // Serializa las reservas de una misma sala: sin esto, dos pedidos simultáneos
+        // ven el turno libre y lo reservan los dos
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${roomId}))`;
+
         const overlappingBlock = await tx.room_blocks.findFirst({
             where: {
                 room_id: roomId,

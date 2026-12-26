@@ -5,7 +5,9 @@ import {
   Get,
   Param,
   Patch,
+  ParseUUIDPipe,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -16,6 +18,8 @@ import { CreateStudioReviewDTO } from './dto/create-studio-review.dto';
 import { CreateUserReviewDTO } from './dto/create-user-review.dto';
 import { UpdateReviewDTO } from './dto/update-review.dto';
 import { CreateReportDTO } from './dto/create-report.dto';
+import { ListReportsDTO, ModerateReportDTO } from './dto/moderate-report.dto';
+import { AdminGuard } from 'src/auth/admin.guard';
 
 @Controller('reviews')
 export class ReviewsController {
@@ -118,6 +122,22 @@ export class ReviewsController {
     @Body() dto: CreateReportDTO,
   ) {
     return this.reviewsService.createReport(req.user.userId, dto);
+  }
+
+  @Get('reports')
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  getReports(@Query() query: ListReportsDTO) {
+    return this.reviewsService.getReports(query.status);
+  }
+
+  @Patch('reports/:reportId')
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  moderateReport(
+    @Req() req: Request & { user: any },
+    @Param('reportId', ParseUUIDPipe) reportId: string,
+    @Body() dto: ModerateReportDTO,
+  ) {
+    return this.reviewsService.moderateReport(req.user.userId, reportId, dto.status);
   }
 
   @Get('reports/mine')

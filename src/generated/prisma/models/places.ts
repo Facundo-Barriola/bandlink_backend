@@ -297,6 +297,7 @@ export type placesWhereInput = {
   bands?: Prisma.BandsListRelationFilter
   events?: Prisma.EventsListRelationFilter
   studios?: Prisma.StudiosListRelationFilter
+  sos_requests?: Prisma.Sos_requestsListRelationFilter
 }
 
 export type placesOrderByWithRelationInput = {
@@ -319,6 +320,7 @@ export type placesOrderByWithRelationInput = {
   bands?: Prisma.bandsOrderByRelationAggregateInput
   events?: Prisma.eventsOrderByRelationAggregateInput
   studios?: Prisma.studiosOrderByRelationAggregateInput
+  sos_requests?: Prisma.sos_requestsOrderByRelationAggregateInput
 }
 
 export type placesWhereUniqueInput = Prisma.AtLeast<{
@@ -345,6 +347,7 @@ export type placesWhereUniqueInput = Prisma.AtLeast<{
   bands?: Prisma.BandsListRelationFilter
   events?: Prisma.EventsListRelationFilter
   studios?: Prisma.StudiosListRelationFilter
+  sos_requests?: Prisma.Sos_requestsListRelationFilter
 }, "place_id" | "provider_external_id">
 
 export type placesOrderByWithAggregationInput = {
@@ -409,6 +412,7 @@ export type placesCreateInput = {
   bands?: Prisma.bandsCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUncheckedCreateInput = {
@@ -431,6 +435,7 @@ export type placesUncheckedCreateInput = {
   bands?: Prisma.bandsUncheckedCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUpdateInput = {
@@ -453,6 +458,7 @@ export type placesUpdateInput = {
   bands?: Prisma.bandsUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesUncheckedUpdateInput = {
@@ -475,6 +481,7 @@ export type placesUncheckedUpdateInput = {
   bands?: Prisma.bandsUncheckedUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesCreateManyInput = {
@@ -687,6 +694,22 @@ export type placesUpdateOneWithoutStudiosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.placesUpdateToOneWithWhereWithoutStudiosInput, Prisma.placesUpdateWithoutStudiosInput>, Prisma.placesUncheckedUpdateWithoutStudiosInput>
 }
 
+export type placesCreateNestedOneWithoutSos_requestsInput = {
+  create?: Prisma.XOR<Prisma.placesCreateWithoutSos_requestsInput, Prisma.placesUncheckedCreateWithoutSos_requestsInput>
+  connectOrCreate?: Prisma.placesCreateOrConnectWithoutSos_requestsInput
+  connect?: Prisma.placesWhereUniqueInput
+}
+
+export type placesUpdateOneWithoutSos_requestsNestedInput = {
+  create?: Prisma.XOR<Prisma.placesCreateWithoutSos_requestsInput, Prisma.placesUncheckedCreateWithoutSos_requestsInput>
+  connectOrCreate?: Prisma.placesCreateOrConnectWithoutSos_requestsInput
+  upsert?: Prisma.placesUpsertWithoutSos_requestsInput
+  disconnect?: Prisma.placesWhereInput | boolean
+  delete?: Prisma.placesWhereInput | boolean
+  connect?: Prisma.placesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.placesUpdateToOneWithWhereWithoutSos_requestsInput, Prisma.placesUpdateWithoutSos_requestsInput>, Prisma.placesUncheckedUpdateWithoutSos_requestsInput>
+}
+
 export type placesCreateWithoutUsersInput = {
   place_id?: string
   name: string
@@ -706,6 +729,7 @@ export type placesCreateWithoutUsersInput = {
   bands?: Prisma.bandsCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUncheckedCreateWithoutUsersInput = {
@@ -727,6 +751,7 @@ export type placesUncheckedCreateWithoutUsersInput = {
   bands?: Prisma.bandsUncheckedCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutPlacesInput
 }
 
 export type placesCreateOrConnectWithoutUsersInput = {
@@ -764,6 +789,7 @@ export type placesUpdateWithoutUsersInput = {
   bands?: Prisma.bandsUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesUncheckedUpdateWithoutUsersInput = {
@@ -785,6 +811,7 @@ export type placesUncheckedUpdateWithoutUsersInput = {
   bands?: Prisma.bandsUncheckedUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesCreateWithoutBand_openingsInput = {
@@ -806,6 +833,7 @@ export type placesCreateWithoutBand_openingsInput = {
   bands?: Prisma.bandsCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUncheckedCreateWithoutBand_openingsInput = {
@@ -827,6 +855,7 @@ export type placesUncheckedCreateWithoutBand_openingsInput = {
   bands?: Prisma.bandsUncheckedCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutPlacesInput
 }
 
 export type placesCreateOrConnectWithoutBand_openingsInput = {
@@ -864,6 +893,7 @@ export type placesUpdateWithoutBand_openingsInput = {
   bands?: Prisma.bandsUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesUncheckedUpdateWithoutBand_openingsInput = {
@@ -885,6 +915,7 @@ export type placesUncheckedUpdateWithoutBand_openingsInput = {
   bands?: Prisma.bandsUncheckedUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesCreateWithoutBandsInput = {
@@ -906,6 +937,7 @@ export type placesCreateWithoutBandsInput = {
   band_openings?: Prisma.band_openingsCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUncheckedCreateWithoutBandsInput = {
@@ -927,6 +959,7 @@ export type placesUncheckedCreateWithoutBandsInput = {
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutPlacesInput
 }
 
 export type placesCreateOrConnectWithoutBandsInput = {
@@ -964,6 +997,7 @@ export type placesUpdateWithoutBandsInput = {
   band_openings?: Prisma.band_openingsUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesUncheckedUpdateWithoutBandsInput = {
@@ -985,6 +1019,7 @@ export type placesUncheckedUpdateWithoutBandsInput = {
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesCreateWithoutEventsInput = {
@@ -1006,6 +1041,7 @@ export type placesCreateWithoutEventsInput = {
   band_openings?: Prisma.band_openingsCreateNestedManyWithoutPlacesInput
   bands?: Prisma.bandsCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUncheckedCreateWithoutEventsInput = {
@@ -1027,6 +1063,7 @@ export type placesUncheckedCreateWithoutEventsInput = {
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutPlacesInput
   bands?: Prisma.bandsUncheckedCreateNestedManyWithoutPlacesInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutPlacesInput
 }
 
 export type placesCreateOrConnectWithoutEventsInput = {
@@ -1064,6 +1101,7 @@ export type placesUpdateWithoutEventsInput = {
   band_openings?: Prisma.band_openingsUpdateManyWithoutPlacesNestedInput
   bands?: Prisma.bandsUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesUncheckedUpdateWithoutEventsInput = {
@@ -1085,6 +1123,7 @@ export type placesUncheckedUpdateWithoutEventsInput = {
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutPlacesNestedInput
   bands?: Prisma.bandsUncheckedUpdateManyWithoutPlacesNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesCreateWithoutStudiosInput = {
@@ -1106,6 +1145,7 @@ export type placesCreateWithoutStudiosInput = {
   band_openings?: Prisma.band_openingsCreateNestedManyWithoutPlacesInput
   bands?: Prisma.bandsCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutPlacesInput
 }
 
 export type placesUncheckedCreateWithoutStudiosInput = {
@@ -1127,6 +1167,7 @@ export type placesUncheckedCreateWithoutStudiosInput = {
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutPlacesInput
   bands?: Prisma.bandsUncheckedCreateNestedManyWithoutPlacesInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutPlacesInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutPlacesInput
 }
 
 export type placesCreateOrConnectWithoutStudiosInput = {
@@ -1164,6 +1205,7 @@ export type placesUpdateWithoutStudiosInput = {
   band_openings?: Prisma.band_openingsUpdateManyWithoutPlacesNestedInput
   bands?: Prisma.bandsUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutPlacesNestedInput
 }
 
 export type placesUncheckedUpdateWithoutStudiosInput = {
@@ -1185,6 +1227,111 @@ export type placesUncheckedUpdateWithoutStudiosInput = {
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutPlacesNestedInput
   bands?: Prisma.bandsUncheckedUpdateManyWithoutPlacesNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutPlacesNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutPlacesNestedInput
+}
+
+export type placesCreateWithoutSos_requestsInput = {
+  place_id?: string
+  name: string
+  address_line1?: string | null
+  address_line2?: string | null
+  city?: string | null
+  region?: string | null
+  postal_code?: string | null
+  country?: string | null
+  lat?: number | null
+  lng?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  provider?: string | null
+  external_id?: string | null
+  users?: Prisma.usersCreateNestedManyWithoutPlacesInput
+  band_openings?: Prisma.band_openingsCreateNestedManyWithoutPlacesInput
+  bands?: Prisma.bandsCreateNestedManyWithoutPlacesInput
+  events?: Prisma.eventsCreateNestedManyWithoutPlacesInput
+  studios?: Prisma.studiosCreateNestedManyWithoutPlacesInput
+}
+
+export type placesUncheckedCreateWithoutSos_requestsInput = {
+  place_id?: string
+  name: string
+  address_line1?: string | null
+  address_line2?: string | null
+  city?: string | null
+  region?: string | null
+  postal_code?: string | null
+  country?: string | null
+  lat?: number | null
+  lng?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  provider?: string | null
+  external_id?: string | null
+  users?: Prisma.usersUncheckedCreateNestedManyWithoutPlacesInput
+  band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutPlacesInput
+  bands?: Prisma.bandsUncheckedCreateNestedManyWithoutPlacesInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutPlacesInput
+  studios?: Prisma.studiosUncheckedCreateNestedManyWithoutPlacesInput
+}
+
+export type placesCreateOrConnectWithoutSos_requestsInput = {
+  where: Prisma.placesWhereUniqueInput
+  create: Prisma.XOR<Prisma.placesCreateWithoutSos_requestsInput, Prisma.placesUncheckedCreateWithoutSos_requestsInput>
+}
+
+export type placesUpsertWithoutSos_requestsInput = {
+  update: Prisma.XOR<Prisma.placesUpdateWithoutSos_requestsInput, Prisma.placesUncheckedUpdateWithoutSos_requestsInput>
+  create: Prisma.XOR<Prisma.placesCreateWithoutSos_requestsInput, Prisma.placesUncheckedCreateWithoutSos_requestsInput>
+  where?: Prisma.placesWhereInput
+}
+
+export type placesUpdateToOneWithWhereWithoutSos_requestsInput = {
+  where?: Prisma.placesWhereInput
+  data: Prisma.XOR<Prisma.placesUpdateWithoutSos_requestsInput, Prisma.placesUncheckedUpdateWithoutSos_requestsInput>
+}
+
+export type placesUpdateWithoutSos_requestsInput = {
+  place_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address_line1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address_line2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  external_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  users?: Prisma.usersUpdateManyWithoutPlacesNestedInput
+  band_openings?: Prisma.band_openingsUpdateManyWithoutPlacesNestedInput
+  bands?: Prisma.bandsUpdateManyWithoutPlacesNestedInput
+  events?: Prisma.eventsUpdateManyWithoutPlacesNestedInput
+  studios?: Prisma.studiosUpdateManyWithoutPlacesNestedInput
+}
+
+export type placesUncheckedUpdateWithoutSos_requestsInput = {
+  place_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address_line1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address_line2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  external_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  users?: Prisma.usersUncheckedUpdateManyWithoutPlacesNestedInput
+  band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutPlacesNestedInput
+  bands?: Prisma.bandsUncheckedUpdateManyWithoutPlacesNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutPlacesNestedInput
+  studios?: Prisma.studiosUncheckedUpdateManyWithoutPlacesNestedInput
 }
 
 
@@ -1198,6 +1345,7 @@ export type PlacesCountOutputType = {
   bands: number
   events: number
   studios: number
+  sos_requests: number
 }
 
 export type PlacesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1206,6 +1354,7 @@ export type PlacesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   bands?: boolean | PlacesCountOutputTypeCountBandsArgs
   events?: boolean | PlacesCountOutputTypeCountEventsArgs
   studios?: boolean | PlacesCountOutputTypeCountStudiosArgs
+  sos_requests?: boolean | PlacesCountOutputTypeCountSos_requestsArgs
 }
 
 /**
@@ -1253,6 +1402,13 @@ export type PlacesCountOutputTypeCountStudiosArgs<ExtArgs extends runtime.Types.
   where?: Prisma.studiosWhereInput
 }
 
+/**
+ * PlacesCountOutputType without action
+ */
+export type PlacesCountOutputTypeCountSos_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sos_requestsWhereInput
+}
+
 
 export type placesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   place_id?: boolean
@@ -1274,6 +1430,7 @@ export type placesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   bands?: boolean | Prisma.places$bandsArgs<ExtArgs>
   events?: boolean | Prisma.places$eventsArgs<ExtArgs>
   studios?: boolean | Prisma.places$studiosArgs<ExtArgs>
+  sos_requests?: boolean | Prisma.places$sos_requestsArgs<ExtArgs>
   _count?: boolean | Prisma.PlacesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["places"]>
 
@@ -1335,6 +1492,7 @@ export type placesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   bands?: boolean | Prisma.places$bandsArgs<ExtArgs>
   events?: boolean | Prisma.places$eventsArgs<ExtArgs>
   studios?: boolean | Prisma.places$studiosArgs<ExtArgs>
+  sos_requests?: boolean | Prisma.places$sos_requestsArgs<ExtArgs>
   _count?: boolean | Prisma.PlacesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type placesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1348,6 +1506,7 @@ export type $placesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     bands: Prisma.$bandsPayload<ExtArgs>[]
     events: Prisma.$eventsPayload<ExtArgs>[]
     studios: Prisma.$studiosPayload<ExtArgs>[]
+    sos_requests: Prisma.$sos_requestsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     place_id: string
@@ -1763,6 +1922,7 @@ export interface Prisma__placesClient<T, Null = never, ExtArgs extends runtime.T
   bands<T extends Prisma.places$bandsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.places$bandsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$bandsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.places$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.places$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studios<T extends Prisma.places$studiosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.places$studiosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studiosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sos_requests<T extends Prisma.places$sos_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.places$sos_requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sos_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2311,6 +2471,30 @@ export type places$studiosArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.StudiosScalarFieldEnum | Prisma.StudiosScalarFieldEnum[]
+}
+
+/**
+ * places.sos_requests
+ */
+export type places$sos_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sos_requests
+   */
+  select?: Prisma.sos_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sos_requests
+   */
+  omit?: Prisma.sos_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sos_requestsInclude<ExtArgs> | null
+  where?: Prisma.sos_requestsWhereInput
+  orderBy?: Prisma.sos_requestsOrderByWithRelationInput | Prisma.sos_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.sos_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Sos_requestsScalarFieldEnum | Prisma.Sos_requestsScalarFieldEnum[]
 }
 
 /**

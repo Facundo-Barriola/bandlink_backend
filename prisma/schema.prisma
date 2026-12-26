@@ -154,6 +154,11 @@ model users {
   friendships_friendships_user_id2Tousers             friendships[]               @relation("friendships_user_id2Tousers")
   room_blocks                                         room_blocks[]
   studios                                             studios[]
+  musician_availability                               musician_availability[]
+  rehearsal_plans                                     rehearsal_plans[]
+  rehearsal_responses                                 rehearsal_responses[]
+  sos_created                                         sos_requests[]              @relation("sos_requests_created_by")
+  sos_accepted                                        sos_requests[]              @relation("sos_requests_accepted_user_id")
 
   @@index([place_id], map: "ix_users_place_id")
   @@schema("auth")
@@ -235,6 +240,7 @@ model bands {
   owner_user_id         String                  @db.Uuid
   name                  String
   description           String?
+  spotify_url           String?
   place_id              String?                 @db.Uuid
   is_active             Boolean?                @default(true)
   created_at            DateTime                @default(now()) @db.Timestamptz(6)
@@ -248,6 +254,9 @@ model bands {
   event_band_attendance event_band_attendance[]
   events                events[]
   band_media            band_media[]
+  conversations         conversations?
+  rehearsal_plans       rehearsal_plans[]
+  sos_requests          sos_requests[]
 
   @@index([owner_user_id], map: "ix_bands_owner_user_id")
   @@index([place_id], map: "ix_bands_place_id")
@@ -305,6 +314,8 @@ model bookings {
   users                  users                    @relation(fields: [user_id], references: [user_id], onUpdate: NoAction, map: "fk_bookings_user_id")
   receipts               receipts?
   payments               payments[]
+  conversations          conversations?
+  rehearsal_plans        rehearsal_plans?
 
   @@index([room_id, starts_at], map: "ix_bookings_room_id_starts_at")
   @@index([room_id, starts_at, ends_at], map: "ix_bookings_room_time")
@@ -342,10 +353,14 @@ model conversation_members {
 model conversations {
   conversation_id      String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   conversation_type    String?
+  band_id              String?                @unique(map: "uq_conversations_band_id") @db.Uuid
+  booking_id           String?                @unique(map: "uq_conversations_booking_id") @db.Uuid
   created_at           DateTime               @default(now()) @db.Timestamptz(6)
   updated_at           DateTime?              @default(now()) @db.Timestamptz(6)
   conversation_members conversation_members[]
   messages             messages[]
+  bands                bands?                 @relation(fields: [band_id], references: [band_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_conversations_band_id")
+  bookings             bookings?              @relation(fields: [booking_id], references: [booking_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_conversations_booking_id")
 
   @@index([conversation_type, created_at], map: "ix_conversations_conversation_type_created_at")
   @@schema("chat")
@@ -478,6 +493,7 @@ model places {
   bands         bands[]
   events        events[]
   studios       studios[]
+  sos_requests  sos_requests[]
 
   @@unique([provider, external_id], map: "uq_places_provider_external_id", where: raw("((provider IS NOT NULL) AND (external_id IS NOT NULL))"))
   @@index([city, region], map: "ix_places_city_region")
@@ -574,6 +590,7 @@ model instrument {
   created_at          DateTime              @default(now()) @db.Timestamptz(6)
   band_openings       band_openings[]
   musician_instrument musician_instrument[]
+  sos_requests        sos_requests[]
 
   @@index([category], map: "ix_instrument_category")
   @@schema("music")
@@ -614,6 +631,7 @@ model musician_profile {
   user_id          String    @unique(map: "uq_musician_profile_user_id") @db.Uuid
   years_experience Int?
   skill_summary    String?
+  spotify_url      String?
   created_at       DateTime  @default(now()) @db.Timestamptz(6)
   updated_at       DateTime? @default(now()) @db.Timestamptz(6)
   users            users     @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_musician_profile_user_id")
@@ -883,6 +901,7 @@ model rehearsal_rooms {
   room_availability_rules room_availability_rules[]
   room_blocks             room_blocks[]
   room_equipment          room_equipment[]
+  rehearsal_options       rehearsal_options[]
 
   @@index([studio_id], map: "ix_rehearsal_rooms_studio_id")
   @@schema("studios")
@@ -944,11 +963,11 @@ model studios {
   profile_picture_url String?
   is_active           Boolean?          @default(true)
   created_at          DateTime          @default(now()) @db.Timestamptz(6)
-  studio_media    studio_media[]
-  studio_reviews  studio_reviews[]
-  rehearsal_rooms rehearsal_rooms[]
-  users           users             @relation(fields: [owner_user_id], references: [user_id], onUpdate: NoAction, map: "fk_studios_owner_user_id")
-  places          places?           @relation(fields: [place_id], references: [place_id], onUpdate: NoAction, map: "fk_studios_place_id")
+  studio_media        studio_media[]
+  studio_reviews      studio_reviews[]
+  rehearsal_rooms     rehearsal_rooms[]
+  users               users             @relation(fields: [owner_user_id], references: [user_id], onUpdate: NoAction, map: "fk_studios_owner_user_id")
+  places              places?           @relation(fields: [place_id], references: [place_id], onUpdate: NoAction, map: "fk_studios_place_id")
 
   @@index([owner_user_id], map: "ix_studios_owner_user_id")
   @@index([place_id], map: "ix_studios_place_id")
@@ -1013,4 +1032,95 @@ model event_media {
   @@index([event_id])
   @@index([media_id])
   @@schema("media")
+}
+
+model musician_availability {
+  availability_id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id         String @db.Uuid
+  /// 0 = domingo, igual que room_availability_rules
+  day_of_week     Int    @db.SmallInt
+  start_minute    Int    @db.SmallInt
+  end_minute      Int    @db.SmallInt
+  users           users  @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_musician_availability_user_id")
+
+  @@index([user_id], map: "ix_musician_availability_user_id")
+  @@schema("music")
+}
+
+model rehearsal_plans {
+  plan_id             String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  band_id             String                @db.Uuid
+  created_by          String                @db.Uuid
+  duration_minutes    Int
+  /// voting | booked | no_agreement | unavailable | cancelled
+  status              String                @default("voting")
+  closes_at           DateTime              @db.Timestamptz(6)
+  booking_id          String?               @unique(map: "uq_rehearsal_plans_booking_id") @db.Uuid
+  created_at          DateTime              @default(now()) @db.Timestamptz(6)
+  closed_at           DateTime?             @db.Timestamptz(6)
+  bands               bands                 @relation(fields: [band_id], references: [band_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_rehearsal_plans_band_id")
+  users               users                 @relation(fields: [created_by], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_rehearsal_plans_created_by")
+  bookings            bookings?             @relation(fields: [booking_id], references: [booking_id], onDelete: SetNull, onUpdate: NoAction, map: "fk_rehearsal_plans_booking_id")
+  rehearsal_options   rehearsal_options[]
+  rehearsal_responses rehearsal_responses[]
+
+  @@index([band_id, created_at], map: "ix_rehearsal_plans_band_id_created_at")
+  @@index([status, closes_at], map: "ix_rehearsal_plans_status_closes_at")
+  @@schema("bands")
+}
+
+model rehearsal_options {
+  option_id          String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  plan_id            String          @db.Uuid
+  room_id            String          @db.Uuid
+  position           Int
+  /// Hora de pared, igual que bookings
+  starts_at          DateTime        @db.Timestamptz(6)
+  ends_at            DateTime        @db.Timestamptz(6)
+  price              Decimal         @db.Decimal(12, 2)
+  avg_distance_km    Float?
+  available_user_ids String[]        @db.Uuid
+  rehearsal_plans    rehearsal_plans @relation(fields: [plan_id], references: [plan_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_rehearsal_options_plan_id")
+  rehearsal_rooms    rehearsal_rooms @relation(fields: [room_id], references: [room_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_rehearsal_options_room_id")
+
+  @@index([plan_id], map: "ix_rehearsal_options_plan_id")
+  @@schema("bands")
+}
+
+model rehearsal_responses {
+  plan_id         String          @db.Uuid
+  user_id         String          @db.Uuid
+  option_ids      String[]        @db.Uuid
+  responded_at    DateTime        @default(now()) @db.Timestamptz(6)
+  rehearsal_plans rehearsal_plans @relation(fields: [plan_id], references: [plan_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_rehearsal_responses_plan_id")
+  users           users           @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_rehearsal_responses_user_id")
+
+  @@id([plan_id, user_id])
+  @@schema("bands")
+}
+
+model sos_requests {
+  sos_id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  band_id          String     @db.Uuid
+  created_by       String     @db.Uuid
+  instrument_id    String     @db.Uuid
+  min_level        String?
+  starts_at        DateTime   @db.Timestamptz(6)
+  place_id         String?    @db.Uuid
+  message          String?
+  /// open | filled | done | cancelled | expired
+  status           String     @default("open")
+  accepted_user_id String?    @db.Uuid
+  accepted_at      DateTime?  @db.Timestamptz(6)
+  created_at       DateTime   @default(now()) @db.Timestamptz(6)
+  bands            bands      @relation(fields: [band_id], references: [band_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_sos_requests_band_id")
+  creator          users      @relation("sos_requests_created_by", fields: [created_by], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_sos_requests_created_by")
+  accepted_user    users?     @relation("sos_requests_accepted_user_id", fields: [accepted_user_id], references: [user_id], onDelete: SetNull, onUpdate: NoAction, map: "fk_sos_requests_accepted_user_id")
+  instrument       instrument @relation(fields: [instrument_id], references: [instrument_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_sos_requests_instrument_id")
+  places           places?    @relation(fields: [place_id], references: [place_id], onUpdate: NoAction, map: "fk_sos_requests_place_id")
+
+  @@index([status, starts_at], map: "ix_sos_requests_status_starts_at")
+  @@index([band_id], map: "ix_sos_requests_band_id")
+  @@index([accepted_user_id], map: "ix_sos_requests_accepted_user_id")
+  @@schema("bands")
 }

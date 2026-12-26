@@ -107,7 +107,12 @@ export const ModelName = {
   room_media: 'room_media',
   studio_media: 'studio_media',
   band_media: 'band_media',
-  event_media: 'event_media'
+  event_media: 'event_media',
+  musician_availability: 'musician_availability',
+  rehearsal_plans: 'rehearsal_plans',
+  rehearsal_options: 'rehearsal_options',
+  rehearsal_responses: 'rehearsal_responses',
+  sos_requests: 'sos_requests'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -273,6 +278,7 @@ export const BandsScalarFieldEnum = {
   owner_user_id: 'owner_user_id',
   name: 'name',
   description: 'description',
+  spotify_url: 'spotify_url',
   place_id: 'place_id',
   is_active: 'is_active',
   created_at: 'created_at',
@@ -351,6 +357,8 @@ export type Conversation_membersScalarFieldEnum = (typeof Conversation_membersSc
 export const ConversationsScalarFieldEnum = {
   conversation_id: 'conversation_id',
   conversation_type: 'conversation_type',
+  band_id: 'band_id',
+  booking_id: 'booking_id',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -558,6 +566,7 @@ export const Musician_profileScalarFieldEnum = {
   user_id: 'user_id',
   years_experience: 'years_experience',
   skill_summary: 'skill_summary',
+  spotify_url: 'spotify_url',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -878,6 +887,75 @@ export const Event_mediaScalarFieldEnum = {
 } as const
 
 export type Event_mediaScalarFieldEnum = (typeof Event_mediaScalarFieldEnum)[keyof typeof Event_mediaScalarFieldEnum]
+
+
+export const Musician_availabilityScalarFieldEnum = {
+  availability_id: 'availability_id',
+  user_id: 'user_id',
+  day_of_week: 'day_of_week',
+  start_minute: 'start_minute',
+  end_minute: 'end_minute'
+} as const
+
+export type Musician_availabilityScalarFieldEnum = (typeof Musician_availabilityScalarFieldEnum)[keyof typeof Musician_availabilityScalarFieldEnum]
+
+
+export const Rehearsal_plansScalarFieldEnum = {
+  plan_id: 'plan_id',
+  band_id: 'band_id',
+  created_by: 'created_by',
+  duration_minutes: 'duration_minutes',
+  status: 'status',
+  closes_at: 'closes_at',
+  booking_id: 'booking_id',
+  created_at: 'created_at',
+  closed_at: 'closed_at'
+} as const
+
+export type Rehearsal_plansScalarFieldEnum = (typeof Rehearsal_plansScalarFieldEnum)[keyof typeof Rehearsal_plansScalarFieldEnum]
+
+
+export const Rehearsal_optionsScalarFieldEnum = {
+  option_id: 'option_id',
+  plan_id: 'plan_id',
+  room_id: 'room_id',
+  position: 'position',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  price: 'price',
+  avg_distance_km: 'avg_distance_km',
+  available_user_ids: 'available_user_ids'
+} as const
+
+export type Rehearsal_optionsScalarFieldEnum = (typeof Rehearsal_optionsScalarFieldEnum)[keyof typeof Rehearsal_optionsScalarFieldEnum]
+
+
+export const Rehearsal_responsesScalarFieldEnum = {
+  plan_id: 'plan_id',
+  user_id: 'user_id',
+  option_ids: 'option_ids',
+  responded_at: 'responded_at'
+} as const
+
+export type Rehearsal_responsesScalarFieldEnum = (typeof Rehearsal_responsesScalarFieldEnum)[keyof typeof Rehearsal_responsesScalarFieldEnum]
+
+
+export const Sos_requestsScalarFieldEnum = {
+  sos_id: 'sos_id',
+  band_id: 'band_id',
+  created_by: 'created_by',
+  instrument_id: 'instrument_id',
+  min_level: 'min_level',
+  starts_at: 'starts_at',
+  place_id: 'place_id',
+  message: 'message',
+  status: 'status',
+  accepted_user_id: 'accepted_user_id',
+  accepted_at: 'accepted_at',
+  created_at: 'created_at'
+} as const
+
+export type Sos_requestsScalarFieldEnum = (typeof Sos_requestsScalarFieldEnum)[keyof typeof Sos_requestsScalarFieldEnum]
 
 
 export const SortOrder = {

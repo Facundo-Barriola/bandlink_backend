@@ -270,6 +270,7 @@ export type rehearsal_roomsWhereInput = {
   room_availability_rules?: Prisma.Room_availability_rulesListRelationFilter
   room_blocks?: Prisma.Room_blocksListRelationFilter
   room_equipment?: Prisma.Room_equipmentListRelationFilter
+  rehearsal_options?: Prisma.Rehearsal_optionsListRelationFilter
 }
 
 export type rehearsal_roomsOrderByWithRelationInput = {
@@ -289,6 +290,7 @@ export type rehearsal_roomsOrderByWithRelationInput = {
   room_availability_rules?: Prisma.room_availability_rulesOrderByRelationAggregateInput
   room_blocks?: Prisma.room_blocksOrderByRelationAggregateInput
   room_equipment?: Prisma.room_equipmentOrderByRelationAggregateInput
+  rehearsal_options?: Prisma.rehearsal_optionsOrderByRelationAggregateInput
 }
 
 export type rehearsal_roomsWhereUniqueInput = Prisma.AtLeast<{
@@ -311,6 +313,7 @@ export type rehearsal_roomsWhereUniqueInput = Prisma.AtLeast<{
   room_availability_rules?: Prisma.Room_availability_rulesListRelationFilter
   room_blocks?: Prisma.Room_blocksListRelationFilter
   room_equipment?: Prisma.Room_equipmentListRelationFilter
+  rehearsal_options?: Prisma.Rehearsal_optionsListRelationFilter
 }, "room_id">
 
 export type rehearsal_roomsOrderByWithAggregationInput = {
@@ -363,6 +366,7 @@ export type rehearsal_roomsCreateInput = {
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateInput = {
@@ -381,6 +385,7 @@ export type rehearsal_roomsUncheckedCreateInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUpdateInput = {
@@ -399,6 +404,7 @@ export type rehearsal_roomsUpdateInput = {
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateInput = {
@@ -417,6 +423,7 @@ export type rehearsal_roomsUncheckedUpdateInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateManyInput = {
@@ -635,6 +642,20 @@ export type rehearsal_roomsUpdateOneRequiredWithoutRoom_mediaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.rehearsal_roomsUpdateToOneWithWhereWithoutRoom_mediaInput, Prisma.rehearsal_roomsUpdateWithoutRoom_mediaInput>, Prisma.rehearsal_roomsUncheckedUpdateWithoutRoom_mediaInput>
 }
 
+export type rehearsal_roomsCreateNestedOneWithoutRehearsal_optionsInput = {
+  create?: Prisma.XOR<Prisma.rehearsal_roomsCreateWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUncheckedCreateWithoutRehearsal_optionsInput>
+  connectOrCreate?: Prisma.rehearsal_roomsCreateOrConnectWithoutRehearsal_optionsInput
+  connect?: Prisma.rehearsal_roomsWhereUniqueInput
+}
+
+export type rehearsal_roomsUpdateOneRequiredWithoutRehearsal_optionsNestedInput = {
+  create?: Prisma.XOR<Prisma.rehearsal_roomsCreateWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUncheckedCreateWithoutRehearsal_optionsInput>
+  connectOrCreate?: Prisma.rehearsal_roomsCreateOrConnectWithoutRehearsal_optionsInput
+  upsert?: Prisma.rehearsal_roomsUpsertWithoutRehearsal_optionsInput
+  connect?: Prisma.rehearsal_roomsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.rehearsal_roomsUpdateToOneWithWhereWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUpdateWithoutRehearsal_optionsInput>, Prisma.rehearsal_roomsUncheckedUpdateWithoutRehearsal_optionsInput>
+}
+
 export type rehearsal_roomsCreateWithoutBookingsInput = {
   room_id?: string
   name: string
@@ -650,6 +671,7 @@ export type rehearsal_roomsCreateWithoutBookingsInput = {
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutBookingsInput = {
@@ -667,6 +689,7 @@ export type rehearsal_roomsUncheckedCreateWithoutBookingsInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutBookingsInput = {
@@ -700,6 +723,7 @@ export type rehearsal_roomsUpdateWithoutBookingsInput = {
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutBookingsInput = {
@@ -717,6 +741,7 @@ export type rehearsal_roomsUncheckedUpdateWithoutBookingsInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutRoom_availability_rulesInput = {
@@ -734,6 +759,7 @@ export type rehearsal_roomsCreateWithoutRoom_availability_rulesInput = {
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_availability_rulesInput = {
@@ -751,6 +777,7 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_availability_rulesInput = 
   room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_availability_rulesInput = {
@@ -784,6 +811,7 @@ export type rehearsal_roomsUpdateWithoutRoom_availability_rulesInput = {
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_availability_rulesInput = {
@@ -801,6 +829,7 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_availability_rulesInput = 
   room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutRoom_blocksInput = {
@@ -818,6 +847,7 @@ export type rehearsal_roomsCreateWithoutRoom_blocksInput = {
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_blocksInput = {
@@ -835,6 +865,7 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_blocksInput = {
   room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_blocksInput = {
@@ -868,6 +899,7 @@ export type rehearsal_roomsUpdateWithoutRoom_blocksInput = {
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_blocksInput = {
@@ -885,6 +917,7 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_blocksInput = {
   room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutRoom_equipmentInput = {
@@ -902,6 +935,7 @@ export type rehearsal_roomsCreateWithoutRoom_equipmentInput = {
   studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_equipmentInput = {
@@ -919,6 +953,7 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_equipmentInput = {
   room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_equipmentInput = {
@@ -952,6 +987,7 @@ export type rehearsal_roomsUpdateWithoutRoom_equipmentInput = {
   studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_equipmentInput = {
@@ -969,6 +1005,7 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_equipmentInput = {
   room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsCreateWithoutStudiosInput = {
@@ -986,6 +1023,7 @@ export type rehearsal_roomsCreateWithoutStudiosInput = {
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutStudiosInput = {
@@ -1003,6 +1041,7 @@ export type rehearsal_roomsUncheckedCreateWithoutStudiosInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutStudiosInput = {
@@ -1062,6 +1101,7 @@ export type rehearsal_roomsCreateWithoutRoom_mediaInput = {
   room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsUncheckedCreateWithoutRoom_mediaInput = {
@@ -1079,6 +1119,7 @@ export type rehearsal_roomsUncheckedCreateWithoutRoom_mediaInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
   room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
 }
 
 export type rehearsal_roomsCreateOrConnectWithoutRoom_mediaInput = {
@@ -1112,6 +1153,7 @@ export type rehearsal_roomsUpdateWithoutRoom_mediaInput = {
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutRoom_mediaInput = {
@@ -1126,6 +1168,95 @@ export type rehearsal_roomsUncheckedUpdateWithoutRoom_mediaInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+}
+
+export type rehearsal_roomsCreateWithoutRehearsal_optionsInput = {
+  room_id?: string
+  name: string
+  description?: string | null
+  capacity?: number | null
+  base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  min_booking_minutes?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  is_active?: boolean | null
+  bookings?: Prisma.bookingsCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaCreateNestedManyWithoutRehearsal_roomsInput
+  studios: Prisma.studiosCreateNestedOneWithoutRehearsal_roomsInput
+  room_availability_rules?: Prisma.room_availability_rulesCreateNestedManyWithoutRehearsal_roomsInput
+  room_blocks?: Prisma.room_blocksCreateNestedManyWithoutRehearsal_roomsInput
+  room_equipment?: Prisma.room_equipmentCreateNestedManyWithoutRehearsal_roomsInput
+}
+
+export type rehearsal_roomsUncheckedCreateWithoutRehearsal_optionsInput = {
+  room_id?: string
+  studio_id: string
+  name: string
+  description?: string | null
+  capacity?: number | null
+  base_hourly_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  min_booking_minutes?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  is_active?: boolean | null
+  bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_media?: Prisma.room_mediaUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_availability_rules?: Prisma.room_availability_rulesUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+  room_equipment?: Prisma.room_equipmentUncheckedCreateNestedManyWithoutRehearsal_roomsInput
+}
+
+export type rehearsal_roomsCreateOrConnectWithoutRehearsal_optionsInput = {
+  where: Prisma.rehearsal_roomsWhereUniqueInput
+  create: Prisma.XOR<Prisma.rehearsal_roomsCreateWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUncheckedCreateWithoutRehearsal_optionsInput>
+}
+
+export type rehearsal_roomsUpsertWithoutRehearsal_optionsInput = {
+  update: Prisma.XOR<Prisma.rehearsal_roomsUpdateWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUncheckedUpdateWithoutRehearsal_optionsInput>
+  create: Prisma.XOR<Prisma.rehearsal_roomsCreateWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUncheckedCreateWithoutRehearsal_optionsInput>
+  where?: Prisma.rehearsal_roomsWhereInput
+}
+
+export type rehearsal_roomsUpdateToOneWithWhereWithoutRehearsal_optionsInput = {
+  where?: Prisma.rehearsal_roomsWhereInput
+  data: Prisma.XOR<Prisma.rehearsal_roomsUpdateWithoutRehearsal_optionsInput, Prisma.rehearsal_roomsUncheckedUpdateWithoutRehearsal_optionsInput>
+}
+
+export type rehearsal_roomsUpdateWithoutRehearsal_optionsInput = {
+  room_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bookings?: Prisma.bookingsUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUpdateManyWithoutRehearsal_roomsNestedInput
+  studios?: Prisma.studiosUpdateOneRequiredWithoutRehearsal_roomsNestedInput
+  room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
+  room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
+  room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+}
+
+export type rehearsal_roomsUncheckedUpdateWithoutRehearsal_optionsInput = {
+  room_id?: Prisma.StringFieldUpdateOperationsInput | string
+  studio_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  base_hourly_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  min_booking_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bookings?: Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  room_media?: Prisma.room_mediaUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
@@ -1158,6 +1289,7 @@ export type rehearsal_roomsUpdateWithoutStudiosInput = {
   room_availability_rules?: Prisma.room_availability_rulesUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateWithoutStudiosInput = {
@@ -1175,6 +1307,7 @@ export type rehearsal_roomsUncheckedUpdateWithoutStudiosInput = {
   room_availability_rules?: Prisma.room_availability_rulesUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
   room_equipment?: Prisma.room_equipmentUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
+  rehearsal_options?: Prisma.rehearsal_optionsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput
 }
 
 export type rehearsal_roomsUncheckedUpdateManyWithoutStudiosInput = {
@@ -1200,6 +1333,7 @@ export type Rehearsal_roomsCountOutputType = {
   room_availability_rules: number
   room_blocks: number
   room_equipment: number
+  rehearsal_options: number
 }
 
 export type Rehearsal_roomsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1208,6 +1342,7 @@ export type Rehearsal_roomsCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   room_availability_rules?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_availability_rulesArgs
   room_blocks?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_blocksArgs
   room_equipment?: boolean | Rehearsal_roomsCountOutputTypeCountRoom_equipmentArgs
+  rehearsal_options?: boolean | Rehearsal_roomsCountOutputTypeCountRehearsal_optionsArgs
 }
 
 /**
@@ -1255,6 +1390,13 @@ export type Rehearsal_roomsCountOutputTypeCountRoom_equipmentArgs<ExtArgs extend
   where?: Prisma.room_equipmentWhereInput
 }
 
+/**
+ * Rehearsal_roomsCountOutputType without action
+ */
+export type Rehearsal_roomsCountOutputTypeCountRehearsal_optionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.rehearsal_optionsWhereInput
+}
+
 
 export type rehearsal_roomsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   room_id?: boolean
@@ -1273,6 +1415,7 @@ export type rehearsal_roomsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   room_availability_rules?: boolean | Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs>
   room_blocks?: boolean | Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs>
   room_equipment?: boolean | Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs>
+  rehearsal_options?: boolean | Prisma.rehearsal_rooms$rehearsal_optionsArgs<ExtArgs>
   _count?: boolean | Prisma.Rehearsal_roomsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rehearsal_rooms"]>
 
@@ -1325,6 +1468,7 @@ export type rehearsal_roomsInclude<ExtArgs extends runtime.Types.Extensions.Inte
   room_availability_rules?: boolean | Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs>
   room_blocks?: boolean | Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs>
   room_equipment?: boolean | Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs>
+  rehearsal_options?: boolean | Prisma.rehearsal_rooms$rehearsal_optionsArgs<ExtArgs>
   _count?: boolean | Prisma.Rehearsal_roomsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type rehearsal_roomsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1343,6 +1487,7 @@ export type $rehearsal_roomsPayload<ExtArgs extends runtime.Types.Extensions.Int
     room_availability_rules: Prisma.$room_availability_rulesPayload<ExtArgs>[]
     room_blocks: Prisma.$room_blocksPayload<ExtArgs>[]
     room_equipment: Prisma.$room_equipmentPayload<ExtArgs>[]
+    rehearsal_options: Prisma.$rehearsal_optionsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     room_id: string
@@ -1755,6 +1900,7 @@ export interface Prisma__rehearsal_roomsClient<T, Null = never, ExtArgs extends 
   room_availability_rules<T extends Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_availability_rulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_availability_rulesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   room_blocks<T extends Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_blocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_blocksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   room_equipment<T extends Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$room_equipmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_equipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rehearsal_options<T extends Prisma.rehearsal_rooms$rehearsal_optionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.rehearsal_rooms$rehearsal_optionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$rehearsal_optionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2307,6 +2453,30 @@ export type rehearsal_rooms$room_equipmentArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.Room_equipmentScalarFieldEnum | Prisma.Room_equipmentScalarFieldEnum[]
+}
+
+/**
+ * rehearsal_rooms.rehearsal_options
+ */
+export type rehearsal_rooms$rehearsal_optionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the rehearsal_options
+   */
+  select?: Prisma.rehearsal_optionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the rehearsal_options
+   */
+  omit?: Prisma.rehearsal_optionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.rehearsal_optionsInclude<ExtArgs> | null
+  where?: Prisma.rehearsal_optionsWhereInput
+  orderBy?: Prisma.rehearsal_optionsOrderByWithRelationInput | Prisma.rehearsal_optionsOrderByWithRelationInput[]
+  cursor?: Prisma.rehearsal_optionsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Rehearsal_optionsScalarFieldEnum | Prisma.Rehearsal_optionsScalarFieldEnum[]
 }
 
 /**

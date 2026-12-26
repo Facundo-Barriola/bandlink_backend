@@ -11,6 +11,7 @@ import { RefreshTokenDTO } from './dto/refresh-token.dto';
 import { createHash, randomBytes } from 'node:crypto';
 import { MailerService } from '../mailer/resend.service';
 import { ChangePasswordDTO } from './dto/change-password.dto';
+import { ADMIN_ROLE } from './admin.guard';
 
 @Injectable()
 export class AuthService {
@@ -63,7 +64,6 @@ export class AuthService {
         email_verified: true,
         user_roles: {
           select: { role: true },
-          take: 1,
         }
       }
     });
@@ -116,7 +116,11 @@ export class AuthService {
         username: user.username,
         displayName: user.display_name,
         emailVerified: user.email_verified,
-        role: (user.user_roles[0]?.role ?? null) as 'MUSICIAN' | 'STUDIO_OWNER' | null,
+        role: (user.user_roles.find((r) => r.role !== ADMIN_ROLE)?.role ?? null) as
+          | 'MUSICIAN'
+          | 'STUDIO_OWNER'
+          | null,
+        isAdmin: user.user_roles.some((r) => r.role === ADMIN_ROLE),
       }
     };
   }
@@ -272,30 +276,6 @@ export class AuthService {
       }),
     };
 
-  }
-
-  async deleteAccount(userId: string) {
-    await this.prisma.users.update({
-      where: {
-        user_id: userId,
-      },
-      data: {
-        is_active: false,
-      },
-    });
-      await this.prisma.sessions.updateMany({
-        where: {
-          user_id: userId,
-          revoked_at: null,
-        },
-        data: {
-          revoked_at: new Date(),
-          refresh_token_hash: null,
-        },
-      });
-    return {
-      message: 'Usuario Desactivado correctamente',
-    };
   }
 
   async resetPassword(dto: ResetPasswordDTO) {

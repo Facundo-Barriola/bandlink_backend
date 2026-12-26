@@ -33,6 +33,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
             username: true,
             is_active: true,
             email_verified: true,
+            user_roles: { select: { role: true } },
           },
         },
       },
@@ -62,6 +63,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       username: session.users.username,
       sessionId: payload.sid,
       emailVerified: session.users.email_verified,
+      // El rol principal va primero: el front toma user_roles[0]
+      user_roles: session.users.user_roles.sort((a, b) => Number(a.role === 'ADMIN') - Number(b.role === 'ADMIN')),
     };
   }
 }

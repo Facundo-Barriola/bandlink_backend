@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { wallClockNow } from 'src/common/wall-clock.util';
 import { NotificationsService } from 'src/notifications/notifications.service';
 
 @Injectable()
@@ -69,8 +70,10 @@ export class RemindersService {
   @Cron(CronExpression.EVERY_5_MINUTES)
   async sendBookingReminders() {
     const now = new Date();
-    const windowStart = new Date(now.getTime() + 55 * 60 * 1000);
-    const windowEnd   = new Date(now.getTime() + 65 * 60 * 1000);
+    // Las reservas se guardan en hora de pared: hay que comparar con la misma convención
+    const wallNow = wallClockNow(now);
+    const windowStart = new Date(wallNow.getTime() + 55 * 60 * 1000);
+    const windowEnd   = new Date(wallNow.getTime() + 65 * 60 * 1000);
 
     const bookings = await this.prisma.bookings.findMany({
       where: {
@@ -82,6 +85,7 @@ export class RemindersService {
         booking_id: true,
         starts_at: true,           // DateTime (no nullable) en el schema
         user_id: true,
+        rehearsal_plans: { select: { band_id: true } },
         rehearsal_rooms: {
           select: {
             name: true,
@@ -92,29 +96,35 @@ export class RemindersService {
     });
 
     for (const booking of bookings) {
-      const alreadySent = await this.prisma.notifications.findFirst({
-        where: {
-          user_id: booking.user_id,
-          notification_type: 'booking_reminder',
-          created_at: { gte: new Date(now.getTime() - 2 * 60 * 60 * 1000) },
-          payload: { path: ['booking_id'], equals: booking.booking_id },
-        },
-        select: { notification_id: true },
-      });
+      // Un ensayo reservado por votación es de toda la banda, no solo de quien figura en la reserva
+      const bandId = booking.rehearsal_plans?.band_id;
+      const members = bandId
+        ? await this.prisma.band_members.findMany({
+            where: { band_id: bandId, left_at: null },
+            select: { user_id: true },
+          })
+        : [];
 
-      if (alreadySent) continue;
+      for (const userId of new Set([booking.user_id, ...members.map((m) => m.user_id)])) {
+        const alreadySent = await this.prisma.notifications.findFirst({
+          where: {
+            user_id: userId,
+            notification_type: 'booking_reminder',
+            created_at: { gte: new Date(now.getTime() - 2 * 60 * 60 * 1000) },
+            payload: { path: ['booking_id'], equals: booking.booking_id },
+          },
+          select: { notification_id: true },
+        });
 
-      await this.notifications.createNotification(
-        booking.user_id,
-        'booking_reminder',
-        {
+        if (alreadySent) continue;
+
+        await this.notifications.createNotification(userId, 'booking_reminder', {
           booking_id: booking.booking_id,
           studio_name: booking.rehearsal_rooms?.studios?.name ?? 'tu sala',
-          room_name:   booking.rehearsal_rooms?.name ?? '',
-          // starts_at es DateTime no nullable en bookings, toISOString() directo
+          room_name: booking.rehearsal_rooms?.name ?? '',
           starts_at: booking.starts_at.toISOString(),
-        },
-      );
+        });
+      }
     }
 
     if (bookings.length > 0) {

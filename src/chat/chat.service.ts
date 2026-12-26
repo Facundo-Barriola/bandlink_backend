@@ -4,7 +4,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from 'src/generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { wallClockNow } from 'src/common/wall-clock.util';
 import { NotificationsService } from 'src/notifications/notifications.service';
 import { CreateDirectConversationDTO } from './dto/create-direct-conversation.dto';
 import { SendMessageDTO } from './dto/send-message.dto';
@@ -22,6 +24,9 @@ interface ConversationRow {
   unread_count: number;
 }
 
+const BAND_MEMBER_ACTIVE = 'Activo';
+const BOOKING_CHAT_CLOSED = 'Debe existir una reserva activa para enviar mensajes';
+
 @Injectable()
 export class ChatService {
   constructor(
@@ -29,54 +34,150 @@ export class ChatService {
     private readonly notifications: NotificationsService,
   ) {}
 
-  async createBandConversation(bandId: string, ownerUserId: string): Promise<string> {
-    const conv = await this.prisma.conversations.create({
-      data: {
-        conversation_type: 'band',
-        conversation_members: {
-          create: { user_id: ownerUserId, role: 'owner', joined_at: new Date() },
-        },
-      },
-      select: { conversation_id: true },
-    });
-    return conv.conversation_id;
+  /** Abre (o crea) el chat de una banda. Solo para miembros activos. */
+  async openBandConversation(userId: string, bandId: string) {
+    if (!(await this.getBandChatUserIds(bandId)).includes(userId)) {
+      throw new ForbiddenException('Solo los miembros de la banda pueden abrir este chat');
+    }
+    return { conversation_id: await this.ensureBandConversation(bandId) };
   }
 
-  async addMemberToConversation(conversationId: string, userId: string): Promise<void> {
+  /** Crea el chat de la banda si hace falta y actualiza sus participantes. */
+  async ensureBandConversation(bandId: string): Promise<string> {
+    const conversationId = await this.getOrCreateConversation({ band_id: bandId }, 'band');
+    await this.syncBandConversation(bandId);
+    return conversationId;
+  }
+
+  /** Miembros activos más los reemplazos de un SOS, que participan hasta un día después de la fecha. */
+  private async getBandChatUserIds(bandId: string): Promise<string[]> {
+    const [members, guests] = await Promise.all([
+      this.prisma.band_members.findMany({
+        where: { band_id: bandId, left_at: null, status: BAND_MEMBER_ACTIVE },
+        select: { user_id: true },
+      }),
+      this.prisma.sos_requests.findMany({
+        where: { band_id: bandId, status: 'filled', accepted_user_id: { not: null } },
+        select: { accepted_user_id: true },
+      }),
+    ]);
+    return [...new Set([...members.map((m) => m.user_id), ...guests.map((g) => g.accepted_user_id!)])];
+  }
+
+  /**
+   * Iguala los participantes del chat con los miembros activos de la banda.
+   * Si el chat todavía no existe no hace nada: se crea la primera vez que alguien lo abre.
+   * Devuelve a quiénes se quitó, para sacarlos también de la sala del socket.
+   */
+  async syncBandConversation(
+    bandId: string,
+  ): Promise<{ conversationId: string; removedUserIds: string[] } | null> {
+    const conv = await this.prisma.conversations.findUnique({
+      where: { band_id: bandId },
+      select: {
+        conversation_id: true,
+        conversation_members: { select: { user_id: true, left_at: true } },
+      },
+    });
+    if (!conv) return null;
+
+    const activeIds = await this.getBandChatUserIds(bandId);
+
+    const current = new Set(
+      conv.conversation_members.filter((m) => !m.left_at).map((m) => m.user_id),
+    );
+    const toAdd = activeIds.filter((id) => !current.has(id));
+    const removedUserIds = [...current].filter((id) => !activeIds.includes(id));
+
+    for (const userId of toAdd) await this.addMemberToConversation(conv.conversation_id, userId);
+    if (removedUserIds.length > 0) {
+      await this.prisma.conversation_members.updateMany({
+        where: { conversation_id: conv.conversation_id, user_id: { in: removedUserIds } },
+        data: { left_at: new Date() },
+      });
+    }
+
+    return { conversationId: conv.conversation_id, removedUserIds };
+  }
+
+  /** Abre (o crea) el chat entre el músico y la sala de una reserva activa (CU56). */
+  async openBookingConversation(userId: string, bookingId: string) {
+    const booking = await this.prisma.bookings.findUnique({
+      where: { booking_id: bookingId },
+      select: {
+        user_id: true,
+        status: true,
+        ends_at: true,
+        conversations: { select: { conversation_id: true } },
+        rehearsal_rooms: { select: { studios: { select: { owner_user_id: true } } } },
+      },
+    });
+    if (!booking) throw new NotFoundException('Reserva no encontrada');
+
+    const ownerId = booking.rehearsal_rooms.studios.owner_user_id;
+    if (userId !== booking.user_id && userId !== ownerId) {
+      throw new ForbiddenException('No participás de esta reserva');
+    }
+    if (booking.user_id === ownerId) {
+      throw new BadRequestException('No puedes crear una conversación contigo mismo');
+    }
+
+    // El historial se puede leer siempre; para empezar un chat la reserva tiene que estar activa
+    if (booking.conversations) return booking.conversations;
+    if (!this.isBookingChatOpen(booking)) throw new ForbiddenException(BOOKING_CHAT_CLOSED);
+
+    const conversationId = await this.getOrCreateConversation({ booking_id: bookingId }, 'booking');
+    await this.addMemberToConversation(conversationId, booking.user_id);
+    await this.addMemberToConversation(conversationId, ownerId);
+    return { conversation_id: conversationId };
+  }
+
+  private isBookingChatOpen(booking: { status: string | null; ends_at: Date }) {
+    return (
+      ['confirmed', 'pending_payment'].includes(booking.status ?? '') &&
+      booking.ends_at.getTime() > wallClockNow().getTime()
+    );
+  }
+
+  private async getOrCreateConversation(
+    link: { band_id: string } | { booking_id: string },
+    type: 'band' | 'booking',
+  ): Promise<string> {
+    const where = link as Prisma.conversationsWhereUniqueInput;
+    const existing = await this.prisma.conversations.findUnique({
+      where,
+      select: { conversation_id: true },
+    });
+    if (existing) return existing.conversation_id;
+
+    try {
+      const created = await this.prisma.conversations.create({
+        data: { conversation_type: type, ...link },
+        select: { conversation_id: true },
+      });
+      return created.conversation_id;
+    } catch (error) {
+      // Dos personas lo abrieron a la vez: el índice único deja un solo chat
+      const isDuplicate =
+        error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
+      if (!isDuplicate) throw error;
+      const conv = await this.prisma.conversations.findUniqueOrThrow({
+        where,
+        select: { conversation_id: true },
+      });
+      return conv.conversation_id;
+    }
+  }
+
+  private async addMemberToConversation(conversationId: string, userId: string): Promise<void> {
     await this.prisma.conversation_members.upsert({
       where: {
         conversation_id_user_id: { conversation_id: conversationId, user_id: userId },
       },
       create: { conversation_id: conversationId, user_id: userId, role: 'member', joined_at: new Date() },
-      update: { left_at: null, joined_at: new Date() },
+      update: { left_at: null },
     });
   }
-
-  async createBookingConversation(
-    bookingId: string,
-    userId: string,
-    studioOwnerUserId: string,
-  ): Promise<string | null> {
-    if (userId === studioOwnerUserId) return null;
-
-    const conv = await this.prisma.conversations.create({
-      data: {
-        conversation_type: 'booking',
-        conversation_members: {
-          createMany: {
-            data: [
-              { user_id: userId, role: 'member', joined_at: new Date() },
-              { user_id: studioOwnerUserId, role: 'member', joined_at: new Date() },
-            ],
-          },
-        },
-      },
-      select: { conversation_id: true },
-    });
-
-    return conv.conversation_id;
-  }
-
 
   async createDirectConversation(userId: string, dto: CreateDirectConversationDTO) {
     if (userId === dto.other_user_id) {
@@ -159,6 +260,26 @@ export class ChatService {
       },
     });
 
+    const links = await this.prisma.conversations.findMany({
+      where: { conversation_id: { in: conversationIds } },
+      select: {
+        conversation_id: true,
+        bands: { select: { band_id: true, name: true } },
+        bookings: {
+          select: {
+            booking_id: true,
+            status: true,
+            starts_at: true,
+            ends_at: true,
+            rehearsal_rooms: {
+              select: { name: true, studios: { select: { studio_id: true, name: true, owner_user_id: true } } },
+            },
+          },
+        },
+      },
+    });
+    const linkByConv = new Map(links.map((l) => [l.conversation_id, l] as const));
+
     const membersByConv = new Map<string, typeof members>();
     for (const m of members) {
       if (!membersByConv.has(m.conversation_id)) membersByConv.set(m.conversation_id, []);
@@ -179,7 +300,33 @@ export class ChatService {
           }
         : null,
       members: (membersByConv.get(r.conversation_id) ?? []).map((m) => m.users),
+      band: linkByConv.get(r.conversation_id)?.bands ?? null,
+      booking: this.mapBookingLink(linkByConv.get(r.conversation_id)?.bookings ?? null),
     }));
+  }
+
+  private mapBookingLink(
+    booking: {
+      booking_id: string;
+      status: string | null;
+      starts_at: Date;
+      ends_at: Date;
+      rehearsal_rooms: {
+        name: string;
+        studios: { studio_id: string; name: string; owner_user_id: string };
+      };
+    } | null,
+  ) {
+    if (!booking) return null;
+    const { studios, name } = booking.rehearsal_rooms;
+    return {
+      booking_id: booking.booking_id,
+      starts_at: booking.starts_at,
+      room_name: name,
+      studio_name: studios.name,
+      studio_owner_user_id: studios.owner_user_id,
+      can_send: this.isBookingChatOpen(booking),
+    };
   }
 
   async getMessages(userId: string, conversationId: string, dto: GetMessagesDTO) {
@@ -216,6 +363,14 @@ export class ChatService {
 
   async sendMessage(userId: string, conversationId: string, dto: SendMessageDTO) {
     await this.assertMembership(userId, conversationId);
+
+    const linked = await this.prisma.conversations.findUnique({
+      where: { conversation_id: conversationId },
+      select: { bookings: { select: { status: true, ends_at: true } } },
+    });
+    if (linked?.bookings && !this.isBookingChatOpen(linked.bookings)) {
+      throw new ForbiddenException(BOOKING_CHAT_CLOSED);
+    }
 
     const [message] = await this.prisma.$transaction([
       this.prisma.messages.create({

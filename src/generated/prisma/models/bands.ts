@@ -29,6 +29,7 @@ export type BandsMinAggregateOutputType = {
   owner_user_id: string | null
   name: string | null
   description: string | null
+  spotify_url: string | null
   place_id: string | null
   is_active: boolean | null
   created_at: Date | null
@@ -40,6 +41,7 @@ export type BandsMaxAggregateOutputType = {
   owner_user_id: string | null
   name: string | null
   description: string | null
+  spotify_url: string | null
   place_id: string | null
   is_active: boolean | null
   created_at: Date | null
@@ -51,6 +53,7 @@ export type BandsCountAggregateOutputType = {
   owner_user_id: number
   name: number
   description: number
+  spotify_url: number
   place_id: number
   is_active: number
   created_at: number
@@ -64,6 +67,7 @@ export type BandsMinAggregateInputType = {
   owner_user_id?: true
   name?: true
   description?: true
+  spotify_url?: true
   place_id?: true
   is_active?: true
   created_at?: true
@@ -75,6 +79,7 @@ export type BandsMaxAggregateInputType = {
   owner_user_id?: true
   name?: true
   description?: true
+  spotify_url?: true
   place_id?: true
   is_active?: true
   created_at?: true
@@ -86,6 +91,7 @@ export type BandsCountAggregateInputType = {
   owner_user_id?: true
   name?: true
   description?: true
+  spotify_url?: true
   place_id?: true
   is_active?: true
   created_at?: true
@@ -170,6 +176,7 @@ export type BandsGroupByOutputType = {
   owner_user_id: string
   name: string
   description: string | null
+  spotify_url: string | null
   place_id: string | null
   is_active: boolean | null
   created_at: Date
@@ -202,6 +209,7 @@ export type bandsWhereInput = {
   owner_user_id?: Prisma.UuidFilter<"bands"> | string
   name?: Prisma.StringFilter<"bands"> | string
   description?: Prisma.StringNullableFilter<"bands"> | string | null
+  spotify_url?: Prisma.StringNullableFilter<"bands"> | string | null
   place_id?: Prisma.UuidNullableFilter<"bands"> | string | null
   is_active?: Prisma.BoolNullableFilter<"bands"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"bands"> | Date | string
@@ -215,6 +223,9 @@ export type bandsWhereInput = {
   event_band_attendance?: Prisma.Event_band_attendanceListRelationFilter
   events?: Prisma.EventsListRelationFilter
   band_media?: Prisma.Band_mediaListRelationFilter
+  conversations?: Prisma.XOR<Prisma.ConversationsNullableScalarRelationFilter, Prisma.conversationsWhereInput> | null
+  rehearsal_plans?: Prisma.Rehearsal_plansListRelationFilter
+  sos_requests?: Prisma.Sos_requestsListRelationFilter
 }
 
 export type bandsOrderByWithRelationInput = {
@@ -222,6 +233,7 @@ export type bandsOrderByWithRelationInput = {
   owner_user_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  spotify_url?: Prisma.SortOrderInput | Prisma.SortOrder
   place_id?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -235,6 +247,9 @@ export type bandsOrderByWithRelationInput = {
   event_band_attendance?: Prisma.event_band_attendanceOrderByRelationAggregateInput
   events?: Prisma.eventsOrderByRelationAggregateInput
   band_media?: Prisma.band_mediaOrderByRelationAggregateInput
+  conversations?: Prisma.conversationsOrderByWithRelationInput
+  rehearsal_plans?: Prisma.rehearsal_plansOrderByRelationAggregateInput
+  sos_requests?: Prisma.sos_requestsOrderByRelationAggregateInput
 }
 
 export type bandsWhereUniqueInput = Prisma.AtLeast<{
@@ -245,6 +260,7 @@ export type bandsWhereUniqueInput = Prisma.AtLeast<{
   owner_user_id?: Prisma.UuidFilter<"bands"> | string
   name?: Prisma.StringFilter<"bands"> | string
   description?: Prisma.StringNullableFilter<"bands"> | string | null
+  spotify_url?: Prisma.StringNullableFilter<"bands"> | string | null
   place_id?: Prisma.UuidNullableFilter<"bands"> | string | null
   is_active?: Prisma.BoolNullableFilter<"bands"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"bands"> | Date | string
@@ -258,6 +274,9 @@ export type bandsWhereUniqueInput = Prisma.AtLeast<{
   event_band_attendance?: Prisma.Event_band_attendanceListRelationFilter
   events?: Prisma.EventsListRelationFilter
   band_media?: Prisma.Band_mediaListRelationFilter
+  conversations?: Prisma.XOR<Prisma.ConversationsNullableScalarRelationFilter, Prisma.conversationsWhereInput> | null
+  rehearsal_plans?: Prisma.Rehearsal_plansListRelationFilter
+  sos_requests?: Prisma.Sos_requestsListRelationFilter
 }, "band_id">
 
 export type bandsOrderByWithAggregationInput = {
@@ -265,6 +284,7 @@ export type bandsOrderByWithAggregationInput = {
   owner_user_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  spotify_url?: Prisma.SortOrderInput | Prisma.SortOrder
   place_id?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -282,6 +302,7 @@ export type bandsScalarWhereWithAggregatesInput = {
   owner_user_id?: Prisma.UuidWithAggregatesFilter<"bands"> | string
   name?: Prisma.StringWithAggregatesFilter<"bands"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"bands"> | string | null
+  spotify_url?: Prisma.StringNullableWithAggregatesFilter<"bands"> | string | null
   place_id?: Prisma.UuidNullableWithAggregatesFilter<"bands"> | string | null
   is_active?: Prisma.BoolNullableWithAggregatesFilter<"bands"> | boolean | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"bands"> | Date | string
@@ -292,6 +313,7 @@ export type bandsCreateInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -304,6 +326,9 @@ export type bandsCreateInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateInput = {
@@ -311,6 +336,7 @@ export type bandsUncheckedCreateInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -322,12 +348,16 @@ export type bandsUncheckedCreateInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUpdateInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -340,6 +370,9 @@ export type bandsUpdateInput = {
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateInput = {
@@ -347,6 +380,7 @@ export type bandsUncheckedUpdateInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -358,6 +392,9 @@ export type bandsUncheckedUpdateInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateManyInput = {
@@ -365,6 +402,7 @@ export type bandsCreateManyInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -375,6 +413,7 @@ export type bandsUpdateManyMutationInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -385,6 +424,7 @@ export type bandsUncheckedUpdateManyInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +451,7 @@ export type bandsCountOrderByAggregateInput = {
   owner_user_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  spotify_url?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -422,6 +463,7 @@ export type bandsMaxOrderByAggregateInput = {
   owner_user_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  spotify_url?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -433,6 +475,7 @@ export type bandsMinOrderByAggregateInput = {
   owner_user_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  spotify_url?: Prisma.SortOrder
   place_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -542,6 +585,22 @@ export type bandsUpdateOneRequiredWithoutBand_openingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.bandsUpdateToOneWithWhereWithoutBand_openingsInput, Prisma.bandsUpdateWithoutBand_openingsInput>, Prisma.bandsUncheckedUpdateWithoutBand_openingsInput>
 }
 
+export type bandsCreateNestedOneWithoutConversationsInput = {
+  create?: Prisma.XOR<Prisma.bandsCreateWithoutConversationsInput, Prisma.bandsUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.bandsCreateOrConnectWithoutConversationsInput
+  connect?: Prisma.bandsWhereUniqueInput
+}
+
+export type bandsUpdateOneWithoutConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.bandsCreateWithoutConversationsInput, Prisma.bandsUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.bandsCreateOrConnectWithoutConversationsInput
+  upsert?: Prisma.bandsUpsertWithoutConversationsInput
+  disconnect?: Prisma.bandsWhereInput | boolean
+  delete?: Prisma.bandsWhereInput | boolean
+  connect?: Prisma.bandsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.bandsUpdateToOneWithWhereWithoutConversationsInput, Prisma.bandsUpdateWithoutConversationsInput>, Prisma.bandsUncheckedUpdateWithoutConversationsInput>
+}
+
 export type bandsCreateNestedOneWithoutEvent_band_attendanceInput = {
   create?: Prisma.XOR<Prisma.bandsCreateWithoutEvent_band_attendanceInput, Prisma.bandsUncheckedCreateWithoutEvent_band_attendanceInput>
   connectOrCreate?: Prisma.bandsCreateOrConnectWithoutEvent_band_attendanceInput
@@ -628,10 +687,39 @@ export type bandsUpdateOneRequiredWithoutBand_mediaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.bandsUpdateToOneWithWhereWithoutBand_mediaInput, Prisma.bandsUpdateWithoutBand_mediaInput>, Prisma.bandsUncheckedUpdateWithoutBand_mediaInput>
 }
 
+export type bandsCreateNestedOneWithoutRehearsal_plansInput = {
+  create?: Prisma.XOR<Prisma.bandsCreateWithoutRehearsal_plansInput, Prisma.bandsUncheckedCreateWithoutRehearsal_plansInput>
+  connectOrCreate?: Prisma.bandsCreateOrConnectWithoutRehearsal_plansInput
+  connect?: Prisma.bandsWhereUniqueInput
+}
+
+export type bandsUpdateOneRequiredWithoutRehearsal_plansNestedInput = {
+  create?: Prisma.XOR<Prisma.bandsCreateWithoutRehearsal_plansInput, Prisma.bandsUncheckedCreateWithoutRehearsal_plansInput>
+  connectOrCreate?: Prisma.bandsCreateOrConnectWithoutRehearsal_plansInput
+  upsert?: Prisma.bandsUpsertWithoutRehearsal_plansInput
+  connect?: Prisma.bandsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.bandsUpdateToOneWithWhereWithoutRehearsal_plansInput, Prisma.bandsUpdateWithoutRehearsal_plansInput>, Prisma.bandsUncheckedUpdateWithoutRehearsal_plansInput>
+}
+
+export type bandsCreateNestedOneWithoutSos_requestsInput = {
+  create?: Prisma.XOR<Prisma.bandsCreateWithoutSos_requestsInput, Prisma.bandsUncheckedCreateWithoutSos_requestsInput>
+  connectOrCreate?: Prisma.bandsCreateOrConnectWithoutSos_requestsInput
+  connect?: Prisma.bandsWhereUniqueInput
+}
+
+export type bandsUpdateOneRequiredWithoutSos_requestsNestedInput = {
+  create?: Prisma.XOR<Prisma.bandsCreateWithoutSos_requestsInput, Prisma.bandsUncheckedCreateWithoutSos_requestsInput>
+  connectOrCreate?: Prisma.bandsCreateOrConnectWithoutSos_requestsInput
+  upsert?: Prisma.bandsUpsertWithoutSos_requestsInput
+  connect?: Prisma.bandsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.bandsUpdateToOneWithWhereWithoutSos_requestsInput, Prisma.bandsUpdateWithoutSos_requestsInput>, Prisma.bandsUncheckedUpdateWithoutSos_requestsInput>
+}
+
 export type bandsCreateWithoutUsersInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -643,12 +731,16 @@ export type bandsCreateWithoutUsersInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutUsersInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -660,6 +752,9 @@ export type bandsUncheckedCreateWithoutUsersInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutUsersInput = {
@@ -696,6 +791,7 @@ export type bandsScalarWhereInput = {
   owner_user_id?: Prisma.UuidFilter<"bands"> | string
   name?: Prisma.StringFilter<"bands"> | string
   description?: Prisma.StringNullableFilter<"bands"> | string | null
+  spotify_url?: Prisma.StringNullableFilter<"bands"> | string | null
   place_id?: Prisma.UuidNullableFilter<"bands"> | string | null
   is_active?: Prisma.BoolNullableFilter<"bands"> | boolean | null
   created_at?: Prisma.DateTimeFilter<"bands"> | Date | string
@@ -706,6 +802,7 @@ export type bandsCreateWithoutBand_genresInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -717,6 +814,9 @@ export type bandsCreateWithoutBand_genresInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutBand_genresInput = {
@@ -724,6 +824,7 @@ export type bandsUncheckedCreateWithoutBand_genresInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -734,6 +835,9 @@ export type bandsUncheckedCreateWithoutBand_genresInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutBand_genresInput = {
@@ -756,6 +860,7 @@ export type bandsUpdateWithoutBand_genresInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -767,6 +872,9 @@ export type bandsUpdateWithoutBand_genresInput = {
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutBand_genresInput = {
@@ -774,6 +882,7 @@ export type bandsUncheckedUpdateWithoutBand_genresInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -784,12 +893,16 @@ export type bandsUncheckedUpdateWithoutBand_genresInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateWithoutBand_inviteInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -801,6 +914,9 @@ export type bandsCreateWithoutBand_inviteInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutBand_inviteInput = {
@@ -808,6 +924,7 @@ export type bandsUncheckedCreateWithoutBand_inviteInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -818,6 +935,9 @@ export type bandsUncheckedCreateWithoutBand_inviteInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutBand_inviteInput = {
@@ -840,6 +960,7 @@ export type bandsUpdateWithoutBand_inviteInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -851,6 +972,9 @@ export type bandsUpdateWithoutBand_inviteInput = {
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutBand_inviteInput = {
@@ -858,6 +982,7 @@ export type bandsUncheckedUpdateWithoutBand_inviteInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -868,12 +993,16 @@ export type bandsUncheckedUpdateWithoutBand_inviteInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateWithoutBand_membersInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -885,6 +1014,9 @@ export type bandsCreateWithoutBand_membersInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutBand_membersInput = {
@@ -892,6 +1024,7 @@ export type bandsUncheckedCreateWithoutBand_membersInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -902,6 +1035,9 @@ export type bandsUncheckedCreateWithoutBand_membersInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutBand_membersInput = {
@@ -924,6 +1060,7 @@ export type bandsUpdateWithoutBand_membersInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -935,6 +1072,9 @@ export type bandsUpdateWithoutBand_membersInput = {
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutBand_membersInput = {
@@ -942,6 +1082,7 @@ export type bandsUncheckedUpdateWithoutBand_membersInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -952,12 +1093,16 @@ export type bandsUncheckedUpdateWithoutBand_membersInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateWithoutBand_openingsInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -969,6 +1114,9 @@ export type bandsCreateWithoutBand_openingsInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutBand_openingsInput = {
@@ -976,6 +1124,7 @@ export type bandsUncheckedCreateWithoutBand_openingsInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -986,6 +1135,9 @@ export type bandsUncheckedCreateWithoutBand_openingsInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutBand_openingsInput = {
@@ -1008,6 +1160,7 @@ export type bandsUpdateWithoutBand_openingsInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1019,6 +1172,9 @@ export type bandsUpdateWithoutBand_openingsInput = {
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutBand_openingsInput = {
@@ -1026,6 +1182,7 @@ export type bandsUncheckedUpdateWithoutBand_openingsInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1036,12 +1193,116 @@ export type bandsUncheckedUpdateWithoutBand_openingsInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
+}
+
+export type bandsCreateWithoutConversationsInput = {
+  band_id?: string
+  name: string
+  description?: string | null
+  spotify_url?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  band_genres?: Prisma.band_genresCreateNestedManyWithoutBandsInput
+  band_invite?: Prisma.band_inviteCreateNestedManyWithoutBandsInput
+  band_members?: Prisma.band_membersCreateNestedOneWithoutBandsInput
+  band_openings?: Prisma.band_openingsCreateNestedManyWithoutBandsInput
+  users: Prisma.usersCreateNestedOneWithoutBandsInput
+  places?: Prisma.placesCreateNestedOneWithoutBandsInput
+  event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
+  events?: Prisma.eventsCreateNestedManyWithoutBandsInput
+  band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
+}
+
+export type bandsUncheckedCreateWithoutConversationsInput = {
+  band_id?: string
+  owner_user_id: string
+  name: string
+  description?: string | null
+  spotify_url?: string | null
+  place_id?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  band_genres?: Prisma.band_genresUncheckedCreateNestedManyWithoutBandsInput
+  band_invite?: Prisma.band_inviteUncheckedCreateNestedManyWithoutBandsInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedOneWithoutBandsInput
+  band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutBandsInput
+  event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
+  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
+}
+
+export type bandsCreateOrConnectWithoutConversationsInput = {
+  where: Prisma.bandsWhereUniqueInput
+  create: Prisma.XOR<Prisma.bandsCreateWithoutConversationsInput, Prisma.bandsUncheckedCreateWithoutConversationsInput>
+}
+
+export type bandsUpsertWithoutConversationsInput = {
+  update: Prisma.XOR<Prisma.bandsUpdateWithoutConversationsInput, Prisma.bandsUncheckedUpdateWithoutConversationsInput>
+  create: Prisma.XOR<Prisma.bandsCreateWithoutConversationsInput, Prisma.bandsUncheckedCreateWithoutConversationsInput>
+  where?: Prisma.bandsWhereInput
+}
+
+export type bandsUpdateToOneWithWhereWithoutConversationsInput = {
+  where?: Prisma.bandsWhereInput
+  data: Prisma.XOR<Prisma.bandsUpdateWithoutConversationsInput, Prisma.bandsUncheckedUpdateWithoutConversationsInput>
+}
+
+export type bandsUpdateWithoutConversationsInput = {
+  band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  band_genres?: Prisma.band_genresUpdateManyWithoutBandsNestedInput
+  band_invite?: Prisma.band_inviteUpdateManyWithoutBandsNestedInput
+  band_members?: Prisma.band_membersUpdateOneWithoutBandsNestedInput
+  band_openings?: Prisma.band_openingsUpdateManyWithoutBandsNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutBandsNestedInput
+  places?: Prisma.placesUpdateOneWithoutBandsNestedInput
+  event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
+  events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
+  band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
+}
+
+export type bandsUncheckedUpdateWithoutConversationsInput = {
+  band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  band_genres?: Prisma.band_genresUncheckedUpdateManyWithoutBandsNestedInput
+  band_invite?: Prisma.band_inviteUncheckedUpdateManyWithoutBandsNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateOneWithoutBandsNestedInput
+  band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutBandsNestedInput
+  event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
+  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateWithoutEvent_band_attendanceInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -1053,6 +1314,9 @@ export type bandsCreateWithoutEvent_band_attendanceInput = {
   places?: Prisma.placesCreateNestedOneWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutEvent_band_attendanceInput = {
@@ -1060,6 +1324,7 @@ export type bandsUncheckedCreateWithoutEvent_band_attendanceInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -1070,6 +1335,9 @@ export type bandsUncheckedCreateWithoutEvent_band_attendanceInput = {
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutEvent_band_attendanceInput = {
@@ -1092,6 +1360,7 @@ export type bandsUpdateWithoutEvent_band_attendanceInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1103,6 +1372,9 @@ export type bandsUpdateWithoutEvent_band_attendanceInput = {
   places?: Prisma.placesUpdateOneWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutEvent_band_attendanceInput = {
@@ -1110,6 +1382,7 @@ export type bandsUncheckedUpdateWithoutEvent_band_attendanceInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1120,12 +1393,16 @@ export type bandsUncheckedUpdateWithoutEvent_band_attendanceInput = {
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateWithoutEventsInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -1137,6 +1414,9 @@ export type bandsCreateWithoutEventsInput = {
   places?: Prisma.placesCreateNestedOneWithoutBandsInput
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutEventsInput = {
@@ -1144,6 +1424,7 @@ export type bandsUncheckedCreateWithoutEventsInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -1154,6 +1435,9 @@ export type bandsUncheckedCreateWithoutEventsInput = {
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutBandsInput
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutEventsInput = {
@@ -1176,6 +1460,7 @@ export type bandsUpdateWithoutEventsInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1187,6 +1472,9 @@ export type bandsUpdateWithoutEventsInput = {
   places?: Prisma.placesUpdateOneWithoutBandsNestedInput
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutEventsInput = {
@@ -1194,6 +1482,7 @@ export type bandsUncheckedUpdateWithoutEventsInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1204,12 +1493,16 @@ export type bandsUncheckedUpdateWithoutEventsInput = {
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutBandsNestedInput
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsCreateWithoutPlacesInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -1221,6 +1514,9 @@ export type bandsCreateWithoutPlacesInput = {
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutPlacesInput = {
@@ -1228,6 +1524,7 @@ export type bandsUncheckedCreateWithoutPlacesInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -1238,6 +1535,9 @@ export type bandsUncheckedCreateWithoutPlacesInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
   band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutPlacesInput = {
@@ -1270,6 +1570,7 @@ export type bandsCreateWithoutBand_mediaInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -1281,6 +1582,9 @@ export type bandsCreateWithoutBand_mediaInput = {
   places?: Prisma.placesCreateNestedOneWithoutBandsInput
   event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
 }
 
 export type bandsUncheckedCreateWithoutBand_mediaInput = {
@@ -1288,6 +1592,7 @@ export type bandsUncheckedCreateWithoutBand_mediaInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
@@ -1298,6 +1603,9 @@ export type bandsUncheckedCreateWithoutBand_mediaInput = {
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutBandsInput
   event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
 export type bandsCreateOrConnectWithoutBand_mediaInput = {
@@ -1320,6 +1628,7 @@ export type bandsUpdateWithoutBand_mediaInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1331,6 +1640,9 @@ export type bandsUpdateWithoutBand_mediaInput = {
   places?: Prisma.placesUpdateOneWithoutBandsNestedInput
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutBand_mediaInput = {
@@ -1338,6 +1650,7 @@ export type bandsUncheckedUpdateWithoutBand_mediaInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1348,22 +1661,74 @@ export type bandsUncheckedUpdateWithoutBand_mediaInput = {
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutBandsNestedInput
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
-export type bandsCreateManyUsersInput = {
+export type bandsCreateWithoutRehearsal_plansInput = {
   band_id?: string
   name: string
   description?: string | null
+  spotify_url?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  band_genres?: Prisma.band_genresCreateNestedManyWithoutBandsInput
+  band_invite?: Prisma.band_inviteCreateNestedManyWithoutBandsInput
+  band_members?: Prisma.band_membersCreateNestedOneWithoutBandsInput
+  band_openings?: Prisma.band_openingsCreateNestedManyWithoutBandsInput
+  users: Prisma.usersCreateNestedOneWithoutBandsInput
+  places?: Prisma.placesCreateNestedOneWithoutBandsInput
+  event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
+  events?: Prisma.eventsCreateNestedManyWithoutBandsInput
+  band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutBandsInput
+}
+
+export type bandsUncheckedCreateWithoutRehearsal_plansInput = {
+  band_id?: string
+  owner_user_id: string
+  name: string
+  description?: string | null
+  spotify_url?: string | null
   place_id?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
+  band_genres?: Prisma.band_genresUncheckedCreateNestedManyWithoutBandsInput
+  band_invite?: Prisma.band_inviteUncheckedCreateNestedManyWithoutBandsInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedOneWithoutBandsInput
+  band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutBandsInput
+  event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
+  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutBandsInput
 }
 
-export type bandsUpdateWithoutUsersInput = {
+export type bandsCreateOrConnectWithoutRehearsal_plansInput = {
+  where: Prisma.bandsWhereUniqueInput
+  create: Prisma.XOR<Prisma.bandsCreateWithoutRehearsal_plansInput, Prisma.bandsUncheckedCreateWithoutRehearsal_plansInput>
+}
+
+export type bandsUpsertWithoutRehearsal_plansInput = {
+  update: Prisma.XOR<Prisma.bandsUpdateWithoutRehearsal_plansInput, Prisma.bandsUncheckedUpdateWithoutRehearsal_plansInput>
+  create: Prisma.XOR<Prisma.bandsCreateWithoutRehearsal_plansInput, Prisma.bandsUncheckedCreateWithoutRehearsal_plansInput>
+  where?: Prisma.bandsWhereInput
+}
+
+export type bandsUpdateToOneWithWhereWithoutRehearsal_plansInput = {
+  where?: Prisma.bandsWhereInput
+  data: Prisma.XOR<Prisma.bandsUpdateWithoutRehearsal_plansInput, Prisma.bandsUncheckedUpdateWithoutRehearsal_plansInput>
+}
+
+export type bandsUpdateWithoutRehearsal_plansInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1371,16 +1736,21 @@ export type bandsUpdateWithoutUsersInput = {
   band_invite?: Prisma.band_inviteUpdateManyWithoutBandsNestedInput
   band_members?: Prisma.band_membersUpdateOneWithoutBandsNestedInput
   band_openings?: Prisma.band_openingsUpdateManyWithoutBandsNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutBandsNestedInput
   places?: Prisma.placesUpdateOneWithoutBandsNestedInput
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
-export type bandsUncheckedUpdateWithoutUsersInput = {
+export type bandsUncheckedUpdateWithoutRehearsal_plansInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1392,12 +1762,168 @@ export type bandsUncheckedUpdateWithoutUsersInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
+}
+
+export type bandsCreateWithoutSos_requestsInput = {
+  band_id?: string
+  name: string
+  description?: string | null
+  spotify_url?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  band_genres?: Prisma.band_genresCreateNestedManyWithoutBandsInput
+  band_invite?: Prisma.band_inviteCreateNestedManyWithoutBandsInput
+  band_members?: Prisma.band_membersCreateNestedOneWithoutBandsInput
+  band_openings?: Prisma.band_openingsCreateNestedManyWithoutBandsInput
+  users: Prisma.usersCreateNestedOneWithoutBandsInput
+  places?: Prisma.placesCreateNestedOneWithoutBandsInput
+  event_band_attendance?: Prisma.event_band_attendanceCreateNestedManyWithoutBandsInput
+  events?: Prisma.eventsCreateNestedManyWithoutBandsInput
+  band_media?: Prisma.band_mediaCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutBandsInput
+}
+
+export type bandsUncheckedCreateWithoutSos_requestsInput = {
+  band_id?: string
+  owner_user_id: string
+  name: string
+  description?: string | null
+  spotify_url?: string | null
+  place_id?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  band_genres?: Prisma.band_genresUncheckedCreateNestedManyWithoutBandsInput
+  band_invite?: Prisma.band_inviteUncheckedCreateNestedManyWithoutBandsInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedOneWithoutBandsInput
+  band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutBandsInput
+  event_band_attendance?: Prisma.event_band_attendanceUncheckedCreateNestedManyWithoutBandsInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutBandsInput
+  band_media?: Prisma.band_mediaUncheckedCreateNestedManyWithoutBandsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBandsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutBandsInput
+}
+
+export type bandsCreateOrConnectWithoutSos_requestsInput = {
+  where: Prisma.bandsWhereUniqueInput
+  create: Prisma.XOR<Prisma.bandsCreateWithoutSos_requestsInput, Prisma.bandsUncheckedCreateWithoutSos_requestsInput>
+}
+
+export type bandsUpsertWithoutSos_requestsInput = {
+  update: Prisma.XOR<Prisma.bandsUpdateWithoutSos_requestsInput, Prisma.bandsUncheckedUpdateWithoutSos_requestsInput>
+  create: Prisma.XOR<Prisma.bandsCreateWithoutSos_requestsInput, Prisma.bandsUncheckedCreateWithoutSos_requestsInput>
+  where?: Prisma.bandsWhereInput
+}
+
+export type bandsUpdateToOneWithWhereWithoutSos_requestsInput = {
+  where?: Prisma.bandsWhereInput
+  data: Prisma.XOR<Prisma.bandsUpdateWithoutSos_requestsInput, Prisma.bandsUncheckedUpdateWithoutSos_requestsInput>
+}
+
+export type bandsUpdateWithoutSos_requestsInput = {
+  band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  band_genres?: Prisma.band_genresUpdateManyWithoutBandsNestedInput
+  band_invite?: Prisma.band_inviteUpdateManyWithoutBandsNestedInput
+  band_members?: Prisma.band_membersUpdateOneWithoutBandsNestedInput
+  band_openings?: Prisma.band_openingsUpdateManyWithoutBandsNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutBandsNestedInput
+  places?: Prisma.placesUpdateOneWithoutBandsNestedInput
+  event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
+  events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
+  band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+}
+
+export type bandsUncheckedUpdateWithoutSos_requestsInput = {
+  band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  band_genres?: Prisma.band_genresUncheckedUpdateManyWithoutBandsNestedInput
+  band_invite?: Prisma.band_inviteUncheckedUpdateManyWithoutBandsNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateOneWithoutBandsNestedInput
+  band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutBandsNestedInput
+  event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
+  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+}
+
+export type bandsCreateManyUsersInput = {
+  band_id?: string
+  name: string
+  description?: string | null
+  spotify_url?: string | null
+  place_id?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+}
+
+export type bandsUpdateWithoutUsersInput = {
+  band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  band_genres?: Prisma.band_genresUpdateManyWithoutBandsNestedInput
+  band_invite?: Prisma.band_inviteUpdateManyWithoutBandsNestedInput
+  band_members?: Prisma.band_membersUpdateOneWithoutBandsNestedInput
+  band_openings?: Prisma.band_openingsUpdateManyWithoutBandsNestedInput
+  places?: Prisma.placesUpdateOneWithoutBandsNestedInput
+  event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
+  events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
+  band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
+}
+
+export type bandsUncheckedUpdateWithoutUsersInput = {
+  band_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  band_genres?: Prisma.band_genresUncheckedUpdateManyWithoutBandsNestedInput
+  band_invite?: Prisma.band_inviteUncheckedUpdateManyWithoutBandsNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateOneWithoutBandsNestedInput
+  band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutBandsNestedInput
+  event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
+  band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateManyWithoutUsersInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1409,6 +1935,7 @@ export type bandsCreateManyPlacesInput = {
   owner_user_id: string
   name: string
   description?: string | null
+  spotify_url?: string | null
   is_active?: boolean | null
   created_at?: Date | string
   updated_at?: Date | string | null
@@ -1418,6 +1945,7 @@ export type bandsUpdateWithoutPlacesInput = {
   band_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1429,6 +1957,9 @@ export type bandsUpdateWithoutPlacesInput = {
   event_band_attendance?: Prisma.event_band_attendanceUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateWithoutPlacesInput = {
@@ -1436,6 +1967,7 @@ export type bandsUncheckedUpdateWithoutPlacesInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1446,6 +1978,9 @@ export type bandsUncheckedUpdateWithoutPlacesInput = {
   event_band_attendance?: Prisma.event_band_attendanceUncheckedUpdateManyWithoutBandsNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutBandsNestedInput
   band_media?: Prisma.band_mediaUncheckedUpdateManyWithoutBandsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBandsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutBandsNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutBandsNestedInput
 }
 
 export type bandsUncheckedUpdateManyWithoutPlacesInput = {
@@ -1453,6 +1988,7 @@ export type bandsUncheckedUpdateManyWithoutPlacesInput = {
   owner_user_id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1470,6 +2006,8 @@ export type BandsCountOutputType = {
   event_band_attendance: number
   events: number
   band_media: number
+  rehearsal_plans: number
+  sos_requests: number
 }
 
 export type BandsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1479,6 +2017,8 @@ export type BandsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   event_band_attendance?: boolean | BandsCountOutputTypeCountEvent_band_attendanceArgs
   events?: boolean | BandsCountOutputTypeCountEventsArgs
   band_media?: boolean | BandsCountOutputTypeCountBand_mediaArgs
+  rehearsal_plans?: boolean | BandsCountOutputTypeCountRehearsal_plansArgs
+  sos_requests?: boolean | BandsCountOutputTypeCountSos_requestsArgs
 }
 
 /**
@@ -1533,12 +2073,27 @@ export type BandsCountOutputTypeCountBand_mediaArgs<ExtArgs extends runtime.Type
   where?: Prisma.band_mediaWhereInput
 }
 
+/**
+ * BandsCountOutputType without action
+ */
+export type BandsCountOutputTypeCountRehearsal_plansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.rehearsal_plansWhereInput
+}
+
+/**
+ * BandsCountOutputType without action
+ */
+export type BandsCountOutputTypeCountSos_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sos_requestsWhereInput
+}
+
 
 export type bandsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   band_id?: boolean
   owner_user_id?: boolean
   name?: boolean
   description?: boolean
+  spotify_url?: boolean
   place_id?: boolean
   is_active?: boolean
   created_at?: boolean
@@ -1552,6 +2107,9 @@ export type bandsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   event_band_attendance?: boolean | Prisma.bands$event_band_attendanceArgs<ExtArgs>
   events?: boolean | Prisma.bands$eventsArgs<ExtArgs>
   band_media?: boolean | Prisma.bands$band_mediaArgs<ExtArgs>
+  conversations?: boolean | Prisma.bands$conversationsArgs<ExtArgs>
+  rehearsal_plans?: boolean | Prisma.bands$rehearsal_plansArgs<ExtArgs>
+  sos_requests?: boolean | Prisma.bands$sos_requestsArgs<ExtArgs>
   _count?: boolean | Prisma.BandsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bands"]>
 
@@ -1560,6 +2118,7 @@ export type bandsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   owner_user_id?: boolean
   name?: boolean
   description?: boolean
+  spotify_url?: boolean
   place_id?: boolean
   is_active?: boolean
   created_at?: boolean
@@ -1573,6 +2132,7 @@ export type bandsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   owner_user_id?: boolean
   name?: boolean
   description?: boolean
+  spotify_url?: boolean
   place_id?: boolean
   is_active?: boolean
   created_at?: boolean
@@ -1586,13 +2146,14 @@ export type bandsSelectScalar = {
   owner_user_id?: boolean
   name?: boolean
   description?: boolean
+  spotify_url?: boolean
   place_id?: boolean
   is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type bandsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"band_id" | "owner_user_id" | "name" | "description" | "place_id" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["bands"]>
+export type bandsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"band_id" | "owner_user_id" | "name" | "description" | "spotify_url" | "place_id" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["bands"]>
 export type bandsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band_genres?: boolean | Prisma.bands$band_genresArgs<ExtArgs>
   band_invite?: boolean | Prisma.bands$band_inviteArgs<ExtArgs>
@@ -1603,6 +2164,9 @@ export type bandsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   event_band_attendance?: boolean | Prisma.bands$event_band_attendanceArgs<ExtArgs>
   events?: boolean | Prisma.bands$eventsArgs<ExtArgs>
   band_media?: boolean | Prisma.bands$band_mediaArgs<ExtArgs>
+  conversations?: boolean | Prisma.bands$conversationsArgs<ExtArgs>
+  rehearsal_plans?: boolean | Prisma.bands$rehearsal_plansArgs<ExtArgs>
+  sos_requests?: boolean | Prisma.bands$sos_requestsArgs<ExtArgs>
   _count?: boolean | Prisma.BandsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type bandsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1626,12 +2190,16 @@ export type $bandsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     event_band_attendance: Prisma.$event_band_attendancePayload<ExtArgs>[]
     events: Prisma.$eventsPayload<ExtArgs>[]
     band_media: Prisma.$band_mediaPayload<ExtArgs>[]
+    conversations: Prisma.$conversationsPayload<ExtArgs> | null
+    rehearsal_plans: Prisma.$rehearsal_plansPayload<ExtArgs>[]
+    sos_requests: Prisma.$sos_requestsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     band_id: string
     owner_user_id: string
     name: string
     description: string | null
+    spotify_url: string | null
     place_id: string | null
     is_active: boolean | null
     created_at: Date
@@ -2039,6 +2607,9 @@ export interface Prisma__bandsClient<T, Null = never, ExtArgs extends runtime.Ty
   event_band_attendance<T extends Prisma.bands$event_band_attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bands$event_band_attendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_band_attendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.bands$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bands$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   band_media<T extends Prisma.bands$band_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bands$band_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$band_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversations<T extends Prisma.bands$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bands$conversationsArgs<ExtArgs>>): Prisma.Prisma__conversationsClient<runtime.Types.Result.GetResult<Prisma.$conversationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  rehearsal_plans<T extends Prisma.bands$rehearsal_plansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bands$rehearsal_plansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$rehearsal_plansPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sos_requests<T extends Prisma.bands$sos_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bands$sos_requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sos_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2072,6 +2643,7 @@ export interface bandsFieldRefs {
   readonly owner_user_id: Prisma.FieldRef<"bands", 'String'>
   readonly name: Prisma.FieldRef<"bands", 'String'>
   readonly description: Prisma.FieldRef<"bands", 'String'>
+  readonly spotify_url: Prisma.FieldRef<"bands", 'String'>
   readonly place_id: Prisma.FieldRef<"bands", 'String'>
   readonly is_active: Prisma.FieldRef<"bands", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"bands", 'DateTime'>
@@ -2651,6 +3223,73 @@ export type bands$band_mediaArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.Band_mediaScalarFieldEnum | Prisma.Band_mediaScalarFieldEnum[]
+}
+
+/**
+ * bands.conversations
+ */
+export type bands$conversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the conversations
+   */
+  select?: Prisma.conversationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the conversations
+   */
+  omit?: Prisma.conversationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.conversationsInclude<ExtArgs> | null
+  where?: Prisma.conversationsWhereInput
+}
+
+/**
+ * bands.rehearsal_plans
+ */
+export type bands$rehearsal_plansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the rehearsal_plans
+   */
+  select?: Prisma.rehearsal_plansSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the rehearsal_plans
+   */
+  omit?: Prisma.rehearsal_plansOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.rehearsal_plansInclude<ExtArgs> | null
+  where?: Prisma.rehearsal_plansWhereInput
+  orderBy?: Prisma.rehearsal_plansOrderByWithRelationInput | Prisma.rehearsal_plansOrderByWithRelationInput[]
+  cursor?: Prisma.rehearsal_plansWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Rehearsal_plansScalarFieldEnum | Prisma.Rehearsal_plansScalarFieldEnum[]
+}
+
+/**
+ * bands.sos_requests
+ */
+export type bands$sos_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sos_requests
+   */
+  select?: Prisma.sos_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sos_requests
+   */
+  omit?: Prisma.sos_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sos_requestsInclude<ExtArgs> | null
+  where?: Prisma.sos_requestsWhereInput
+  orderBy?: Prisma.sos_requestsOrderByWithRelationInput | Prisma.sos_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.sos_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Sos_requestsScalarFieldEnum | Prisma.Sos_requestsScalarFieldEnum[]
 }
 
 /**

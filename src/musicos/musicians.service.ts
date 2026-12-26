@@ -120,11 +120,13 @@ export class MusicianService {
             ...(dto.skill_summary !== undefined && {
               skill_summary: dto.skill_summary,
             }),
+            ...(dto.spotify_url !== undefined && { spotify_url: dto.spotify_url }),
           },
           select: {
             musician_id: true,
             years_experience: true,
             skill_summary: true,
+            spotify_url: true,
           },
         });
 
@@ -232,6 +234,7 @@ export class MusicianService {
             musician_id: true,
             years_experience: true,
             skill_summary: true,
+            spotify_url: true,
           },
         },
 
@@ -450,6 +453,7 @@ export class MusicianService {
             musician_id: true,
             years_experience: true,
             skill_summary: true,
+            spotify_url: true,
           },
         },
 

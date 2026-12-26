@@ -1,5 +1,6 @@
 import { IsInt,IsString, IsOptional, MaxLength, Min, IsEnum, IsUUID, IsIn, IsBoolean, IsArray, ValidateNested} from 'class-validator';
 import { Type } from 'class-transformer';
+import { IsSpotifyUrl } from 'src/common/spotify-url.util';
 export enum ProfileVisibility {
   PUBLIC = 'public',
   PRIVATE = 'private',
@@ -35,5 +36,8 @@ export class UpdateProfileDTO {
   @IsOptional()
   @IsEnum(ProfileVisibility)
   profile_visibility?: ProfileVisibility;
+
+  @IsSpotifyUrl()
+  spotify_url?: string | null;
 
 }

@@ -39,6 +39,7 @@ export type Musician_profileMinAggregateOutputType = {
   user_id: string | null
   years_experience: number | null
   skill_summary: string | null
+  spotify_url: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -48,6 +49,7 @@ export type Musician_profileMaxAggregateOutputType = {
   user_id: string | null
   years_experience: number | null
   skill_summary: string | null
+  spotify_url: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -57,6 +59,7 @@ export type Musician_profileCountAggregateOutputType = {
   user_id: number
   years_experience: number
   skill_summary: number
+  spotify_url: number
   created_at: number
   updated_at: number
   _all: number
@@ -76,6 +79,7 @@ export type Musician_profileMinAggregateInputType = {
   user_id?: true
   years_experience?: true
   skill_summary?: true
+  spotify_url?: true
   created_at?: true
   updated_at?: true
 }
@@ -85,6 +89,7 @@ export type Musician_profileMaxAggregateInputType = {
   user_id?: true
   years_experience?: true
   skill_summary?: true
+  spotify_url?: true
   created_at?: true
   updated_at?: true
 }
@@ -94,6 +99,7 @@ export type Musician_profileCountAggregateInputType = {
   user_id?: true
   years_experience?: true
   skill_summary?: true
+  spotify_url?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -190,6 +196,7 @@ export type Musician_profileGroupByOutputType = {
   user_id: string
   years_experience: number | null
   skill_summary: string | null
+  spotify_url: string | null
   created_at: Date
   updated_at: Date | null
   _count: Musician_profileCountAggregateOutputType | null
@@ -222,6 +229,7 @@ export type musician_profileWhereInput = {
   user_id?: Prisma.UuidFilter<"musician_profile"> | string
   years_experience?: Prisma.IntNullableFilter<"musician_profile"> | number | null
   skill_summary?: Prisma.StringNullableFilter<"musician_profile"> | string | null
+  spotify_url?: Prisma.StringNullableFilter<"musician_profile"> | string | null
   created_at?: Prisma.DateTimeFilter<"musician_profile"> | Date | string
   updated_at?: Prisma.DateTimeNullableFilter<"musician_profile"> | Date | string | null
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
@@ -232,6 +240,7 @@ export type musician_profileOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   years_experience?: Prisma.SortOrderInput | Prisma.SortOrder
   skill_summary?: Prisma.SortOrderInput | Prisma.SortOrder
+  spotify_url?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   users?: Prisma.usersOrderByWithRelationInput
@@ -245,6 +254,7 @@ export type musician_profileWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.musician_profileWhereInput | Prisma.musician_profileWhereInput[]
   years_experience?: Prisma.IntNullableFilter<"musician_profile"> | number | null
   skill_summary?: Prisma.StringNullableFilter<"musician_profile"> | string | null
+  spotify_url?: Prisma.StringNullableFilter<"musician_profile"> | string | null
   created_at?: Prisma.DateTimeFilter<"musician_profile"> | Date | string
   updated_at?: Prisma.DateTimeNullableFilter<"musician_profile"> | Date | string | null
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
@@ -255,6 +265,7 @@ export type musician_profileOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   years_experience?: Prisma.SortOrderInput | Prisma.SortOrder
   skill_summary?: Prisma.SortOrderInput | Prisma.SortOrder
+  spotify_url?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.musician_profileCountOrderByAggregateInput
@@ -272,6 +283,7 @@ export type musician_profileScalarWhereWithAggregatesInput = {
   user_id?: Prisma.UuidWithAggregatesFilter<"musician_profile"> | string
   years_experience?: Prisma.IntNullableWithAggregatesFilter<"musician_profile"> | number | null
   skill_summary?: Prisma.StringNullableWithAggregatesFilter<"musician_profile"> | string | null
+  spotify_url?: Prisma.StringNullableWithAggregatesFilter<"musician_profile"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"musician_profile"> | Date | string
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"musician_profile"> | Date | string | null
 }
@@ -280,6 +292,7 @@ export type musician_profileCreateInput = {
   musician_id?: string
   years_experience?: number | null
   skill_summary?: string | null
+  spotify_url?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
   users: Prisma.usersCreateNestedOneWithoutMusician_profileInput
@@ -290,6 +303,7 @@ export type musician_profileUncheckedCreateInput = {
   user_id: string
   years_experience?: number | null
   skill_summary?: string | null
+  spotify_url?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
 }
@@ -298,6 +312,7 @@ export type musician_profileUpdateInput = {
   musician_id?: Prisma.StringFieldUpdateOperationsInput | string
   years_experience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill_summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.usersUpdateOneRequiredWithoutMusician_profileNestedInput
@@ -308,6 +323,7 @@ export type musician_profileUncheckedUpdateInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   years_experience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill_summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -317,6 +333,7 @@ export type musician_profileCreateManyInput = {
   user_id: string
   years_experience?: number | null
   skill_summary?: string | null
+  spotify_url?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
 }
@@ -325,6 +342,7 @@ export type musician_profileUpdateManyMutationInput = {
   musician_id?: Prisma.StringFieldUpdateOperationsInput | string
   years_experience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill_summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -334,6 +352,7 @@ export type musician_profileUncheckedUpdateManyInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   years_experience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill_summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -348,6 +367,7 @@ export type musician_profileCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   years_experience?: Prisma.SortOrder
   skill_summary?: Prisma.SortOrder
+  spotify_url?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -361,6 +381,7 @@ export type musician_profileMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   years_experience?: Prisma.SortOrder
   skill_summary?: Prisma.SortOrder
+  spotify_url?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -370,6 +391,7 @@ export type musician_profileMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   years_experience?: Prisma.SortOrder
   skill_summary?: Prisma.SortOrder
+  spotify_url?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -414,6 +436,7 @@ export type musician_profileCreateWithoutUsersInput = {
   musician_id?: string
   years_experience?: number | null
   skill_summary?: string | null
+  spotify_url?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
 }
@@ -422,6 +445,7 @@ export type musician_profileUncheckedCreateWithoutUsersInput = {
   musician_id?: string
   years_experience?: number | null
   skill_summary?: string | null
+  spotify_url?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
 }
@@ -446,6 +470,7 @@ export type musician_profileUpdateWithoutUsersInput = {
   musician_id?: Prisma.StringFieldUpdateOperationsInput | string
   years_experience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill_summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -454,6 +479,7 @@ export type musician_profileUncheckedUpdateWithoutUsersInput = {
   musician_id?: Prisma.StringFieldUpdateOperationsInput | string
   years_experience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill_summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spotify_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -465,6 +491,7 @@ export type musician_profileSelect<ExtArgs extends runtime.Types.Extensions.Inte
   user_id?: boolean
   years_experience?: boolean
   skill_summary?: boolean
+  spotify_url?: boolean
   created_at?: boolean
   updated_at?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -475,6 +502,7 @@ export type musician_profileSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   user_id?: boolean
   years_experience?: boolean
   skill_summary?: boolean
+  spotify_url?: boolean
   created_at?: boolean
   updated_at?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -485,6 +513,7 @@ export type musician_profileSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   user_id?: boolean
   years_experience?: boolean
   skill_summary?: boolean
+  spotify_url?: boolean
   created_at?: boolean
   updated_at?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -495,11 +524,12 @@ export type musician_profileSelectScalar = {
   user_id?: boolean
   years_experience?: boolean
   skill_summary?: boolean
+  spotify_url?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type musician_profileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"musician_id" | "user_id" | "years_experience" | "skill_summary" | "created_at" | "updated_at", ExtArgs["result"]["musician_profile"]>
+export type musician_profileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"musician_id" | "user_id" | "years_experience" | "skill_summary" | "spotify_url" | "created_at" | "updated_at", ExtArgs["result"]["musician_profile"]>
 export type musician_profileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
@@ -520,6 +550,7 @@ export type $musician_profilePayload<ExtArgs extends runtime.Types.Extensions.In
     user_id: string
     years_experience: number | null
     skill_summary: string | null
+    spotify_url: string | null
     created_at: Date
     updated_at: Date | null
   }, ExtArgs["result"]["musician_profile"]>
@@ -950,6 +981,7 @@ export interface musician_profileFieldRefs {
   readonly user_id: Prisma.FieldRef<"musician_profile", 'String'>
   readonly years_experience: Prisma.FieldRef<"musician_profile", 'Int'>
   readonly skill_summary: Prisma.FieldRef<"musician_profile", 'String'>
+  readonly spotify_url: Prisma.FieldRef<"musician_profile", 'String'>
   readonly created_at: Prisma.FieldRef<"musician_profile", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"musician_profile", 'DateTime'>
 }

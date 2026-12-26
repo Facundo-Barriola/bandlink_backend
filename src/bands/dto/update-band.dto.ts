@@ -1,4 +1,5 @@
 import { IsBoolean, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsSpotifyUrl } from 'src/common/spotify-url.util';
 
 export class UpdateBandDTO {
   @IsOptional()
@@ -18,4 +19,7 @@ export class UpdateBandDTO {
   @IsOptional()
   @IsBoolean()
   is_active?: boolean;
+
+  @IsSpotifyUrl()
+  spotify_url?: string | null;
 }

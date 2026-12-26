@@ -1,0 +1,28 @@
+name: Deploy
+
+# Se lanza a mano (Actions → Deploy → Run workflow). Necesita el VPS preparado según
+# infra/prod/DEPLOY.md y los secrets VPS_HOST, VPS_USER y VPS_SSH_KEY.
+# Para que despliegue solo, agregar un disparador "push" a main cuando esté probado.
+on:
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Actualizar el VPS
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER_NAME: ${{ secrets.VPS_USER }}
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id "$USER_NAME@$HOST" 'set -e
+            cd ~/bandlink/bandlink-backend && git pull --ff-only
+            cd ~/bandlink/bandlink-frontend && git pull --ff-only
+            cd ~/bandlink/bandlink-backend/infra/prod
+            docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build'

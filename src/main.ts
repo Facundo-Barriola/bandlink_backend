@@ -15,6 +15,9 @@ import { join } from 'path';
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
+  // En producción el único salto es Caddy: así req.ip es la IP real del cliente
+  if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
 
   app.useWebSocketAdapter(new IoAdapter(app));

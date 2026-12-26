@@ -41,6 +41,22 @@ export class ChatController {
     return this.chatService.createDirectConversation(req.user.userId, dto);
   }
 
+  @Post('conversations/band/:bandId')
+  openBandConversation(
+    @Req() req: Request & { user: any },
+    @Param('bandId', ParseUUIDPipe) bandId: string,
+  ) {
+    return this.chatService.openBandConversation(req.user.userId, bandId);
+  }
+
+  @Post('conversations/booking/:bookingId')
+  openBookingConversation(
+    @Req() req: Request & { user: any },
+    @Param('bookingId', ParseUUIDPipe) bookingId: string,
+  ) {
+    return this.chatService.openBookingConversation(req.user.userId, bookingId);
+  }
+
   @Get('conversations/:conversationId/messages')
   getMessages(
     @Req() req: Request & { user: any },

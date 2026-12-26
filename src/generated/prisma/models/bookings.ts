@@ -277,6 +277,8 @@ export type bookingsWhereInput = {
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   receipts?: Prisma.XOR<Prisma.ReceiptsNullableScalarRelationFilter, Prisma.receiptsWhereInput> | null
   payments?: Prisma.PaymentsListRelationFilter
+  conversations?: Prisma.XOR<Prisma.ConversationsNullableScalarRelationFilter, Prisma.conversationsWhereInput> | null
+  rehearsal_plans?: Prisma.XOR<Prisma.Rehearsal_plansNullableScalarRelationFilter, Prisma.rehearsal_plansWhereInput> | null
 }
 
 export type bookingsOrderByWithRelationInput = {
@@ -297,6 +299,8 @@ export type bookingsOrderByWithRelationInput = {
   users?: Prisma.usersOrderByWithRelationInput
   receipts?: Prisma.receiptsOrderByWithRelationInput
   payments?: Prisma.paymentsOrderByRelationAggregateInput
+  conversations?: Prisma.conversationsOrderByWithRelationInput
+  rehearsal_plans?: Prisma.rehearsal_plansOrderByWithRelationInput
 }
 
 export type bookingsWhereUniqueInput = Prisma.AtLeast<{
@@ -320,6 +324,8 @@ export type bookingsWhereUniqueInput = Prisma.AtLeast<{
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   receipts?: Prisma.XOR<Prisma.ReceiptsNullableScalarRelationFilter, Prisma.receiptsWhereInput> | null
   payments?: Prisma.PaymentsListRelationFilter
+  conversations?: Prisma.XOR<Prisma.ConversationsNullableScalarRelationFilter, Prisma.conversationsWhereInput> | null
+  rehearsal_plans?: Prisma.XOR<Prisma.Rehearsal_plansNullableScalarRelationFilter, Prisma.rehearsal_plansWhereInput> | null
 }, "booking_id">
 
 export type bookingsOrderByWithAggregationInput = {
@@ -376,6 +382,8 @@ export type bookingsCreateInput = {
   users: Prisma.usersCreateNestedOneWithoutBookingsInput
   receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUncheckedCreateInput = {
@@ -394,6 +402,8 @@ export type bookingsUncheckedCreateInput = {
   booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
   receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUpdateInput = {
@@ -412,6 +422,8 @@ export type bookingsUpdateInput = {
   users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateInput = {
@@ -430,6 +442,8 @@ export type bookingsUncheckedUpdateInput = {
   booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsCreateManyInput = {
@@ -543,6 +557,11 @@ export type bookingsSumOrderByAggregateInput = {
   total_amount?: Prisma.SortOrder
 }
 
+export type BookingsNullableScalarRelationFilter = {
+  is?: Prisma.bookingsWhereInput | null
+  isNot?: Prisma.bookingsWhereInput | null
+}
+
 export type bookingsCreateNestedManyWithoutUsersInput = {
   create?: Prisma.XOR<Prisma.bookingsCreateWithoutUsersInput, Prisma.bookingsUncheckedCreateWithoutUsersInput> | Prisma.bookingsCreateWithoutUsersInput[] | Prisma.bookingsUncheckedCreateWithoutUsersInput[]
   connectOrCreate?: Prisma.bookingsCreateOrConnectWithoutUsersInput | Prisma.bookingsCreateOrConnectWithoutUsersInput[]
@@ -621,6 +640,22 @@ export type bookingsUpdateOneRequiredWithoutReceiptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.bookingsUpdateToOneWithWhereWithoutReceiptsInput, Prisma.bookingsUpdateWithoutReceiptsInput>, Prisma.bookingsUncheckedUpdateWithoutReceiptsInput>
 }
 
+export type bookingsCreateNestedOneWithoutConversationsInput = {
+  create?: Prisma.XOR<Prisma.bookingsCreateWithoutConversationsInput, Prisma.bookingsUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.bookingsCreateOrConnectWithoutConversationsInput
+  connect?: Prisma.bookingsWhereUniqueInput
+}
+
+export type bookingsUpdateOneWithoutConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.bookingsCreateWithoutConversationsInput, Prisma.bookingsUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.bookingsCreateOrConnectWithoutConversationsInput
+  upsert?: Prisma.bookingsUpsertWithoutConversationsInput
+  disconnect?: Prisma.bookingsWhereInput | boolean
+  delete?: Prisma.bookingsWhereInput | boolean
+  connect?: Prisma.bookingsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.bookingsUpdateToOneWithWhereWithoutConversationsInput, Prisma.bookingsUpdateWithoutConversationsInput>, Prisma.bookingsUncheckedUpdateWithoutConversationsInput>
+}
+
 export type bookingsCreateNestedOneWithoutPaymentsInput = {
   create?: Prisma.XOR<Prisma.bookingsCreateWithoutPaymentsInput, Prisma.bookingsUncheckedCreateWithoutPaymentsInput>
   connectOrCreate?: Prisma.bookingsCreateOrConnectWithoutPaymentsInput
@@ -677,6 +712,22 @@ export type bookingsUncheckedUpdateManyWithoutRehearsal_roomsNestedInput = {
   deleteMany?: Prisma.bookingsScalarWhereInput | Prisma.bookingsScalarWhereInput[]
 }
 
+export type bookingsCreateNestedOneWithoutRehearsal_plansInput = {
+  create?: Prisma.XOR<Prisma.bookingsCreateWithoutRehearsal_plansInput, Prisma.bookingsUncheckedCreateWithoutRehearsal_plansInput>
+  connectOrCreate?: Prisma.bookingsCreateOrConnectWithoutRehearsal_plansInput
+  connect?: Prisma.bookingsWhereUniqueInput
+}
+
+export type bookingsUpdateOneWithoutRehearsal_plansNestedInput = {
+  create?: Prisma.XOR<Prisma.bookingsCreateWithoutRehearsal_plansInput, Prisma.bookingsUncheckedCreateWithoutRehearsal_plansInput>
+  connectOrCreate?: Prisma.bookingsCreateOrConnectWithoutRehearsal_plansInput
+  upsert?: Prisma.bookingsUpsertWithoutRehearsal_plansInput
+  disconnect?: Prisma.bookingsWhereInput | boolean
+  delete?: Prisma.bookingsWhereInput | boolean
+  connect?: Prisma.bookingsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.bookingsUpdateToOneWithWhereWithoutRehearsal_plansInput, Prisma.bookingsUpdateWithoutRehearsal_plansInput>, Prisma.bookingsUncheckedUpdateWithoutRehearsal_plansInput>
+}
+
 export type bookingsCreateWithoutUsersInput = {
   booking_id?: string
   starts_at: Date | string
@@ -692,6 +743,8 @@ export type bookingsCreateWithoutUsersInput = {
   rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutBookingsInput
   receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUncheckedCreateWithoutUsersInput = {
@@ -709,6 +762,8 @@ export type bookingsUncheckedCreateWithoutUsersInput = {
   booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
   receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsCreateOrConnectWithoutUsersInput = {
@@ -770,6 +825,8 @@ export type bookingsCreateWithoutBooking_status_historyInput = {
   users: Prisma.usersCreateNestedOneWithoutBookingsInput
   receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUncheckedCreateWithoutBooking_status_historyInput = {
@@ -787,6 +844,8 @@ export type bookingsUncheckedCreateWithoutBooking_status_historyInput = {
   updated_at?: Date | string | null
   receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsCreateOrConnectWithoutBooking_status_historyInput = {
@@ -820,6 +879,8 @@ export type bookingsUpdateWithoutBooking_status_historyInput = {
   users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateWithoutBooking_status_historyInput = {
@@ -837,6 +898,8 @@ export type bookingsUncheckedUpdateWithoutBooking_status_historyInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsCreateWithoutReceiptsInput = {
@@ -854,6 +917,8 @@ export type bookingsCreateWithoutReceiptsInput = {
   rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutBookingsInput
   users: Prisma.usersCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUncheckedCreateWithoutReceiptsInput = {
@@ -871,6 +936,8 @@ export type bookingsUncheckedCreateWithoutReceiptsInput = {
   updated_at?: Date | string | null
   booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsCreateOrConnectWithoutReceiptsInput = {
@@ -904,6 +971,8 @@ export type bookingsUpdateWithoutReceiptsInput = {
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutBookingsNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateWithoutReceiptsInput = {
@@ -921,6 +990,100 @@ export type bookingsUncheckedUpdateWithoutReceiptsInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
+}
+
+export type bookingsCreateWithoutConversationsInput = {
+  booking_id?: string
+  starts_at: Date | string
+  ends_at: Date | string
+  status?: string | null
+  total_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: string | null
+  cancelled_at?: Date | string | null
+  cancellation_reasons?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutBookingsInput
+  rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutBookingsInput
+  users: Prisma.usersCreateNestedOneWithoutBookingsInput
+  receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
+}
+
+export type bookingsUncheckedCreateWithoutConversationsInput = {
+  booking_id?: string
+  room_id: string
+  user_id: string
+  starts_at: Date | string
+  ends_at: Date | string
+  status?: string | null
+  total_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: string | null
+  cancelled_at?: Date | string | null
+  cancellation_reasons?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
+  receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
+  payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
+}
+
+export type bookingsCreateOrConnectWithoutConversationsInput = {
+  where: Prisma.bookingsWhereUniqueInput
+  create: Prisma.XOR<Prisma.bookingsCreateWithoutConversationsInput, Prisma.bookingsUncheckedCreateWithoutConversationsInput>
+}
+
+export type bookingsUpsertWithoutConversationsInput = {
+  update: Prisma.XOR<Prisma.bookingsUpdateWithoutConversationsInput, Prisma.bookingsUncheckedUpdateWithoutConversationsInput>
+  create: Prisma.XOR<Prisma.bookingsCreateWithoutConversationsInput, Prisma.bookingsUncheckedCreateWithoutConversationsInput>
+  where?: Prisma.bookingsWhereInput
+}
+
+export type bookingsUpdateToOneWithWhereWithoutConversationsInput = {
+  where?: Prisma.bookingsWhereInput
+  data: Prisma.XOR<Prisma.bookingsUpdateWithoutConversationsInput, Prisma.bookingsUncheckedUpdateWithoutConversationsInput>
+}
+
+export type bookingsUpdateWithoutConversationsInput = {
+  booking_id?: Prisma.StringFieldUpdateOperationsInput | string
+  starts_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ends_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellation_reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutBookingsNestedInput
+  rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutBookingsNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
+  receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
+}
+
+export type bookingsUncheckedUpdateWithoutConversationsInput = {
+  booking_id?: Prisma.StringFieldUpdateOperationsInput | string
+  room_id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  starts_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ends_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellation_reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
+  receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
+  payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsCreateWithoutPaymentsInput = {
@@ -938,6 +1101,8 @@ export type bookingsCreateWithoutPaymentsInput = {
   rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutBookingsInput
   users: Prisma.usersCreateNestedOneWithoutBookingsInput
   receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUncheckedCreateWithoutPaymentsInput = {
@@ -955,6 +1120,8 @@ export type bookingsUncheckedCreateWithoutPaymentsInput = {
   updated_at?: Date | string | null
   booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
   receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsCreateOrConnectWithoutPaymentsInput = {
@@ -988,6 +1155,8 @@ export type bookingsUpdateWithoutPaymentsInput = {
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutBookingsNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateWithoutPaymentsInput = {
@@ -1005,6 +1174,8 @@ export type bookingsUncheckedUpdateWithoutPaymentsInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsCreateWithoutRehearsal_roomsInput = {
@@ -1022,6 +1193,8 @@ export type bookingsCreateWithoutRehearsal_roomsInput = {
   users: Prisma.usersCreateNestedOneWithoutBookingsInput
   receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsUncheckedCreateWithoutRehearsal_roomsInput = {
@@ -1039,6 +1212,8 @@ export type bookingsUncheckedCreateWithoutRehearsal_roomsInput = {
   booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
   receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedOneWithoutBookingsInput
 }
 
 export type bookingsCreateOrConnectWithoutRehearsal_roomsInput = {
@@ -1065,6 +1240,98 @@ export type bookingsUpdateWithWhereUniqueWithoutRehearsal_roomsInput = {
 export type bookingsUpdateManyWithWhereWithoutRehearsal_roomsInput = {
   where: Prisma.bookingsScalarWhereInput
   data: Prisma.XOR<Prisma.bookingsUpdateManyMutationInput, Prisma.bookingsUncheckedUpdateManyWithoutRehearsal_roomsInput>
+}
+
+export type bookingsCreateWithoutRehearsal_plansInput = {
+  booking_id?: string
+  starts_at: Date | string
+  ends_at: Date | string
+  status?: string | null
+  total_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: string | null
+  cancelled_at?: Date | string | null
+  cancellation_reasons?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutBookingsInput
+  rehearsal_rooms: Prisma.rehearsal_roomsCreateNestedOneWithoutBookingsInput
+  users: Prisma.usersCreateNestedOneWithoutBookingsInput
+  receipts?: Prisma.receiptsCreateNestedOneWithoutBookingsInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsCreateNestedOneWithoutBookingsInput
+}
+
+export type bookingsUncheckedCreateWithoutRehearsal_plansInput = {
+  booking_id?: string
+  room_id: string
+  user_id: string
+  starts_at: Date | string
+  ends_at: Date | string
+  status?: string | null
+  total_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: string | null
+  cancelled_at?: Date | string | null
+  cancellation_reasons?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutBookingsInput
+  receipts?: Prisma.receiptsUncheckedCreateNestedOneWithoutBookingsInput
+  payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBookingsInput
+  conversations?: Prisma.conversationsUncheckedCreateNestedOneWithoutBookingsInput
+}
+
+export type bookingsCreateOrConnectWithoutRehearsal_plansInput = {
+  where: Prisma.bookingsWhereUniqueInput
+  create: Prisma.XOR<Prisma.bookingsCreateWithoutRehearsal_plansInput, Prisma.bookingsUncheckedCreateWithoutRehearsal_plansInput>
+}
+
+export type bookingsUpsertWithoutRehearsal_plansInput = {
+  update: Prisma.XOR<Prisma.bookingsUpdateWithoutRehearsal_plansInput, Prisma.bookingsUncheckedUpdateWithoutRehearsal_plansInput>
+  create: Prisma.XOR<Prisma.bookingsCreateWithoutRehearsal_plansInput, Prisma.bookingsUncheckedCreateWithoutRehearsal_plansInput>
+  where?: Prisma.bookingsWhereInput
+}
+
+export type bookingsUpdateToOneWithWhereWithoutRehearsal_plansInput = {
+  where?: Prisma.bookingsWhereInput
+  data: Prisma.XOR<Prisma.bookingsUpdateWithoutRehearsal_plansInput, Prisma.bookingsUncheckedUpdateWithoutRehearsal_plansInput>
+}
+
+export type bookingsUpdateWithoutRehearsal_plansInput = {
+  booking_id?: Prisma.StringFieldUpdateOperationsInput | string
+  starts_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ends_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellation_reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutBookingsNestedInput
+  rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutBookingsNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
+  receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+}
+
+export type bookingsUncheckedUpdateWithoutRehearsal_plansInput = {
+  booking_id?: Prisma.StringFieldUpdateOperationsInput | string
+  room_id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  starts_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ends_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellation_reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
+  receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
+  payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsCreateManyUsersInput = {
@@ -1096,6 +1363,8 @@ export type bookingsUpdateWithoutUsersInput = {
   rehearsal_rooms?: Prisma.rehearsal_roomsUpdateOneRequiredWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateWithoutUsersInput = {
@@ -1113,6 +1382,8 @@ export type bookingsUncheckedUpdateWithoutUsersInput = {
   booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateManyWithoutUsersInput = {
@@ -1158,6 +1429,8 @@ export type bookingsUpdateWithoutRehearsal_roomsInput = {
   users?: Prisma.usersUpdateOneRequiredWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateWithoutRehearsal_roomsInput = {
@@ -1175,6 +1448,8 @@ export type bookingsUncheckedUpdateWithoutRehearsal_roomsInput = {
   booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutBookingsNestedInput
   receipts?: Prisma.receiptsUncheckedUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBookingsNestedInput
+  conversations?: Prisma.conversationsUncheckedUpdateOneWithoutBookingsNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateOneWithoutBookingsNestedInput
 }
 
 export type bookingsUncheckedUpdateManyWithoutRehearsal_roomsInput = {
@@ -1249,6 +1524,8 @@ export type bookingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   receipts?: boolean | Prisma.bookings$receiptsArgs<ExtArgs>
   payments?: boolean | Prisma.bookings$paymentsArgs<ExtArgs>
+  conversations?: boolean | Prisma.bookings$conversationsArgs<ExtArgs>
+  rehearsal_plans?: boolean | Prisma.bookings$rehearsal_plansArgs<ExtArgs>
   _count?: boolean | Prisma.BookingsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookings"]>
 
@@ -1308,6 +1585,8 @@ export type bookingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   receipts?: boolean | Prisma.bookings$receiptsArgs<ExtArgs>
   payments?: boolean | Prisma.bookings$paymentsArgs<ExtArgs>
+  conversations?: boolean | Prisma.bookings$conversationsArgs<ExtArgs>
+  rehearsal_plans?: boolean | Prisma.bookings$rehearsal_plansArgs<ExtArgs>
   _count?: boolean | Prisma.BookingsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type bookingsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1327,6 +1606,8 @@ export type $bookingsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     users: Prisma.$usersPayload<ExtArgs>
     receipts: Prisma.$receiptsPayload<ExtArgs> | null
     payments: Prisma.$paymentsPayload<ExtArgs>[]
+    conversations: Prisma.$conversationsPayload<ExtArgs> | null
+    rehearsal_plans: Prisma.$rehearsal_plansPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     booking_id: string
@@ -1740,6 +2021,8 @@ export interface Prisma__bookingsClient<T, Null = never, ExtArgs extends runtime
   users<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   receipts<T extends Prisma.bookings$receiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bookings$receiptsArgs<ExtArgs>>): Prisma.Prisma__receiptsClient<runtime.Types.Result.GetResult<Prisma.$receiptsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.bookings$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bookings$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversations<T extends Prisma.bookings$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bookings$conversationsArgs<ExtArgs>>): Prisma.Prisma__conversationsClient<runtime.Types.Result.GetResult<Prisma.$conversationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  rehearsal_plans<T extends Prisma.bookings$rehearsal_plansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bookings$rehearsal_plansArgs<ExtArgs>>): Prisma.Prisma__rehearsal_plansClient<runtime.Types.Result.GetResult<Prisma.$rehearsal_plansPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2241,6 +2524,44 @@ export type bookings$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.PaymentsScalarFieldEnum | Prisma.PaymentsScalarFieldEnum[]
+}
+
+/**
+ * bookings.conversations
+ */
+export type bookings$conversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the conversations
+   */
+  select?: Prisma.conversationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the conversations
+   */
+  omit?: Prisma.conversationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.conversationsInclude<ExtArgs> | null
+  where?: Prisma.conversationsWhereInput
+}
+
+/**
+ * bookings.rehearsal_plans
+ */
+export type bookings$rehearsal_plansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the rehearsal_plans
+   */
+  select?: Prisma.rehearsal_plansSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the rehearsal_plans
+   */
+  omit?: Prisma.rehearsal_plansOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.rehearsal_plansInclude<ExtArgs> | null
+  where?: Prisma.rehearsal_plansWhereInput
 }
 
 /**

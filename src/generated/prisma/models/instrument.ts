@@ -200,6 +200,7 @@ export type instrumentWhereInput = {
   created_at?: Prisma.DateTimeFilter<"instrument"> | Date | string
   band_openings?: Prisma.Band_openingsListRelationFilter
   musician_instrument?: Prisma.Musician_instrumentListRelationFilter
+  sos_requests?: Prisma.Sos_requestsListRelationFilter
 }
 
 export type instrumentOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type instrumentOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   band_openings?: Prisma.band_openingsOrderByRelationAggregateInput
   musician_instrument?: Prisma.musician_instrumentOrderByRelationAggregateInput
+  sos_requests?: Prisma.sos_requestsOrderByRelationAggregateInput
 }
 
 export type instrumentWhereUniqueInput = Prisma.AtLeast<{
@@ -227,6 +229,7 @@ export type instrumentWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"instrument"> | Date | string
   band_openings?: Prisma.Band_openingsListRelationFilter
   musician_instrument?: Prisma.Musician_instrumentListRelationFilter
+  sos_requests?: Prisma.Sos_requestsListRelationFilter
 }, "instrument_id" | "normalized_name">
 
 export type instrumentOrderByWithAggregationInput = {
@@ -265,6 +268,7 @@ export type instrumentCreateInput = {
   created_at?: Date | string
   band_openings?: Prisma.band_openingsCreateNestedManyWithoutInstrumentInput
   musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutInstrumentInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutInstrumentInput
 }
 
 export type instrumentUncheckedCreateInput = {
@@ -277,6 +281,7 @@ export type instrumentUncheckedCreateInput = {
   created_at?: Date | string
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutInstrumentInput
   musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutInstrumentInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutInstrumentInput
 }
 
 export type instrumentUpdateInput = {
@@ -289,6 +294,7 @@ export type instrumentUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band_openings?: Prisma.band_openingsUpdateManyWithoutInstrumentNestedInput
   musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutInstrumentNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutInstrumentNestedInput
 }
 
 export type instrumentUncheckedUpdateInput = {
@@ -301,6 +307,7 @@ export type instrumentUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutInstrumentNestedInput
   musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutInstrumentNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutInstrumentNestedInput
 }
 
 export type instrumentCreateManyInput = {
@@ -396,6 +403,20 @@ export type instrumentUpdateOneRequiredWithoutMusician_instrumentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.instrumentUpdateToOneWithWhereWithoutMusician_instrumentInput, Prisma.instrumentUpdateWithoutMusician_instrumentInput>, Prisma.instrumentUncheckedUpdateWithoutMusician_instrumentInput>
 }
 
+export type instrumentCreateNestedOneWithoutSos_requestsInput = {
+  create?: Prisma.XOR<Prisma.instrumentCreateWithoutSos_requestsInput, Prisma.instrumentUncheckedCreateWithoutSos_requestsInput>
+  connectOrCreate?: Prisma.instrumentCreateOrConnectWithoutSos_requestsInput
+  connect?: Prisma.instrumentWhereUniqueInput
+}
+
+export type instrumentUpdateOneRequiredWithoutSos_requestsNestedInput = {
+  create?: Prisma.XOR<Prisma.instrumentCreateWithoutSos_requestsInput, Prisma.instrumentUncheckedCreateWithoutSos_requestsInput>
+  connectOrCreate?: Prisma.instrumentCreateOrConnectWithoutSos_requestsInput
+  upsert?: Prisma.instrumentUpsertWithoutSos_requestsInput
+  connect?: Prisma.instrumentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.instrumentUpdateToOneWithWhereWithoutSos_requestsInput, Prisma.instrumentUpdateWithoutSos_requestsInput>, Prisma.instrumentUncheckedUpdateWithoutSos_requestsInput>
+}
+
 export type instrumentCreateWithoutBand_openingsInput = {
   instrument_id?: string
   name: string
@@ -405,6 +426,7 @@ export type instrumentCreateWithoutBand_openingsInput = {
   external_id: string
   created_at?: Date | string
   musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutInstrumentInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutInstrumentInput
 }
 
 export type instrumentUncheckedCreateWithoutBand_openingsInput = {
@@ -416,6 +438,7 @@ export type instrumentUncheckedCreateWithoutBand_openingsInput = {
   external_id: string
   created_at?: Date | string
   musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutInstrumentInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutInstrumentInput
 }
 
 export type instrumentCreateOrConnectWithoutBand_openingsInput = {
@@ -443,6 +466,7 @@ export type instrumentUpdateWithoutBand_openingsInput = {
   external_id?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutInstrumentNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutInstrumentNestedInput
 }
 
 export type instrumentUncheckedUpdateWithoutBand_openingsInput = {
@@ -454,6 +478,7 @@ export type instrumentUncheckedUpdateWithoutBand_openingsInput = {
   external_id?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutInstrumentNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutInstrumentNestedInput
 }
 
 export type instrumentCreateWithoutMusician_instrumentInput = {
@@ -465,6 +490,7 @@ export type instrumentCreateWithoutMusician_instrumentInput = {
   external_id: string
   created_at?: Date | string
   band_openings?: Prisma.band_openingsCreateNestedManyWithoutInstrumentInput
+  sos_requests?: Prisma.sos_requestsCreateNestedManyWithoutInstrumentInput
 }
 
 export type instrumentUncheckedCreateWithoutMusician_instrumentInput = {
@@ -476,6 +502,7 @@ export type instrumentUncheckedCreateWithoutMusician_instrumentInput = {
   external_id: string
   created_at?: Date | string
   band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutInstrumentInput
+  sos_requests?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutInstrumentInput
 }
 
 export type instrumentCreateOrConnectWithoutMusician_instrumentInput = {
@@ -503,6 +530,7 @@ export type instrumentUpdateWithoutMusician_instrumentInput = {
   external_id?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band_openings?: Prisma.band_openingsUpdateManyWithoutInstrumentNestedInput
+  sos_requests?: Prisma.sos_requestsUpdateManyWithoutInstrumentNestedInput
 }
 
 export type instrumentUncheckedUpdateWithoutMusician_instrumentInput = {
@@ -514,6 +542,71 @@ export type instrumentUncheckedUpdateWithoutMusician_instrumentInput = {
   external_id?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutInstrumentNestedInput
+  sos_requests?: Prisma.sos_requestsUncheckedUpdateManyWithoutInstrumentNestedInput
+}
+
+export type instrumentCreateWithoutSos_requestsInput = {
+  instrument_id?: string
+  name: string
+  normalized_name?: string | null
+  category?: string | null
+  source?: string | null
+  external_id: string
+  created_at?: Date | string
+  band_openings?: Prisma.band_openingsCreateNestedManyWithoutInstrumentInput
+  musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutInstrumentInput
+}
+
+export type instrumentUncheckedCreateWithoutSos_requestsInput = {
+  instrument_id?: string
+  name: string
+  normalized_name?: string | null
+  category?: string | null
+  source?: string | null
+  external_id: string
+  created_at?: Date | string
+  band_openings?: Prisma.band_openingsUncheckedCreateNestedManyWithoutInstrumentInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutInstrumentInput
+}
+
+export type instrumentCreateOrConnectWithoutSos_requestsInput = {
+  where: Prisma.instrumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.instrumentCreateWithoutSos_requestsInput, Prisma.instrumentUncheckedCreateWithoutSos_requestsInput>
+}
+
+export type instrumentUpsertWithoutSos_requestsInput = {
+  update: Prisma.XOR<Prisma.instrumentUpdateWithoutSos_requestsInput, Prisma.instrumentUncheckedUpdateWithoutSos_requestsInput>
+  create: Prisma.XOR<Prisma.instrumentCreateWithoutSos_requestsInput, Prisma.instrumentUncheckedCreateWithoutSos_requestsInput>
+  where?: Prisma.instrumentWhereInput
+}
+
+export type instrumentUpdateToOneWithWhereWithoutSos_requestsInput = {
+  where?: Prisma.instrumentWhereInput
+  data: Prisma.XOR<Prisma.instrumentUpdateWithoutSos_requestsInput, Prisma.instrumentUncheckedUpdateWithoutSos_requestsInput>
+}
+
+export type instrumentUpdateWithoutSos_requestsInput = {
+  instrument_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  normalized_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  external_id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band_openings?: Prisma.band_openingsUpdateManyWithoutInstrumentNestedInput
+  musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutInstrumentNestedInput
+}
+
+export type instrumentUncheckedUpdateWithoutSos_requestsInput = {
+  instrument_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  normalized_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  external_id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band_openings?: Prisma.band_openingsUncheckedUpdateManyWithoutInstrumentNestedInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutInstrumentNestedInput
 }
 
 
@@ -524,11 +617,13 @@ export type instrumentUncheckedUpdateWithoutMusician_instrumentInput = {
 export type InstrumentCountOutputType = {
   band_openings: number
   musician_instrument: number
+  sos_requests: number
 }
 
 export type InstrumentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band_openings?: boolean | InstrumentCountOutputTypeCountBand_openingsArgs
   musician_instrument?: boolean | InstrumentCountOutputTypeCountMusician_instrumentArgs
+  sos_requests?: boolean | InstrumentCountOutputTypeCountSos_requestsArgs
 }
 
 /**
@@ -555,6 +650,13 @@ export type InstrumentCountOutputTypeCountMusician_instrumentArgs<ExtArgs extend
   where?: Prisma.musician_instrumentWhereInput
 }
 
+/**
+ * InstrumentCountOutputType without action
+ */
+export type InstrumentCountOutputTypeCountSos_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sos_requestsWhereInput
+}
+
 
 export type instrumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   instrument_id?: boolean
@@ -566,6 +668,7 @@ export type instrumentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   created_at?: boolean
   band_openings?: boolean | Prisma.instrument$band_openingsArgs<ExtArgs>
   musician_instrument?: boolean | Prisma.instrument$musician_instrumentArgs<ExtArgs>
+  sos_requests?: boolean | Prisma.instrument$sos_requestsArgs<ExtArgs>
   _count?: boolean | Prisma.InstrumentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["instrument"]>
 
@@ -603,6 +706,7 @@ export type instrumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type instrumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band_openings?: boolean | Prisma.instrument$band_openingsArgs<ExtArgs>
   musician_instrument?: boolean | Prisma.instrument$musician_instrumentArgs<ExtArgs>
+  sos_requests?: boolean | Prisma.instrument$sos_requestsArgs<ExtArgs>
   _count?: boolean | Prisma.InstrumentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type instrumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -613,6 +717,7 @@ export type $instrumentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     band_openings: Prisma.$band_openingsPayload<ExtArgs>[]
     musician_instrument: Prisma.$musician_instrumentPayload<ExtArgs>[]
+    sos_requests: Prisma.$sos_requestsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     instrument_id: string
@@ -1018,6 +1123,7 @@ export interface Prisma__instrumentClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   band_openings<T extends Prisma.instrument$band_openingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.instrument$band_openingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$band_openingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   musician_instrument<T extends Prisma.instrument$musician_instrumentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.instrument$musician_instrumentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$musician_instrumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sos_requests<T extends Prisma.instrument$sos_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.instrument$sos_requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sos_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1487,6 +1593,30 @@ export type instrument$musician_instrumentArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.Musician_instrumentScalarFieldEnum | Prisma.Musician_instrumentScalarFieldEnum[]
+}
+
+/**
+ * instrument.sos_requests
+ */
+export type instrument$sos_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sos_requests
+   */
+  select?: Prisma.sos_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sos_requests
+   */
+  omit?: Prisma.sos_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sos_requestsInclude<ExtArgs> | null
+  where?: Prisma.sos_requestsWhereInput
+  orderBy?: Prisma.sos_requestsOrderByWithRelationInput | Prisma.sos_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.sos_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Sos_requestsScalarFieldEnum | Prisma.Sos_requestsScalarFieldEnum[]
 }
 
 /**

@@ -24,6 +24,16 @@ const PUSH_TITLES: Record<string, string> = {
   event_reminder: 'Recordatorio de evento',
   new_message: 'Nuevo mensaje',
   booking_reminder: 'Recordatorio de reserva',
+  payment_refunded: 'Reembolso realizado',
+  band_ownership_received: 'Ahora sos dueño de la banda',
+  event_published: 'Nuevo evento',
+  rehearsal_plan_created: 'Votá cuándo ensayar',
+  rehearsal_booked: 'Ensayo reservado',
+  rehearsal_failed: 'No se pudo reservar el ensayo',
+  sos_received: 'SOS músico',
+  sos_accepted: 'Encontramos reemplazo',
+  sos_withdrawn: 'Tu reemplazo se bajó',
+  event_suggested: 'Un evento que te puede interesar',
 };
 
 const NOTIFICATION_SELECT = {

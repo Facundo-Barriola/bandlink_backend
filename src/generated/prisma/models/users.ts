@@ -303,6 +303,11 @@ export type usersWhereInput = {
   friendships_friendships_user_id2Tousers?: Prisma.FriendshipsListRelationFilter
   room_blocks?: Prisma.Room_blocksListRelationFilter
   studios?: Prisma.StudiosListRelationFilter
+  musician_availability?: Prisma.Musician_availabilityListRelationFilter
+  rehearsal_plans?: Prisma.Rehearsal_plansListRelationFilter
+  rehearsal_responses?: Prisma.Rehearsal_responsesListRelationFilter
+  sos_created?: Prisma.Sos_requestsListRelationFilter
+  sos_accepted?: Prisma.Sos_requestsListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
@@ -362,6 +367,11 @@ export type usersOrderByWithRelationInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsOrderByRelationAggregateInput
   room_blocks?: Prisma.room_blocksOrderByRelationAggregateInput
   studios?: Prisma.studiosOrderByRelationAggregateInput
+  musician_availability?: Prisma.musician_availabilityOrderByRelationAggregateInput
+  rehearsal_plans?: Prisma.rehearsal_plansOrderByRelationAggregateInput
+  rehearsal_responses?: Prisma.rehearsal_responsesOrderByRelationAggregateInput
+  sos_created?: Prisma.sos_requestsOrderByRelationAggregateInput
+  sos_accepted?: Prisma.sos_requestsOrderByRelationAggregateInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -424,6 +434,11 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   friendships_friendships_user_id2Tousers?: Prisma.FriendshipsListRelationFilter
   room_blocks?: Prisma.Room_blocksListRelationFilter
   studios?: Prisma.StudiosListRelationFilter
+  musician_availability?: Prisma.Musician_availabilityListRelationFilter
+  rehearsal_plans?: Prisma.Rehearsal_plansListRelationFilter
+  rehearsal_responses?: Prisma.Rehearsal_responsesListRelationFilter
+  sos_created?: Prisma.Sos_requestsListRelationFilter
+  sos_accepted?: Prisma.Sos_requestsListRelationFilter
 }, "user_id" | "email" | "username">
 
 export type usersOrderByWithAggregationInput = {
@@ -524,6 +539,11 @@ export type usersCreateInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateInput = {
@@ -582,6 +602,11 @@ export type usersUncheckedCreateInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUpdateInput = {
@@ -640,6 +665,11 @@ export type usersUpdateInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
@@ -698,6 +728,11 @@ export type usersUncheckedUpdateInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateManyInput = {
@@ -1443,6 +1478,78 @@ export type usersUpdateOneRequiredWithoutStudiosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutStudiosInput, Prisma.usersUpdateWithoutStudiosInput>, Prisma.usersUncheckedUpdateWithoutStudiosInput>
 }
 
+export type usersCreateNestedOneWithoutMusician_availabilityInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutMusician_availabilityInput, Prisma.usersUncheckedCreateWithoutMusician_availabilityInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutMusician_availabilityInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutMusician_availabilityNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutMusician_availabilityInput, Prisma.usersUncheckedCreateWithoutMusician_availabilityInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutMusician_availabilityInput
+  upsert?: Prisma.usersUpsertWithoutMusician_availabilityInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutMusician_availabilityInput, Prisma.usersUpdateWithoutMusician_availabilityInput>, Prisma.usersUncheckedUpdateWithoutMusician_availabilityInput>
+}
+
+export type usersCreateNestedOneWithoutRehearsal_plansInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_plansInput, Prisma.usersUncheckedCreateWithoutRehearsal_plansInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRehearsal_plansInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutRehearsal_plansNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_plansInput, Prisma.usersUncheckedCreateWithoutRehearsal_plansInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRehearsal_plansInput
+  upsert?: Prisma.usersUpsertWithoutRehearsal_plansInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutRehearsal_plansInput, Prisma.usersUpdateWithoutRehearsal_plansInput>, Prisma.usersUncheckedUpdateWithoutRehearsal_plansInput>
+}
+
+export type usersCreateNestedOneWithoutRehearsal_responsesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_responsesInput, Prisma.usersUncheckedCreateWithoutRehearsal_responsesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRehearsal_responsesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutRehearsal_responsesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_responsesInput, Prisma.usersUncheckedCreateWithoutRehearsal_responsesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRehearsal_responsesInput
+  upsert?: Prisma.usersUpsertWithoutRehearsal_responsesInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutRehearsal_responsesInput, Prisma.usersUpdateWithoutRehearsal_responsesInput>, Prisma.usersUncheckedUpdateWithoutRehearsal_responsesInput>
+}
+
+export type usersCreateNestedOneWithoutSos_createdInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSos_createdInput, Prisma.usersUncheckedCreateWithoutSos_createdInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSos_createdInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutSos_acceptedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSos_acceptedInput, Prisma.usersUncheckedCreateWithoutSos_acceptedInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSos_acceptedInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutSos_createdNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSos_createdInput, Prisma.usersUncheckedCreateWithoutSos_createdInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSos_createdInput
+  upsert?: Prisma.usersUpsertWithoutSos_createdInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutSos_createdInput, Prisma.usersUpdateWithoutSos_createdInput>, Prisma.usersUncheckedUpdateWithoutSos_createdInput>
+}
+
+export type usersUpdateOneWithoutSos_acceptedNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSos_acceptedInput, Prisma.usersUncheckedCreateWithoutSos_acceptedInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSos_acceptedInput
+  upsert?: Prisma.usersUpsertWithoutSos_acceptedInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutSos_acceptedInput, Prisma.usersUpdateWithoutSos_acceptedInput>, Prisma.usersUncheckedUpdateWithoutSos_acceptedInput>
+}
+
 export type usersCreateWithoutEmail_verification_tokensInput = {
   user_id?: string
   email: string
@@ -1498,6 +1605,11 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
@@ -1555,6 +1667,11 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutEmail_verification_tokensInput = {
@@ -1628,6 +1745,11 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
@@ -1685,6 +1807,11 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutOauth_accountsInput = {
@@ -1742,6 +1869,11 @@ export type usersCreateWithoutOauth_accountsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutOauth_accountsInput = {
@@ -1799,6 +1931,11 @@ export type usersUncheckedCreateWithoutOauth_accountsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutOauth_accountsInput = {
@@ -1872,6 +2009,11 @@ export type usersUpdateWithoutOauth_accountsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutOauth_accountsInput = {
@@ -1929,6 +2071,11 @@ export type usersUncheckedUpdateWithoutOauth_accountsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutPassword_reset_tokensInput = {
@@ -1986,6 +2133,11 @@ export type usersCreateWithoutPassword_reset_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
@@ -2043,6 +2195,11 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutPassword_reset_tokensInput = {
@@ -2116,6 +2273,11 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
@@ -2173,6 +2335,11 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutSessionsInput = {
@@ -2230,6 +2397,11 @@ export type usersCreateWithoutSessionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutSessionsInput = {
@@ -2287,6 +2459,11 @@ export type usersUncheckedCreateWithoutSessionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutSessionsInput = {
@@ -2360,6 +2537,11 @@ export type usersUpdateWithoutSessionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutSessionsInput = {
@@ -2417,6 +2599,11 @@ export type usersUncheckedUpdateWithoutSessionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutUser_rolesInput = {
@@ -2474,6 +2661,11 @@ export type usersCreateWithoutUser_rolesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutUser_rolesInput = {
@@ -2531,6 +2723,11 @@ export type usersUncheckedCreateWithoutUser_rolesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutUser_rolesInput = {
@@ -2604,6 +2801,11 @@ export type usersUpdateWithoutUser_rolesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutUser_rolesInput = {
@@ -2661,6 +2863,11 @@ export type usersUncheckedUpdateWithoutUser_rolesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutBand_invite_band_invite_from_user_idTousersInput = {
@@ -2718,6 +2925,11 @@ export type usersCreateWithoutBand_invite_band_invite_from_user_idTousersInput =
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBand_invite_band_invite_from_user_idTousersInput = {
@@ -2775,6 +2987,11 @@ export type usersUncheckedCreateWithoutBand_invite_band_invite_from_user_idTouse
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBand_invite_band_invite_from_user_idTousersInput = {
@@ -2837,6 +3054,11 @@ export type usersCreateWithoutBand_invite_band_invite_to_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBand_invite_band_invite_to_user_idTousersInput = {
@@ -2894,6 +3116,11 @@ export type usersUncheckedCreateWithoutBand_invite_band_invite_to_user_idTousers
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBand_invite_band_invite_to_user_idTousersInput = {
@@ -2967,6 +3194,11 @@ export type usersUpdateWithoutBand_invite_band_invite_from_user_idTousersInput =
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBand_invite_band_invite_from_user_idTousersInput = {
@@ -3024,6 +3256,11 @@ export type usersUncheckedUpdateWithoutBand_invite_band_invite_from_user_idTouse
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutBand_invite_band_invite_to_user_idTousersInput = {
@@ -3092,6 +3329,11 @@ export type usersUpdateWithoutBand_invite_band_invite_to_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBand_invite_band_invite_to_user_idTousersInput = {
@@ -3149,6 +3391,11 @@ export type usersUncheckedUpdateWithoutBand_invite_band_invite_to_user_idTousers
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutBand_membersInput = {
@@ -3206,6 +3453,11 @@ export type usersCreateWithoutBand_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBand_membersInput = {
@@ -3263,6 +3515,11 @@ export type usersUncheckedCreateWithoutBand_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBand_membersInput = {
@@ -3336,6 +3593,11 @@ export type usersUpdateWithoutBand_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBand_membersInput = {
@@ -3393,6 +3655,11 @@ export type usersUncheckedUpdateWithoutBand_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutBandsInput = {
@@ -3450,6 +3717,11 @@ export type usersCreateWithoutBandsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBandsInput = {
@@ -3507,6 +3779,11 @@ export type usersUncheckedCreateWithoutBandsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBandsInput = {
@@ -3580,6 +3857,11 @@ export type usersUpdateWithoutBandsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBandsInput = {
@@ -3637,6 +3919,11 @@ export type usersUncheckedUpdateWithoutBandsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutOpening_applicationsInput = {
@@ -3694,6 +3981,11 @@ export type usersCreateWithoutOpening_applicationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutOpening_applicationsInput = {
@@ -3751,6 +4043,11 @@ export type usersUncheckedCreateWithoutOpening_applicationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutOpening_applicationsInput = {
@@ -3824,6 +4121,11 @@ export type usersUpdateWithoutOpening_applicationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutOpening_applicationsInput = {
@@ -3881,6 +4183,11 @@ export type usersUncheckedUpdateWithoutOpening_applicationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutBooking_status_historyInput = {
@@ -3938,6 +4245,11 @@ export type usersCreateWithoutBooking_status_historyInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBooking_status_historyInput = {
@@ -3995,6 +4307,11 @@ export type usersUncheckedCreateWithoutBooking_status_historyInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBooking_status_historyInput = {
@@ -4068,6 +4385,11 @@ export type usersUpdateWithoutBooking_status_historyInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBooking_status_historyInput = {
@@ -4125,6 +4447,11 @@ export type usersUncheckedUpdateWithoutBooking_status_historyInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutBookingsInput = {
@@ -4182,6 +4509,11 @@ export type usersCreateWithoutBookingsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBookingsInput = {
@@ -4239,6 +4571,11 @@ export type usersUncheckedCreateWithoutBookingsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBookingsInput = {
@@ -4312,6 +4649,11 @@ export type usersUpdateWithoutBookingsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBookingsInput = {
@@ -4369,6 +4711,11 @@ export type usersUncheckedUpdateWithoutBookingsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutConversation_membersInput = {
@@ -4426,6 +4773,11 @@ export type usersCreateWithoutConversation_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutConversation_membersInput = {
@@ -4483,6 +4835,11 @@ export type usersUncheckedCreateWithoutConversation_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutConversation_membersInput = {
@@ -4556,6 +4913,11 @@ export type usersUpdateWithoutConversation_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutConversation_membersInput = {
@@ -4613,6 +4975,11 @@ export type usersUncheckedUpdateWithoutConversation_membersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutMessage_readsInput = {
@@ -4670,6 +5037,11 @@ export type usersCreateWithoutMessage_readsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutMessage_readsInput = {
@@ -4727,6 +5099,11 @@ export type usersUncheckedCreateWithoutMessage_readsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutMessage_readsInput = {
@@ -4800,6 +5177,11 @@ export type usersUpdateWithoutMessage_readsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutMessage_readsInput = {
@@ -4857,6 +5239,11 @@ export type usersUncheckedUpdateWithoutMessage_readsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutMessagesInput = {
@@ -4914,6 +5301,11 @@ export type usersCreateWithoutMessagesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutMessagesInput = {
@@ -4971,6 +5363,11 @@ export type usersUncheckedCreateWithoutMessagesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutMessagesInput = {
@@ -5044,6 +5441,11 @@ export type usersUpdateWithoutMessagesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutMessagesInput = {
@@ -5101,6 +5503,11 @@ export type usersUncheckedUpdateWithoutMessagesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutEvent_attendeesInput = {
@@ -5158,6 +5565,11 @@ export type usersCreateWithoutEvent_attendeesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutEvent_attendeesInput = {
@@ -5215,6 +5627,11 @@ export type usersUncheckedCreateWithoutEvent_attendeesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutEvent_attendeesInput = {
@@ -5288,6 +5705,11 @@ export type usersUpdateWithoutEvent_attendeesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_attendeesInput = {
@@ -5345,6 +5767,11 @@ export type usersUncheckedUpdateWithoutEvent_attendeesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutEvent_invites_event_invites_from_user_idTousersInput = {
@@ -5402,6 +5829,11 @@ export type usersCreateWithoutEvent_invites_event_invites_from_user_idTousersInp
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutEvent_invites_event_invites_from_user_idTousersInput = {
@@ -5459,6 +5891,11 @@ export type usersUncheckedCreateWithoutEvent_invites_event_invites_from_user_idT
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutEvent_invites_event_invites_from_user_idTousersInput = {
@@ -5521,6 +5958,11 @@ export type usersCreateWithoutEvent_invites_event_invites_to_user_idTousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutEvent_invites_event_invites_to_user_idTousersInput = {
@@ -5578,6 +6020,11 @@ export type usersUncheckedCreateWithoutEvent_invites_event_invites_to_user_idTou
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutEvent_invites_event_invites_to_user_idTousersInput = {
@@ -5651,6 +6098,11 @@ export type usersUpdateWithoutEvent_invites_event_invites_from_user_idTousersInp
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_invites_event_invites_from_user_idTousersInput = {
@@ -5708,6 +6160,11 @@ export type usersUncheckedUpdateWithoutEvent_invites_event_invites_from_user_idT
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutEvent_invites_event_invites_to_user_idTousersInput = {
@@ -5776,6 +6233,11 @@ export type usersUpdateWithoutEvent_invites_event_invites_to_user_idTousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_invites_event_invites_to_user_idTousersInput = {
@@ -5833,6 +6295,11 @@ export type usersUncheckedUpdateWithoutEvent_invites_event_invites_to_user_idTou
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutEventsInput = {
@@ -5890,6 +6357,11 @@ export type usersCreateWithoutEventsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutEventsInput = {
@@ -5947,6 +6419,11 @@ export type usersUncheckedCreateWithoutEventsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutEventsInput = {
@@ -6020,6 +6497,11 @@ export type usersUpdateWithoutEventsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEventsInput = {
@@ -6077,6 +6559,11 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutPlacesInput = {
@@ -6134,6 +6621,11 @@ export type usersCreateWithoutPlacesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutPlacesInput = {
@@ -6191,6 +6683,11 @@ export type usersUncheckedCreateWithoutPlacesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutPlacesInput = {
@@ -6295,6 +6792,11 @@ export type usersCreateWithoutUser_mediaInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutUser_mediaInput = {
@@ -6352,6 +6854,11 @@ export type usersUncheckedCreateWithoutUser_mediaInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutUser_mediaInput = {
@@ -6425,6 +6932,11 @@ export type usersUpdateWithoutUser_mediaInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutUser_mediaInput = {
@@ -6482,6 +6994,11 @@ export type usersUncheckedUpdateWithoutUser_mediaInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutMusician_genreInput = {
@@ -6539,6 +7056,11 @@ export type usersCreateWithoutMusician_genreInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutMusician_genreInput = {
@@ -6596,6 +7118,11 @@ export type usersUncheckedCreateWithoutMusician_genreInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutMusician_genreInput = {
@@ -6669,6 +7196,11 @@ export type usersUpdateWithoutMusician_genreInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutMusician_genreInput = {
@@ -6726,6 +7258,11 @@ export type usersUncheckedUpdateWithoutMusician_genreInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutMusician_instrumentInput = {
@@ -6783,6 +7320,11 @@ export type usersCreateWithoutMusician_instrumentInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutMusician_instrumentInput = {
@@ -6840,6 +7382,11 @@ export type usersUncheckedCreateWithoutMusician_instrumentInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutMusician_instrumentInput = {
@@ -6913,6 +7460,11 @@ export type usersUpdateWithoutMusician_instrumentInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutMusician_instrumentInput = {
@@ -6970,6 +7522,11 @@ export type usersUncheckedUpdateWithoutMusician_instrumentInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutMusician_profileInput = {
@@ -7027,6 +7584,11 @@ export type usersCreateWithoutMusician_profileInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutMusician_profileInput = {
@@ -7084,6 +7646,11 @@ export type usersUncheckedCreateWithoutMusician_profileInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutMusician_profileInput = {
@@ -7157,6 +7724,11 @@ export type usersUpdateWithoutMusician_profileInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutMusician_profileInput = {
@@ -7214,6 +7786,11 @@ export type usersUncheckedUpdateWithoutMusician_profileInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutEmail_outboxInput = {
@@ -7271,6 +7848,11 @@ export type usersCreateWithoutEmail_outboxInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutEmail_outboxInput = {
@@ -7328,6 +7910,11 @@ export type usersUncheckedCreateWithoutEmail_outboxInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutEmail_outboxInput = {
@@ -7401,6 +7988,11 @@ export type usersUpdateWithoutEmail_outboxInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEmail_outboxInput = {
@@ -7458,6 +8050,11 @@ export type usersUncheckedUpdateWithoutEmail_outboxInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutNotificationsInput = {
@@ -7515,6 +8112,11 @@ export type usersCreateWithoutNotificationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutNotificationsInput = {
@@ -7572,6 +8174,11 @@ export type usersUncheckedCreateWithoutNotificationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutNotificationsInput = {
@@ -7645,6 +8252,11 @@ export type usersUpdateWithoutNotificationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutNotificationsInput = {
@@ -7702,6 +8314,11 @@ export type usersUncheckedUpdateWithoutNotificationsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutPush_subscriptionsInput = {
@@ -7759,6 +8376,11 @@ export type usersCreateWithoutPush_subscriptionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutPush_subscriptionsInput = {
@@ -7816,6 +8438,11 @@ export type usersUncheckedCreateWithoutPush_subscriptionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutPush_subscriptionsInput = {
@@ -7889,6 +8516,11 @@ export type usersUpdateWithoutPush_subscriptionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutPush_subscriptionsInput = {
@@ -7946,6 +8578,11 @@ export type usersUncheckedUpdateWithoutPush_subscriptionsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutReports_reports_reporter_user_idTousersInput = {
@@ -8003,6 +8640,11 @@ export type usersCreateWithoutReports_reports_reporter_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutReports_reports_reporter_user_idTousersInput = {
@@ -8060,6 +8702,11 @@ export type usersUncheckedCreateWithoutReports_reports_reporter_user_idTousersIn
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutReports_reports_reporter_user_idTousersInput = {
@@ -8122,6 +8769,11 @@ export type usersCreateWithoutReports_reports_resolved_byTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutReports_reports_resolved_byTousersInput = {
@@ -8179,6 +8831,11 @@ export type usersUncheckedCreateWithoutReports_reports_resolved_byTousersInput =
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutReports_reports_resolved_byTousersInput = {
@@ -8252,6 +8909,11 @@ export type usersUpdateWithoutReports_reports_reporter_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutReports_reports_reporter_user_idTousersInput = {
@@ -8309,6 +8971,11 @@ export type usersUncheckedUpdateWithoutReports_reports_reporter_user_idTousersIn
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutReports_reports_resolved_byTousersInput = {
@@ -8377,6 +9044,11 @@ export type usersUpdateWithoutReports_reports_resolved_byTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutReports_reports_resolved_byTousersInput = {
@@ -8434,6 +9106,11 @@ export type usersUncheckedUpdateWithoutReports_reports_resolved_byTousersInput =
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutStudio_reviewsInput = {
@@ -8491,6 +9168,11 @@ export type usersCreateWithoutStudio_reviewsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutStudio_reviewsInput = {
@@ -8548,6 +9230,11 @@ export type usersUncheckedCreateWithoutStudio_reviewsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutStudio_reviewsInput = {
@@ -8621,6 +9308,11 @@ export type usersUpdateWithoutStudio_reviewsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudio_reviewsInput = {
@@ -8678,6 +9370,11 @@ export type usersUncheckedUpdateWithoutStudio_reviewsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutUser_reviews_user_reviews_user_reviewed_idTousersInput = {
@@ -8735,6 +9432,11 @@ export type usersCreateWithoutUser_reviews_user_reviews_user_reviewed_idTousersI
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutUser_reviews_user_reviews_user_reviewed_idTousersInput = {
@@ -8792,6 +9494,11 @@ export type usersUncheckedCreateWithoutUser_reviews_user_reviews_user_reviewed_i
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutUser_reviews_user_reviews_user_reviewed_idTousersInput = {
@@ -8854,6 +9561,11 @@ export type usersCreateWithoutUser_reviews_user_reviews_user_reviewer_idTousersI
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutUser_reviews_user_reviews_user_reviewer_idTousersInput = {
@@ -8911,6 +9623,11 @@ export type usersUncheckedCreateWithoutUser_reviews_user_reviews_user_reviewer_i
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutUser_reviews_user_reviews_user_reviewer_idTousersInput = {
@@ -8984,6 +9701,11 @@ export type usersUpdateWithoutUser_reviews_user_reviews_user_reviewed_idTousersI
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutUser_reviews_user_reviews_user_reviewed_idTousersInput = {
@@ -9041,6 +9763,11 @@ export type usersUncheckedUpdateWithoutUser_reviews_user_reviews_user_reviewed_i
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutUser_reviews_user_reviews_user_reviewer_idTousersInput = {
@@ -9109,6 +9836,11 @@ export type usersUpdateWithoutUser_reviews_user_reviews_user_reviewer_idTousersI
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutUser_reviews_user_reviews_user_reviewer_idTousersInput = {
@@ -9166,6 +9898,11 @@ export type usersUncheckedUpdateWithoutUser_reviews_user_reviews_user_reviewer_i
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutBlocks_blocks_blocked_user_idTousersInput = {
@@ -9223,6 +9960,11 @@ export type usersCreateWithoutBlocks_blocks_blocked_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBlocks_blocks_blocked_user_idTousersInput = {
@@ -9280,6 +10022,11 @@ export type usersUncheckedCreateWithoutBlocks_blocks_blocked_user_idTousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBlocks_blocks_blocked_user_idTousersInput = {
@@ -9342,6 +10089,11 @@ export type usersCreateWithoutBlocks_blocks_blocker_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutBlocks_blocks_blocker_user_idTousersInput = {
@@ -9399,6 +10151,11 @@ export type usersUncheckedCreateWithoutBlocks_blocks_blocker_user_idTousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutBlocks_blocks_blocker_user_idTousersInput = {
@@ -9472,6 +10229,11 @@ export type usersUpdateWithoutBlocks_blocks_blocked_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBlocks_blocks_blocked_user_idTousersInput = {
@@ -9529,6 +10291,11 @@ export type usersUncheckedUpdateWithoutBlocks_blocks_blocked_user_idTousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutBlocks_blocks_blocker_user_idTousersInput = {
@@ -9597,6 +10364,11 @@ export type usersUpdateWithoutBlocks_blocks_blocker_user_idTousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutBlocks_blocks_blocker_user_idTousersInput = {
@@ -9654,6 +10426,11 @@ export type usersUncheckedUpdateWithoutBlocks_blocks_blocker_user_idTousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutFollowsInput = {
@@ -9711,6 +10488,11 @@ export type usersCreateWithoutFollowsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutFollowsInput = {
@@ -9768,6 +10550,11 @@ export type usersUncheckedCreateWithoutFollowsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutFollowsInput = {
@@ -9841,6 +10628,11 @@ export type usersUpdateWithoutFollowsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFollowsInput = {
@@ -9898,6 +10690,11 @@ export type usersUncheckedUpdateWithoutFollowsInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutFriend_requests_friend_requests_from_user_idTousersInput = {
@@ -9955,6 +10752,11 @@ export type usersCreateWithoutFriend_requests_friend_requests_from_user_idTouser
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutFriend_requests_friend_requests_from_user_idTousersInput = {
@@ -10012,6 +10814,11 @@ export type usersUncheckedCreateWithoutFriend_requests_friend_requests_from_user
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutFriend_requests_friend_requests_from_user_idTousersInput = {
@@ -10074,6 +10881,11 @@ export type usersCreateWithoutFriend_requests_friend_requests_to_user_idTousersI
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutFriend_requests_friend_requests_to_user_idTousersInput = {
@@ -10131,6 +10943,11 @@ export type usersUncheckedCreateWithoutFriend_requests_friend_requests_to_user_i
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutFriend_requests_friend_requests_to_user_idTousersInput = {
@@ -10204,6 +11021,11 @@ export type usersUpdateWithoutFriend_requests_friend_requests_from_user_idTouser
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_from_user_idTousersInput = {
@@ -10261,6 +11083,11 @@ export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_from_user
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutFriend_requests_friend_requests_to_user_idTousersInput = {
@@ -10329,6 +11156,11 @@ export type usersUpdateWithoutFriend_requests_friend_requests_to_user_idTousersI
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_to_user_idTousersInput = {
@@ -10386,6 +11218,11 @@ export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_to_user_i
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutFriendships_friendships_user_id1TousersInput = {
@@ -10443,6 +11280,11 @@ export type usersCreateWithoutFriendships_friendships_user_id1TousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutFriendships_friendships_user_id1TousersInput = {
@@ -10500,6 +11342,11 @@ export type usersUncheckedCreateWithoutFriendships_friendships_user_id1TousersIn
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutFriendships_friendships_user_id1TousersInput = {
@@ -10562,6 +11409,11 @@ export type usersCreateWithoutFriendships_friendships_user_id2TousersInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutFriendships_friendships_user_id2TousersInput = {
@@ -10619,6 +11471,11 @@ export type usersUncheckedCreateWithoutFriendships_friendships_user_id2TousersIn
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutFriendships_friendships_user_id2TousersInput = {
@@ -10692,6 +11549,11 @@ export type usersUpdateWithoutFriendships_friendships_user_id1TousersInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriendships_friendships_user_id1TousersInput = {
@@ -10749,6 +11611,11 @@ export type usersUncheckedUpdateWithoutFriendships_friendships_user_id1TousersIn
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUpsertWithoutFriendships_friendships_user_id2TousersInput = {
@@ -10817,6 +11684,11 @@ export type usersUpdateWithoutFriendships_friendships_user_id2TousersInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriendships_friendships_user_id2TousersInput = {
@@ -10874,6 +11746,11 @@ export type usersUncheckedUpdateWithoutFriendships_friendships_user_id2TousersIn
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutRoom_blocksInput = {
@@ -10931,6 +11808,11 @@ export type usersCreateWithoutRoom_blocksInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutRoom_blocksInput = {
@@ -10988,6 +11870,11 @@ export type usersUncheckedCreateWithoutRoom_blocksInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutRoom_blocksInput = {
@@ -11061,6 +11948,11 @@ export type usersUpdateWithoutRoom_blocksInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutRoom_blocksInput = {
@@ -11118,6 +12010,11 @@ export type usersUncheckedUpdateWithoutRoom_blocksInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersCreateWithoutStudiosInput = {
@@ -11175,6 +12072,11 @@ export type usersCreateWithoutStudiosInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersUncheckedCreateWithoutStudiosInput = {
@@ -11232,6 +12134,11 @@ export type usersUncheckedCreateWithoutStudiosInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
   room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
 }
 
 export type usersCreateOrConnectWithoutStudiosInput = {
@@ -11305,6 +12212,11 @@ export type usersUpdateWithoutStudiosInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudiosInput = {
@@ -11362,6 +12274,1331 @@ export type usersUncheckedUpdateWithoutStudiosInput = {
   friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersCreateWithoutMusician_availabilityInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  places?: Prisma.placesCreateNestedOneWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersUncheckedCreateWithoutMusician_availabilityInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  place_id?: string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsUncheckedCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsUncheckedCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsUncheckedCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesUncheckedCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreUncheckedCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileUncheckedCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsUncheckedCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersCreateOrConnectWithoutMusician_availabilityInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutMusician_availabilityInput, Prisma.usersUncheckedCreateWithoutMusician_availabilityInput>
+}
+
+export type usersUpsertWithoutMusician_availabilityInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutMusician_availabilityInput, Prisma.usersUncheckedUpdateWithoutMusician_availabilityInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutMusician_availabilityInput, Prisma.usersUncheckedCreateWithoutMusician_availabilityInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutMusician_availabilityInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutMusician_availabilityInput, Prisma.usersUncheckedUpdateWithoutMusician_availabilityInput>
+}
+
+export type usersUpdateWithoutMusician_availabilityInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  places?: Prisma.placesUpdateOneWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersUncheckedUpdateWithoutMusician_availabilityInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUncheckedUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUncheckedUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUncheckedUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUncheckedUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUncheckedUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUncheckedUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUncheckedUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersCreateWithoutRehearsal_plansInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  places?: Prisma.placesCreateNestedOneWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersUncheckedCreateWithoutRehearsal_plansInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  place_id?: string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsUncheckedCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsUncheckedCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsUncheckedCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesUncheckedCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreUncheckedCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileUncheckedCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsUncheckedCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersCreateOrConnectWithoutRehearsal_plansInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_plansInput, Prisma.usersUncheckedCreateWithoutRehearsal_plansInput>
+}
+
+export type usersUpsertWithoutRehearsal_plansInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutRehearsal_plansInput, Prisma.usersUncheckedUpdateWithoutRehearsal_plansInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_plansInput, Prisma.usersUncheckedCreateWithoutRehearsal_plansInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutRehearsal_plansInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutRehearsal_plansInput, Prisma.usersUncheckedUpdateWithoutRehearsal_plansInput>
+}
+
+export type usersUpdateWithoutRehearsal_plansInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  places?: Prisma.placesUpdateOneWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersUncheckedUpdateWithoutRehearsal_plansInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUncheckedUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUncheckedUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUncheckedUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUncheckedUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUncheckedUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUncheckedUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUncheckedUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersCreateWithoutRehearsal_responsesInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  places?: Prisma.placesCreateNestedOneWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersUncheckedCreateWithoutRehearsal_responsesInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  place_id?: string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsUncheckedCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsUncheckedCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsUncheckedCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesUncheckedCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreUncheckedCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileUncheckedCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsUncheckedCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersCreateOrConnectWithoutRehearsal_responsesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_responsesInput, Prisma.usersUncheckedCreateWithoutRehearsal_responsesInput>
+}
+
+export type usersUpsertWithoutRehearsal_responsesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutRehearsal_responsesInput, Prisma.usersUncheckedUpdateWithoutRehearsal_responsesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutRehearsal_responsesInput, Prisma.usersUncheckedCreateWithoutRehearsal_responsesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutRehearsal_responsesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutRehearsal_responsesInput, Prisma.usersUncheckedUpdateWithoutRehearsal_responsesInput>
+}
+
+export type usersUpdateWithoutRehearsal_responsesInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  places?: Prisma.placesUpdateOneWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersUncheckedUpdateWithoutRehearsal_responsesInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUncheckedUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUncheckedUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUncheckedUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUncheckedUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUncheckedUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUncheckedUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUncheckedUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersCreateWithoutSos_createdInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  places?: Prisma.placesCreateNestedOneWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_accepted?: Prisma.sos_requestsCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersUncheckedCreateWithoutSos_createdInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  place_id?: string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsUncheckedCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsUncheckedCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsUncheckedCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesUncheckedCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreUncheckedCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileUncheckedCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsUncheckedCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_accepted?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutAccepted_userInput
+}
+
+export type usersCreateOrConnectWithoutSos_createdInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutSos_createdInput, Prisma.usersUncheckedCreateWithoutSos_createdInput>
+}
+
+export type usersCreateWithoutSos_acceptedInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  places?: Prisma.placesCreateNestedOneWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutSos_acceptedInput = {
+  user_id?: string
+  email: string
+  username: string
+  password_hash: string
+  display_name?: string | null
+  bio?: string | null
+  phone?: string | null
+  birthdate?: Date | string | null
+  place_id?: string | null
+  profile_visibility?: string | null
+  profile_picture_url?: string | null
+  is_active?: boolean | null
+  email_verified?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsUncheckedCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_from_user_idTousersInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedCreateNestedManyWithoutUsers_band_invite_to_user_idTousersInput
+  band_members?: Prisma.band_membersUncheckedCreateNestedManyWithoutUsersInput
+  bands?: Prisma.bandsUncheckedCreateNestedManyWithoutUsersInput
+  opening_applications?: Prisma.opening_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  bookings?: Prisma.bookingsUncheckedCreateNestedManyWithoutUsersInput
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutUsersInput
+  message_reads?: Prisma.message_readsUncheckedCreateNestedManyWithoutUsersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  event_attendees?: Prisma.event_attendeesUncheckedCreateNestedManyWithoutUsersInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_from_user_idTousersInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedCreateNestedManyWithoutUsers_event_invites_to_user_idTousersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  user_media?: Prisma.user_mediaUncheckedCreateNestedManyWithoutUsersInput
+  musician_genre?: Prisma.musician_genreUncheckedCreateNestedManyWithoutUsersInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedCreateNestedManyWithoutUsersInput
+  musician_profile?: Prisma.musician_profileUncheckedCreateNestedOneWithoutUsersInput
+  email_outbox?: Prisma.email_outboxUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedCreateNestedManyWithoutUsersInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_reporter_user_idTousersInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedCreateNestedManyWithoutUsers_reports_resolved_byTousersInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedCreateNestedManyWithoutUsersInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewed_idTousersInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedCreateNestedManyWithoutUsers_user_reviews_user_reviewer_idTousersInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocked_user_idTousersInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedCreateNestedManyWithoutUsers_blocks_blocker_user_idTousersInput
+  follows?: Prisma.followsUncheckedCreateNestedManyWithoutUsersInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_from_user_idTousersInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_to_user_idTousersInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id1TousersInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedCreateNestedManyWithoutUsers_friendships_user_id2TousersInput
+  room_blocks?: Prisma.room_blocksUncheckedCreateNestedManyWithoutUsersInput
+  studios?: Prisma.studiosUncheckedCreateNestedManyWithoutUsersInput
+  musician_availability?: Prisma.musician_availabilityUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedCreateNestedManyWithoutUsersInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedCreateNestedManyWithoutUsersInput
+  sos_created?: Prisma.sos_requestsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutSos_acceptedInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutSos_acceptedInput, Prisma.usersUncheckedCreateWithoutSos_acceptedInput>
+}
+
+export type usersUpsertWithoutSos_createdInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutSos_createdInput, Prisma.usersUncheckedUpdateWithoutSos_createdInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutSos_createdInput, Prisma.usersUncheckedCreateWithoutSos_createdInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutSos_createdInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutSos_createdInput, Prisma.usersUncheckedUpdateWithoutSos_createdInput>
+}
+
+export type usersUpdateWithoutSos_createdInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  places?: Prisma.placesUpdateOneWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersUncheckedUpdateWithoutSos_createdInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUncheckedUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUncheckedUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUncheckedUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUncheckedUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUncheckedUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUncheckedUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUncheckedUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
+}
+
+export type usersUpsertWithoutSos_acceptedInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutSos_acceptedInput, Prisma.usersUncheckedUpdateWithoutSos_acceptedInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutSos_acceptedInput, Prisma.usersUncheckedCreateWithoutSos_acceptedInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutSos_acceptedInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutSos_acceptedInput, Prisma.usersUncheckedUpdateWithoutSos_acceptedInput>
+}
+
+export type usersUpdateWithoutSos_acceptedInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  places?: Prisma.placesUpdateOneWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutSos_acceptedInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  place_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_visibility?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile_picture_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_accounts?: Prisma.oauth_accountsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  band_invite_band_invite_from_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_from_user_idTousersNestedInput
+  band_invite_band_invite_to_user_idTousers?: Prisma.band_inviteUncheckedUpdateManyWithoutUsers_band_invite_to_user_idTousersNestedInput
+  band_members?: Prisma.band_membersUncheckedUpdateManyWithoutUsersNestedInput
+  bands?: Prisma.bandsUncheckedUpdateManyWithoutUsersNestedInput
+  opening_applications?: Prisma.opening_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  booking_status_history?: Prisma.booking_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  bookings?: Prisma.bookingsUncheckedUpdateManyWithoutUsersNestedInput
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutUsersNestedInput
+  message_reads?: Prisma.message_readsUncheckedUpdateManyWithoutUsersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  event_attendees?: Prisma.event_attendeesUncheckedUpdateManyWithoutUsersNestedInput
+  event_invites_event_invites_from_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_from_user_idTousersNestedInput
+  event_invites_event_invites_to_user_idTousers?: Prisma.event_invitesUncheckedUpdateManyWithoutUsers_event_invites_to_user_idTousersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  user_media?: Prisma.user_mediaUncheckedUpdateManyWithoutUsersNestedInput
+  musician_genre?: Prisma.musician_genreUncheckedUpdateManyWithoutUsersNestedInput
+  musician_instrument?: Prisma.musician_instrumentUncheckedUpdateManyWithoutUsersNestedInput
+  musician_profile?: Prisma.musician_profileUncheckedUpdateOneWithoutUsersNestedInput
+  email_outbox?: Prisma.email_outboxUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  push_subscriptions?: Prisma.push_subscriptionsUncheckedUpdateManyWithoutUsersNestedInput
+  reports_reports_reporter_user_idTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_reporter_user_idTousersNestedInput
+  reports_reports_resolved_byTousers?: Prisma.reportsUncheckedUpdateManyWithoutUsers_reports_resolved_byTousersNestedInput
+  studio_reviews?: Prisma.studio_reviewsUncheckedUpdateManyWithoutUsersNestedInput
+  user_reviews_user_reviews_user_reviewed_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewed_idTousersNestedInput
+  user_reviews_user_reviews_user_reviewer_idTousers?: Prisma.user_reviewsUncheckedUpdateManyWithoutUsers_user_reviews_user_reviewer_idTousersNestedInput
+  blocks_blocks_blocked_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocked_user_idTousersNestedInput
+  blocks_blocks_blocker_user_idTousers?: Prisma.blocksUncheckedUpdateManyWithoutUsers_blocks_blocker_user_idTousersNestedInput
+  follows?: Prisma.followsUncheckedUpdateManyWithoutUsersNestedInput
+  friend_requests_friend_requests_from_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_from_user_idTousersNestedInput
+  friend_requests_friend_requests_to_user_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_to_user_idTousersNestedInput
+  friendships_friendships_user_id1Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id1TousersNestedInput
+  friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
+  room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
+  studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
 }
 
 export type usersCreateManyPlacesInput = {
@@ -11436,6 +13673,11 @@ export type usersUpdateWithoutPlacesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateWithoutPlacesInput = {
@@ -11493,6 +13735,11 @@ export type usersUncheckedUpdateWithoutPlacesInput = {
   friendships_friendships_user_id2Tousers?: Prisma.friendshipsUncheckedUpdateManyWithoutUsers_friendships_user_id2TousersNestedInput
   room_blocks?: Prisma.room_blocksUncheckedUpdateManyWithoutUsersNestedInput
   studios?: Prisma.studiosUncheckedUpdateManyWithoutUsersNestedInput
+  musician_availability?: Prisma.musician_availabilityUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_plans?: Prisma.rehearsal_plansUncheckedUpdateManyWithoutUsersNestedInput
+  rehearsal_responses?: Prisma.rehearsal_responsesUncheckedUpdateManyWithoutUsersNestedInput
+  sos_created?: Prisma.sos_requestsUncheckedUpdateManyWithoutCreatorNestedInput
+  sos_accepted?: Prisma.sos_requestsUncheckedUpdateManyWithoutAccepted_userNestedInput
 }
 
 export type usersUncheckedUpdateManyWithoutPlacesInput = {
@@ -11557,6 +13804,11 @@ export type UsersCountOutputType = {
   friendships_friendships_user_id2Tousers: number
   room_blocks: number
   studios: number
+  musician_availability: number
+  rehearsal_plans: number
+  rehearsal_responses: number
+  sos_created: number
+  sos_accepted: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11599,6 +13851,11 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   friendships_friendships_user_id2Tousers?: boolean | UsersCountOutputTypeCountFriendships_friendships_user_id2TousersArgs
   room_blocks?: boolean | UsersCountOutputTypeCountRoom_blocksArgs
   studios?: boolean | UsersCountOutputTypeCountStudiosArgs
+  musician_availability?: boolean | UsersCountOutputTypeCountMusician_availabilityArgs
+  rehearsal_plans?: boolean | UsersCountOutputTypeCountRehearsal_plansArgs
+  rehearsal_responses?: boolean | UsersCountOutputTypeCountRehearsal_responsesArgs
+  sos_created?: boolean | UsersCountOutputTypeCountSos_createdArgs
+  sos_accepted?: boolean | UsersCountOutputTypeCountSos_acceptedArgs
 }
 
 /**
@@ -11884,6 +14141,41 @@ export type UsersCountOutputTypeCountStudiosArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.studiosWhereInput
 }
 
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountMusician_availabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.musician_availabilityWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountRehearsal_plansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.rehearsal_plansWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountRehearsal_responsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.rehearsal_responsesWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountSos_createdArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sos_requestsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountSos_acceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sos_requestsWhereInput
+}
+
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
@@ -11942,6 +14234,11 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   friendships_friendships_user_id2Tousers?: boolean | Prisma.users$friendships_friendships_user_id2TousersArgs<ExtArgs>
   room_blocks?: boolean | Prisma.users$room_blocksArgs<ExtArgs>
   studios?: boolean | Prisma.users$studiosArgs<ExtArgs>
+  musician_availability?: boolean | Prisma.users$musician_availabilityArgs<ExtArgs>
+  rehearsal_plans?: boolean | Prisma.users$rehearsal_plansArgs<ExtArgs>
+  rehearsal_responses?: boolean | Prisma.users$rehearsal_responsesArgs<ExtArgs>
+  sos_created?: boolean | Prisma.users$sos_createdArgs<ExtArgs>
+  sos_accepted?: boolean | Prisma.users$sos_acceptedArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -12044,6 +14341,11 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   friendships_friendships_user_id2Tousers?: boolean | Prisma.users$friendships_friendships_user_id2TousersArgs<ExtArgs>
   room_blocks?: boolean | Prisma.users$room_blocksArgs<ExtArgs>
   studios?: boolean | Prisma.users$studiosArgs<ExtArgs>
+  musician_availability?: boolean | Prisma.users$musician_availabilityArgs<ExtArgs>
+  rehearsal_plans?: boolean | Prisma.users$rehearsal_plansArgs<ExtArgs>
+  rehearsal_responses?: boolean | Prisma.users$rehearsal_responsesArgs<ExtArgs>
+  sos_created?: boolean | Prisma.users$sos_createdArgs<ExtArgs>
+  sos_accepted?: boolean | Prisma.users$sos_acceptedArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -12097,6 +14399,11 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     friendships_friendships_user_id2Tousers: Prisma.$friendshipsPayload<ExtArgs>[]
     room_blocks: Prisma.$room_blocksPayload<ExtArgs>[]
     studios: Prisma.$studiosPayload<ExtArgs>[]
+    musician_availability: Prisma.$musician_availabilityPayload<ExtArgs>[]
+    rehearsal_plans: Prisma.$rehearsal_plansPayload<ExtArgs>[]
+    rehearsal_responses: Prisma.$rehearsal_responsesPayload<ExtArgs>[]
+    sos_created: Prisma.$sos_requestsPayload<ExtArgs>[]
+    sos_accepted: Prisma.$sos_requestsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     user_id: string
@@ -12549,6 +14856,11 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   friendships_friendships_user_id2Tousers<T extends Prisma.users$friendships_friendships_user_id2TousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friendships_friendships_user_id2TousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friendshipsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   room_blocks<T extends Prisma.users$room_blocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$room_blocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$room_blocksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studios<T extends Prisma.users$studiosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$studiosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studiosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  musician_availability<T extends Prisma.users$musician_availabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$musician_availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$musician_availabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rehearsal_plans<T extends Prisma.users$rehearsal_plansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$rehearsal_plansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$rehearsal_plansPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rehearsal_responses<T extends Prisma.users$rehearsal_responsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$rehearsal_responsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$rehearsal_responsesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sos_created<T extends Prisma.users$sos_createdArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$sos_createdArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sos_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sos_accepted<T extends Prisma.users$sos_acceptedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$sos_acceptedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sos_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13960,6 +16272,126 @@ export type users$studiosArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.StudiosScalarFieldEnum | Prisma.StudiosScalarFieldEnum[]
+}
+
+/**
+ * users.musician_availability
+ */
+export type users$musician_availabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the musician_availability
+   */
+  select?: Prisma.musician_availabilitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the musician_availability
+   */
+  omit?: Prisma.musician_availabilityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.musician_availabilityInclude<ExtArgs> | null
+  where?: Prisma.musician_availabilityWhereInput
+  orderBy?: Prisma.musician_availabilityOrderByWithRelationInput | Prisma.musician_availabilityOrderByWithRelationInput[]
+  cursor?: Prisma.musician_availabilityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Musician_availabilityScalarFieldEnum | Prisma.Musician_availabilityScalarFieldEnum[]
+}
+
+/**
+ * users.rehearsal_plans
+ */
+export type users$rehearsal_plansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the rehearsal_plans
+   */
+  select?: Prisma.rehearsal_plansSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the rehearsal_plans
+   */
+  omit?: Prisma.rehearsal_plansOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.rehearsal_plansInclude<ExtArgs> | null
+  where?: Prisma.rehearsal_plansWhereInput
+  orderBy?: Prisma.rehearsal_plansOrderByWithRelationInput | Prisma.rehearsal_plansOrderByWithRelationInput[]
+  cursor?: Prisma.rehearsal_plansWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Rehearsal_plansScalarFieldEnum | Prisma.Rehearsal_plansScalarFieldEnum[]
+}
+
+/**
+ * users.rehearsal_responses
+ */
+export type users$rehearsal_responsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the rehearsal_responses
+   */
+  select?: Prisma.rehearsal_responsesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the rehearsal_responses
+   */
+  omit?: Prisma.rehearsal_responsesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.rehearsal_responsesInclude<ExtArgs> | null
+  where?: Prisma.rehearsal_responsesWhereInput
+  orderBy?: Prisma.rehearsal_responsesOrderByWithRelationInput | Prisma.rehearsal_responsesOrderByWithRelationInput[]
+  cursor?: Prisma.rehearsal_responsesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Rehearsal_responsesScalarFieldEnum | Prisma.Rehearsal_responsesScalarFieldEnum[]
+}
+
+/**
+ * users.sos_created
+ */
+export type users$sos_createdArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sos_requests
+   */
+  select?: Prisma.sos_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sos_requests
+   */
+  omit?: Prisma.sos_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sos_requestsInclude<ExtArgs> | null
+  where?: Prisma.sos_requestsWhereInput
+  orderBy?: Prisma.sos_requestsOrderByWithRelationInput | Prisma.sos_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.sos_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Sos_requestsScalarFieldEnum | Prisma.Sos_requestsScalarFieldEnum[]
+}
+
+/**
+ * users.sos_accepted
+ */
+export type users$sos_acceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sos_requests
+   */
+  select?: Prisma.sos_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sos_requests
+   */
+  omit?: Prisma.sos_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sos_requestsInclude<ExtArgs> | null
+  where?: Prisma.sos_requestsWhereInput
+  orderBy?: Prisma.sos_requestsOrderByWithRelationInput | Prisma.sos_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.sos_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Sos_requestsScalarFieldEnum | Prisma.Sos_requestsScalarFieldEnum[]
 }
 
 /**

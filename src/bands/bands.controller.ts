@@ -263,6 +263,16 @@ export class BandsController {
     );
   }
 
+  @Post(':bandId/members/:memberId/transfer-ownership')
+  @UseGuards(JwtAuthGuard)
+  transferOwnership(
+    @Req() req: Request & { user: any },
+    @Param('bandId') bandId: string,
+    @Param('memberId') memberId: string,
+  ) {
+    return this.bandsService.transferOwnership(req.user.userId, bandId, memberId);
+  }
+
   @Patch(':bandId/members/:memberId/role')
   @UseGuards(JwtAuthGuard)
   updateMemberRole(

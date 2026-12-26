@@ -25,6 +25,8 @@ const INVITE_STATUS_ACCEPTED = 'accepted';
 const INVITE_STATUS_REJECTED = 'rejected';
 const ACTIVE_MEMBER_STATUSES = ['ACTIVE', 'Activo', 'active'];
 const BAND_MANAGER_ROLES = ['owner', 'admin'];
+/** Tope de avisos por evento publicado, para no generar miles de notificaciones de una vez. */
+const MAX_EVENT_ANNOUNCEMENTS = 500;
 
 @Injectable()
 export class EventsService {
@@ -34,7 +36,7 @@ export class EventsService {
 
   async createEvent(userId: string, dto: CreateEventDTO) {
     try {
-      return await this.prisma.$transaction(async (tx) => {
+      const event = await this.prisma.$transaction(async (tx) => {
         await this.ensureDatesAreValid(dto.starts_at, dto.ends_at);
         await this.ensurePlaceExists(tx, dto.place_id);
         await this.ensureUserExists(tx, userId);
@@ -59,6 +61,12 @@ export class EventsService {
           select: this.eventSelect(),
         });
       });
+
+      if (event.visibility === 'public') {
+        this.announceEvent(event).catch((e) => console.error('ERROR ANNOUNCE EVENT =>', e));
+      }
+
+      return event;
     } catch (error) {
       if (
         error instanceof BadRequestException ||
@@ -71,6 +79,113 @@ export class EventsService {
       console.error('ERROR CREATE EVENT =>', error);
       throw new InternalServerErrorException('Error al crear el evento');
     }
+  }
+
+  /**
+   * Avisa de un evento público nuevo a los seguidores del organizador o la banda (CU46)
+   * y a los músicos que comparten géneros con ellos (CU36).
+   */
+  private async announceEvent(event: {
+    event_id: string;
+    host_user_id: string;
+    host_band_id: string | null;
+  }) {
+    const bandId = event.host_band_id;
+    const [follows, members, hostGenres, bandGenres] = await Promise.all([
+      this.prisma.follows.findMany({
+        where: {
+          users: { is_active: true },
+          OR: [
+            { target_type: 'user', target_id: event.host_user_id },
+            ...(bandId ? [{ target_type: 'band', target_id: bandId }] : []),
+          ],
+        },
+        select: { follower_user_id: true },
+        take: MAX_EVENT_ANNOUNCEMENTS,
+      }),
+      bandId
+        ? this.prisma.band_members.findMany({
+            where: { band_id: bandId, left_at: null },
+            select: { user_id: true },
+          })
+        : [],
+      this.prisma.musician_genre.findMany({
+        where: { user_id: event.host_user_id },
+        select: { genre_id: true },
+      }),
+      bandId
+        ? this.prisma.band_genres.findMany({
+            where: { band_id: bandId },
+            select: { genre_id: true },
+          })
+        : [],
+    ]);
+
+    const organizers = [event.host_user_id, ...members.map((m) => m.user_id)];
+    const followers = [...new Set(follows.map((f) => f.follower_user_id))].filter(
+      (id) => !organizers.includes(id),
+    );
+
+    // Los géneros de la banda mandan; si no cargó ninguno, los del organizador
+    const genreIds = (bandGenres.length > 0 ? bandGenres : hostGenres).map((g) => g.genre_id);
+    const interested =
+      genreIds.length > 0 && followers.length < MAX_EVENT_ANNOUNCEMENTS
+        ? await this.prisma.users.findMany({
+            where: {
+              is_active: true,
+              user_id: { notIn: [...organizers, ...followers] },
+              musician_genre: { some: { genre_id: { in: genreIds } } },
+            },
+            select: { user_id: true },
+            take: MAX_EVENT_ANNOUNCEMENTS - followers.length,
+          })
+        : [];
+
+    const payload = { event_id: event.event_id, ...(bandId && { band_id: bandId }) };
+    await this.notifyUsers(followers, 'event_published', {
+      ...payload,
+      from_user_id: event.host_user_id,
+    });
+    await this.notifyUsers(interested.map((u) => u.user_id), 'event_suggested', payload);
+  }
+
+  /** Listado para visitantes sin cuenta (CU13): solo eventos públicos vigentes. */
+  async getPublicEvents(query: ListEventsDTO) {
+    return this.prisma.events.findMany({
+      where: {
+        ...this.baseEventsWhere({ ...query, visibility: undefined, include_cancelled: undefined }),
+        starts_at: { gte: query.from ?? new Date(), ...(query.to && { lte: query.to }) },
+        visibility: 'public',
+      },
+      select: this.publicEventSelect(),
+      orderBy: { starts_at: 'asc' },
+      take: Math.min(query.limit ?? 20, 50),
+      skip: query.offset ?? 0,
+    });
+  }
+
+  async getPublicEventById(eventId: string) {
+    const event = await this.prisma.events.findFirst({
+      where: { event_id: eventId, visibility: 'public' },
+      select: this.publicEventSelect(),
+    });
+    // Mismo error si no existe o si es privado: no revelamos cuáles existen
+    if (!event) throw new NotFoundException('Evento no encontrado');
+
+    const attendingCount = await this.prisma.event_attendees.count({
+      where: { event_id: eventId, status: EVENT_STATUS_ATTENDING },
+    });
+    return {
+      ...event,
+      attending_count: attendingCount,
+      available_capacity:
+        event.capacity != null ? Math.max(event.capacity - attendingCount, 0) : null,
+    };
+  }
+
+  private publicEventSelect() {
+    const { _count, ...select } = this.eventSelect();
+    return { ...select, _count: { select: { event_attendees: true } } };
   }
 
   async getEvents(userId: string, query: ListEventsDTO) {
@@ -1015,7 +1130,7 @@ export class EventsService {
       where: {
         band_id: bandId,
         user_id: userId,
-        status: 'ACTIVE',
+        status: { in: ACTIVE_MEMBER_STATUSES },
         left_at: null,
       },
       select: {

@@ -440,7 +440,12 @@ export const ModelName = {
   room_media: 'room_media',
   studio_media: 'studio_media',
   band_media: 'band_media',
-  event_media: 'event_media'
+  event_media: 'event_media',
+  musician_availability: 'musician_availability',
+  rehearsal_plans: 'rehearsal_plans',
+  rehearsal_options: 'rehearsal_options',
+  rehearsal_responses: 'rehearsal_responses',
+  sos_requests: 'sos_requests'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -456,7 +461,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "email_verification_tokens" | "oauth_accounts" | "password_reset_tokens" | "sessions" | "user_roles" | "users" | "band_genres" | "band_invite" | "band_members" | "band_openings" | "bands" | "opening_applications" | "booking_status_history" | "bookings" | "receipts" | "conversation_members" | "conversations" | "message_reads" | "messages" | "event_attendees" | "event_band_attendance" | "event_invites" | "events" | "places" | "media" | "message_attachments" | "post_media" | "user_media" | "genres" | "instrument" | "musician_genre" | "musician_instrument" | "musician_profile" | "email_outbox" | "notifications" | "push_subscriptions" | "payment_webhooks" | "payments" | "refunds" | "spatial_ref_sys" | "reports" | "studio_reviews" | "user_reviews" | "blocks" | "follows" | "friend_requests" | "friendships" | "equipment" | "rehearsal_rooms" | "room_availability_rules" | "room_blocks" | "room_equipment" | "studios" | "room_media" | "studio_media" | "band_media" | "event_media"
+    modelProps: "email_verification_tokens" | "oauth_accounts" | "password_reset_tokens" | "sessions" | "user_roles" | "users" | "band_genres" | "band_invite" | "band_members" | "band_openings" | "bands" | "opening_applications" | "booking_status_history" | "bookings" | "receipts" | "conversation_members" | "conversations" | "message_reads" | "messages" | "event_attendees" | "event_band_attendance" | "event_invites" | "events" | "places" | "media" | "message_attachments" | "post_media" | "user_media" | "genres" | "instrument" | "musician_genre" | "musician_instrument" | "musician_profile" | "email_outbox" | "notifications" | "push_subscriptions" | "payment_webhooks" | "payments" | "refunds" | "spatial_ref_sys" | "reports" | "studio_reviews" | "user_reviews" | "blocks" | "follows" | "friend_requests" | "friendships" | "equipment" | "rehearsal_rooms" | "room_availability_rules" | "room_blocks" | "room_equipment" | "studios" | "room_media" | "studio_media" | "band_media" | "event_media" | "musician_availability" | "rehearsal_plans" | "rehearsal_options" | "rehearsal_responses" | "sos_requests"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4678,6 +4683,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    musician_availability: {
+      payload: Prisma.$musician_availabilityPayload<ExtArgs>
+      fields: Prisma.musician_availabilityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.musician_availabilityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.musician_availabilityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>
+        }
+        findFirst: {
+          args: Prisma.musician_availabilityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.musician_availabilityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>
+        }
+        findMany: {
+          args: Prisma.musician_availabilityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>[]
+        }
+        create: {
+          args: Prisma.musician_availabilityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>
+        }
+        createMany: {
+          args: Prisma.musician_availabilityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.musician_availabilityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>[]
+        }
+        delete: {
+          args: Prisma.musician_availabilityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>
+        }
+        update: {
+          args: Prisma.musician_availabilityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>
+        }
+        deleteMany: {
+          args: Prisma.musician_availabilityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.musician_availabilityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.musician_availabilityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>[]
+        }
+        upsert: {
+          args: Prisma.musician_availabilityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$musician_availabilityPayload>
+        }
+        aggregate: {
+          args: Prisma.Musician_availabilityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMusician_availability>
+        }
+        groupBy: {
+          args: Prisma.musician_availabilityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Musician_availabilityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.musician_availabilityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Musician_availabilityCountAggregateOutputType> | number
+        }
+      }
+    }
+    rehearsal_plans: {
+      payload: Prisma.$rehearsal_plansPayload<ExtArgs>
+      fields: Prisma.rehearsal_plansFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.rehearsal_plansFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.rehearsal_plansFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>
+        }
+        findFirst: {
+          args: Prisma.rehearsal_plansFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.rehearsal_plansFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>
+        }
+        findMany: {
+          args: Prisma.rehearsal_plansFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>[]
+        }
+        create: {
+          args: Prisma.rehearsal_plansCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>
+        }
+        createMany: {
+          args: Prisma.rehearsal_plansCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.rehearsal_plansCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>[]
+        }
+        delete: {
+          args: Prisma.rehearsal_plansDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>
+        }
+        update: {
+          args: Prisma.rehearsal_plansUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>
+        }
+        deleteMany: {
+          args: Prisma.rehearsal_plansDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.rehearsal_plansUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.rehearsal_plansUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>[]
+        }
+        upsert: {
+          args: Prisma.rehearsal_plansUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_plansPayload>
+        }
+        aggregate: {
+          args: Prisma.Rehearsal_plansAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRehearsal_plans>
+        }
+        groupBy: {
+          args: Prisma.rehearsal_plansGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Rehearsal_plansGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.rehearsal_plansCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Rehearsal_plansCountAggregateOutputType> | number
+        }
+      }
+    }
+    rehearsal_options: {
+      payload: Prisma.$rehearsal_optionsPayload<ExtArgs>
+      fields: Prisma.rehearsal_optionsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.rehearsal_optionsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.rehearsal_optionsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>
+        }
+        findFirst: {
+          args: Prisma.rehearsal_optionsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.rehearsal_optionsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>
+        }
+        findMany: {
+          args: Prisma.rehearsal_optionsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>[]
+        }
+        create: {
+          args: Prisma.rehearsal_optionsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>
+        }
+        createMany: {
+          args: Prisma.rehearsal_optionsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.rehearsal_optionsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>[]
+        }
+        delete: {
+          args: Prisma.rehearsal_optionsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>
+        }
+        update: {
+          args: Prisma.rehearsal_optionsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>
+        }
+        deleteMany: {
+          args: Prisma.rehearsal_optionsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.rehearsal_optionsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.rehearsal_optionsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>[]
+        }
+        upsert: {
+          args: Prisma.rehearsal_optionsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_optionsPayload>
+        }
+        aggregate: {
+          args: Prisma.Rehearsal_optionsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRehearsal_options>
+        }
+        groupBy: {
+          args: Prisma.rehearsal_optionsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Rehearsal_optionsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.rehearsal_optionsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Rehearsal_optionsCountAggregateOutputType> | number
+        }
+      }
+    }
+    rehearsal_responses: {
+      payload: Prisma.$rehearsal_responsesPayload<ExtArgs>
+      fields: Prisma.rehearsal_responsesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.rehearsal_responsesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.rehearsal_responsesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>
+        }
+        findFirst: {
+          args: Prisma.rehearsal_responsesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.rehearsal_responsesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>
+        }
+        findMany: {
+          args: Prisma.rehearsal_responsesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>[]
+        }
+        create: {
+          args: Prisma.rehearsal_responsesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>
+        }
+        createMany: {
+          args: Prisma.rehearsal_responsesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.rehearsal_responsesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>[]
+        }
+        delete: {
+          args: Prisma.rehearsal_responsesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>
+        }
+        update: {
+          args: Prisma.rehearsal_responsesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>
+        }
+        deleteMany: {
+          args: Prisma.rehearsal_responsesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.rehearsal_responsesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.rehearsal_responsesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>[]
+        }
+        upsert: {
+          args: Prisma.rehearsal_responsesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$rehearsal_responsesPayload>
+        }
+        aggregate: {
+          args: Prisma.Rehearsal_responsesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRehearsal_responses>
+        }
+        groupBy: {
+          args: Prisma.rehearsal_responsesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Rehearsal_responsesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.rehearsal_responsesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Rehearsal_responsesCountAggregateOutputType> | number
+        }
+      }
+    }
+    sos_requests: {
+      payload: Prisma.$sos_requestsPayload<ExtArgs>
+      fields: Prisma.sos_requestsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.sos_requestsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.sos_requestsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>
+        }
+        findFirst: {
+          args: Prisma.sos_requestsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.sos_requestsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>
+        }
+        findMany: {
+          args: Prisma.sos_requestsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>[]
+        }
+        create: {
+          args: Prisma.sos_requestsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>
+        }
+        createMany: {
+          args: Prisma.sos_requestsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.sos_requestsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>[]
+        }
+        delete: {
+          args: Prisma.sos_requestsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>
+        }
+        update: {
+          args: Prisma.sos_requestsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>
+        }
+        deleteMany: {
+          args: Prisma.sos_requestsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.sos_requestsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.sos_requestsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>[]
+        }
+        upsert: {
+          args: Prisma.sos_requestsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sos_requestsPayload>
+        }
+        aggregate: {
+          args: Prisma.Sos_requestsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSos_requests>
+        }
+        groupBy: {
+          args: Prisma.sos_requestsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Sos_requestsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.sos_requestsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Sos_requestsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4864,6 +5239,7 @@ export const BandsScalarFieldEnum = {
   owner_user_id: 'owner_user_id',
   name: 'name',
   description: 'description',
+  spotify_url: 'spotify_url',
   place_id: 'place_id',
   is_active: 'is_active',
   created_at: 'created_at',
@@ -4942,6 +5318,8 @@ export type Conversation_membersScalarFieldEnum = (typeof Conversation_membersSc
 export const ConversationsScalarFieldEnum = {
   conversation_id: 'conversation_id',
   conversation_type: 'conversation_type',
+  band_id: 'band_id',
+  booking_id: 'booking_id',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -5149,6 +5527,7 @@ export const Musician_profileScalarFieldEnum = {
   user_id: 'user_id',
   years_experience: 'years_experience',
   skill_summary: 'skill_summary',
+  spotify_url: 'spotify_url',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -5471,6 +5850,75 @@ export const Event_mediaScalarFieldEnum = {
 export type Event_mediaScalarFieldEnum = (typeof Event_mediaScalarFieldEnum)[keyof typeof Event_mediaScalarFieldEnum]
 
 
+export const Musician_availabilityScalarFieldEnum = {
+  availability_id: 'availability_id',
+  user_id: 'user_id',
+  day_of_week: 'day_of_week',
+  start_minute: 'start_minute',
+  end_minute: 'end_minute'
+} as const
+
+export type Musician_availabilityScalarFieldEnum = (typeof Musician_availabilityScalarFieldEnum)[keyof typeof Musician_availabilityScalarFieldEnum]
+
+
+export const Rehearsal_plansScalarFieldEnum = {
+  plan_id: 'plan_id',
+  band_id: 'band_id',
+  created_by: 'created_by',
+  duration_minutes: 'duration_minutes',
+  status: 'status',
+  closes_at: 'closes_at',
+  booking_id: 'booking_id',
+  created_at: 'created_at',
+  closed_at: 'closed_at'
+} as const
+
+export type Rehearsal_plansScalarFieldEnum = (typeof Rehearsal_plansScalarFieldEnum)[keyof typeof Rehearsal_plansScalarFieldEnum]
+
+
+export const Rehearsal_optionsScalarFieldEnum = {
+  option_id: 'option_id',
+  plan_id: 'plan_id',
+  room_id: 'room_id',
+  position: 'position',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  price: 'price',
+  avg_distance_km: 'avg_distance_km',
+  available_user_ids: 'available_user_ids'
+} as const
+
+export type Rehearsal_optionsScalarFieldEnum = (typeof Rehearsal_optionsScalarFieldEnum)[keyof typeof Rehearsal_optionsScalarFieldEnum]
+
+
+export const Rehearsal_responsesScalarFieldEnum = {
+  plan_id: 'plan_id',
+  user_id: 'user_id',
+  option_ids: 'option_ids',
+  responded_at: 'responded_at'
+} as const
+
+export type Rehearsal_responsesScalarFieldEnum = (typeof Rehearsal_responsesScalarFieldEnum)[keyof typeof Rehearsal_responsesScalarFieldEnum]
+
+
+export const Sos_requestsScalarFieldEnum = {
+  sos_id: 'sos_id',
+  band_id: 'band_id',
+  created_by: 'created_by',
+  instrument_id: 'instrument_id',
+  min_level: 'min_level',
+  starts_at: 'starts_at',
+  place_id: 'place_id',
+  message: 'message',
+  status: 'status',
+  accepted_user_id: 'accepted_user_id',
+  accepted_at: 'accepted_at',
+  created_at: 'created_at'
+} as const
+
+export type Sos_requestsScalarFieldEnum = (typeof Sos_requestsScalarFieldEnum)[keyof typeof Sos_requestsScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5774,6 +6222,11 @@ export type GlobalOmitConfig = {
   studio_media?: Prisma.studio_mediaOmit
   band_media?: Prisma.band_mediaOmit
   event_media?: Prisma.event_mediaOmit
+  musician_availability?: Prisma.musician_availabilityOmit
+  rehearsal_plans?: Prisma.rehearsal_plansOmit
+  rehearsal_options?: Prisma.rehearsal_optionsOmit
+  rehearsal_responses?: Prisma.rehearsal_responsesOmit
+  sos_requests?: Prisma.sos_requestsOmit
 }
 
 /* Types for Logging */

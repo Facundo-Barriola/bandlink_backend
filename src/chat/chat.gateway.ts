@@ -133,6 +133,21 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     }
   }
 
+  /** Actualiza los participantes del chat de una banda y desconecta a los que ya no están. */
+  async syncBand(bandId: string) {
+    const result = await this.chatService.syncBandConversation(bandId);
+    for (const userId of result?.removedUserIds ?? []) {
+      await this.evictUser(result!.conversationId, userId);
+    }
+  }
+
+  /** Saca de la sala a alguien que dejó de participar, aunque tenga el chat abierto. */
+  async evictUser(conversationId: string, userId: string) {
+    const room = `conv:${conversationId}`;
+    const sockets = await this.server.in(room).fetchSockets();
+    for (const s of sockets) if (s.data.userId === userId) s.leave(room);
+  }
+
   broadcastNewMessage(conversationId: string, message: object) {
     this.server.to(`conv:${conversationId}`).emit('new_message', message);
   }

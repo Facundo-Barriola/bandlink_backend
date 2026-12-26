@@ -27,6 +27,8 @@ export type AggregateConversations = {
 export type ConversationsMinAggregateOutputType = {
   conversation_id: string | null
   conversation_type: string | null
+  band_id: string | null
+  booking_id: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -34,6 +36,8 @@ export type ConversationsMinAggregateOutputType = {
 export type ConversationsMaxAggregateOutputType = {
   conversation_id: string | null
   conversation_type: string | null
+  band_id: string | null
+  booking_id: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -41,6 +45,8 @@ export type ConversationsMaxAggregateOutputType = {
 export type ConversationsCountAggregateOutputType = {
   conversation_id: number
   conversation_type: number
+  band_id: number
+  booking_id: number
   created_at: number
   updated_at: number
   _all: number
@@ -50,6 +56,8 @@ export type ConversationsCountAggregateOutputType = {
 export type ConversationsMinAggregateInputType = {
   conversation_id?: true
   conversation_type?: true
+  band_id?: true
+  booking_id?: true
   created_at?: true
   updated_at?: true
 }
@@ -57,6 +65,8 @@ export type ConversationsMinAggregateInputType = {
 export type ConversationsMaxAggregateInputType = {
   conversation_id?: true
   conversation_type?: true
+  band_id?: true
+  booking_id?: true
   created_at?: true
   updated_at?: true
 }
@@ -64,6 +74,8 @@ export type ConversationsMaxAggregateInputType = {
 export type ConversationsCountAggregateInputType = {
   conversation_id?: true
   conversation_type?: true
+  band_id?: true
+  booking_id?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -144,6 +156,8 @@ export type conversationsGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type ConversationsGroupByOutputType = {
   conversation_id: string
   conversation_type: string | null
+  band_id: string | null
+  booking_id: string | null
   created_at: Date
   updated_at: Date | null
   _count: ConversationsCountAggregateOutputType | null
@@ -172,23 +186,33 @@ export type conversationsWhereInput = {
   NOT?: Prisma.conversationsWhereInput | Prisma.conversationsWhereInput[]
   conversation_id?: Prisma.UuidFilter<"conversations"> | string
   conversation_type?: Prisma.StringNullableFilter<"conversations"> | string | null
+  band_id?: Prisma.UuidNullableFilter<"conversations"> | string | null
+  booking_id?: Prisma.UuidNullableFilter<"conversations"> | string | null
   created_at?: Prisma.DateTimeFilter<"conversations"> | Date | string
   updated_at?: Prisma.DateTimeNullableFilter<"conversations"> | Date | string | null
   conversation_members?: Prisma.Conversation_membersListRelationFilter
   messages?: Prisma.MessagesListRelationFilter
+  bands?: Prisma.XOR<Prisma.BandsNullableScalarRelationFilter, Prisma.bandsWhereInput> | null
+  bookings?: Prisma.XOR<Prisma.BookingsNullableScalarRelationFilter, Prisma.bookingsWhereInput> | null
 }
 
 export type conversationsOrderByWithRelationInput = {
   conversation_id?: Prisma.SortOrder
   conversation_type?: Prisma.SortOrderInput | Prisma.SortOrder
+  band_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  booking_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   conversation_members?: Prisma.conversation_membersOrderByRelationAggregateInput
   messages?: Prisma.messagesOrderByRelationAggregateInput
+  bands?: Prisma.bandsOrderByWithRelationInput
+  bookings?: Prisma.bookingsOrderByWithRelationInput
 }
 
 export type conversationsWhereUniqueInput = Prisma.AtLeast<{
   conversation_id?: string
+  band_id?: string
+  booking_id?: string
   AND?: Prisma.conversationsWhereInput | Prisma.conversationsWhereInput[]
   OR?: Prisma.conversationsWhereInput[]
   NOT?: Prisma.conversationsWhereInput | Prisma.conversationsWhereInput[]
@@ -197,11 +221,15 @@ export type conversationsWhereUniqueInput = Prisma.AtLeast<{
   updated_at?: Prisma.DateTimeNullableFilter<"conversations"> | Date | string | null
   conversation_members?: Prisma.Conversation_membersListRelationFilter
   messages?: Prisma.MessagesListRelationFilter
-}, "conversation_id">
+  bands?: Prisma.XOR<Prisma.BandsNullableScalarRelationFilter, Prisma.bandsWhereInput> | null
+  bookings?: Prisma.XOR<Prisma.BookingsNullableScalarRelationFilter, Prisma.bookingsWhereInput> | null
+}, "conversation_id" | "band_id" | "booking_id">
 
 export type conversationsOrderByWithAggregationInput = {
   conversation_id?: Prisma.SortOrder
   conversation_type?: Prisma.SortOrderInput | Prisma.SortOrder
+  band_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  booking_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.conversationsCountOrderByAggregateInput
@@ -215,6 +243,8 @@ export type conversationsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.conversationsScalarWhereWithAggregatesInput | Prisma.conversationsScalarWhereWithAggregatesInput[]
   conversation_id?: Prisma.UuidWithAggregatesFilter<"conversations"> | string
   conversation_type?: Prisma.StringNullableWithAggregatesFilter<"conversations"> | string | null
+  band_id?: Prisma.UuidNullableWithAggregatesFilter<"conversations"> | string | null
+  booking_id?: Prisma.UuidNullableWithAggregatesFilter<"conversations"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"conversations"> | Date | string
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"conversations"> | Date | string | null
 }
@@ -226,11 +256,15 @@ export type conversationsCreateInput = {
   updated_at?: Date | string | null
   conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutConversationsInput
   messages?: Prisma.messagesCreateNestedManyWithoutConversationsInput
+  bands?: Prisma.bandsCreateNestedOneWithoutConversationsInput
+  bookings?: Prisma.bookingsCreateNestedOneWithoutConversationsInput
 }
 
 export type conversationsUncheckedCreateInput = {
   conversation_id?: string
   conversation_type?: string | null
+  band_id?: string | null
+  booking_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
   conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutConversationsInput
@@ -244,11 +278,15 @@ export type conversationsUpdateInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   conversation_members?: Prisma.conversation_membersUpdateManyWithoutConversationsNestedInput
   messages?: Prisma.messagesUpdateManyWithoutConversationsNestedInput
+  bands?: Prisma.bandsUpdateOneWithoutConversationsNestedInput
+  bookings?: Prisma.bookingsUpdateOneWithoutConversationsNestedInput
 }
 
 export type conversationsUncheckedUpdateInput = {
   conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
   conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  band_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  booking_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutConversationsNestedInput
@@ -258,6 +296,8 @@ export type conversationsUncheckedUpdateInput = {
 export type conversationsCreateManyInput = {
   conversation_id?: string
   conversation_type?: string | null
+  band_id?: string | null
+  booking_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
 }
@@ -272,8 +312,15 @@ export type conversationsUpdateManyMutationInput = {
 export type conversationsUncheckedUpdateManyInput = {
   conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
   conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  band_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  booking_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ConversationsNullableScalarRelationFilter = {
+  is?: Prisma.conversationsWhereInput | null
+  isNot?: Prisma.conversationsWhereInput | null
 }
 
 export type ConversationsScalarRelationFilter = {
@@ -284,6 +331,8 @@ export type ConversationsScalarRelationFilter = {
 export type conversationsCountOrderByAggregateInput = {
   conversation_id?: Prisma.SortOrder
   conversation_type?: Prisma.SortOrder
+  band_id?: Prisma.SortOrder
+  booking_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -291,6 +340,8 @@ export type conversationsCountOrderByAggregateInput = {
 export type conversationsMaxOrderByAggregateInput = {
   conversation_id?: Prisma.SortOrder
   conversation_type?: Prisma.SortOrder
+  band_id?: Prisma.SortOrder
+  booking_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -298,8 +349,74 @@ export type conversationsMaxOrderByAggregateInput = {
 export type conversationsMinOrderByAggregateInput = {
   conversation_id?: Prisma.SortOrder
   conversation_type?: Prisma.SortOrder
+  band_id?: Prisma.SortOrder
+  booking_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+}
+
+export type conversationsCreateNestedOneWithoutBandsInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBandsInput, Prisma.conversationsUncheckedCreateWithoutBandsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBandsInput
+  connect?: Prisma.conversationsWhereUniqueInput
+}
+
+export type conversationsUncheckedCreateNestedOneWithoutBandsInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBandsInput, Prisma.conversationsUncheckedCreateWithoutBandsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBandsInput
+  connect?: Prisma.conversationsWhereUniqueInput
+}
+
+export type conversationsUpdateOneWithoutBandsNestedInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBandsInput, Prisma.conversationsUncheckedCreateWithoutBandsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBandsInput
+  upsert?: Prisma.conversationsUpsertWithoutBandsInput
+  disconnect?: Prisma.conversationsWhereInput | boolean
+  delete?: Prisma.conversationsWhereInput | boolean
+  connect?: Prisma.conversationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.conversationsUpdateToOneWithWhereWithoutBandsInput, Prisma.conversationsUpdateWithoutBandsInput>, Prisma.conversationsUncheckedUpdateWithoutBandsInput>
+}
+
+export type conversationsUncheckedUpdateOneWithoutBandsNestedInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBandsInput, Prisma.conversationsUncheckedCreateWithoutBandsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBandsInput
+  upsert?: Prisma.conversationsUpsertWithoutBandsInput
+  disconnect?: Prisma.conversationsWhereInput | boolean
+  delete?: Prisma.conversationsWhereInput | boolean
+  connect?: Prisma.conversationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.conversationsUpdateToOneWithWhereWithoutBandsInput, Prisma.conversationsUpdateWithoutBandsInput>, Prisma.conversationsUncheckedUpdateWithoutBandsInput>
+}
+
+export type conversationsCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBookingsInput, Prisma.conversationsUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.conversationsWhereUniqueInput
+}
+
+export type conversationsUncheckedCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBookingsInput, Prisma.conversationsUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.conversationsWhereUniqueInput
+}
+
+export type conversationsUpdateOneWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBookingsInput, Prisma.conversationsUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.conversationsUpsertWithoutBookingsInput
+  disconnect?: Prisma.conversationsWhereInput | boolean
+  delete?: Prisma.conversationsWhereInput | boolean
+  connect?: Prisma.conversationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.conversationsUpdateToOneWithWhereWithoutBookingsInput, Prisma.conversationsUpdateWithoutBookingsInput>, Prisma.conversationsUncheckedUpdateWithoutBookingsInput>
+}
+
+export type conversationsUncheckedUpdateOneWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.conversationsCreateWithoutBookingsInput, Prisma.conversationsUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.conversationsCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.conversationsUpsertWithoutBookingsInput
+  disconnect?: Prisma.conversationsWhereInput | boolean
+  delete?: Prisma.conversationsWhereInput | boolean
+  connect?: Prisma.conversationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.conversationsUpdateToOneWithWhereWithoutBookingsInput, Prisma.conversationsUpdateWithoutBookingsInput>, Prisma.conversationsUncheckedUpdateWithoutBookingsInput>
 }
 
 export type conversationsCreateNestedOneWithoutConversation_membersInput = {
@@ -330,17 +447,133 @@ export type conversationsUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.conversationsUpdateToOneWithWhereWithoutMessagesInput, Prisma.conversationsUpdateWithoutMessagesInput>, Prisma.conversationsUncheckedUpdateWithoutMessagesInput>
 }
 
+export type conversationsCreateWithoutBandsInput = {
+  conversation_id?: string
+  conversation_type?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutConversationsInput
+  messages?: Prisma.messagesCreateNestedManyWithoutConversationsInput
+  bookings?: Prisma.bookingsCreateNestedOneWithoutConversationsInput
+}
+
+export type conversationsUncheckedCreateWithoutBandsInput = {
+  conversation_id?: string
+  conversation_type?: string | null
+  booking_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutConversationsInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutConversationsInput
+}
+
+export type conversationsCreateOrConnectWithoutBandsInput = {
+  where: Prisma.conversationsWhereUniqueInput
+  create: Prisma.XOR<Prisma.conversationsCreateWithoutBandsInput, Prisma.conversationsUncheckedCreateWithoutBandsInput>
+}
+
+export type conversationsUpsertWithoutBandsInput = {
+  update: Prisma.XOR<Prisma.conversationsUpdateWithoutBandsInput, Prisma.conversationsUncheckedUpdateWithoutBandsInput>
+  create: Prisma.XOR<Prisma.conversationsCreateWithoutBandsInput, Prisma.conversationsUncheckedCreateWithoutBandsInput>
+  where?: Prisma.conversationsWhereInput
+}
+
+export type conversationsUpdateToOneWithWhereWithoutBandsInput = {
+  where?: Prisma.conversationsWhereInput
+  data: Prisma.XOR<Prisma.conversationsUpdateWithoutBandsInput, Prisma.conversationsUncheckedUpdateWithoutBandsInput>
+}
+
+export type conversationsUpdateWithoutBandsInput = {
+  conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutConversationsNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutConversationsNestedInput
+  bookings?: Prisma.bookingsUpdateOneWithoutConversationsNestedInput
+}
+
+export type conversationsUncheckedUpdateWithoutBandsInput = {
+  conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  booking_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutConversationsNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutConversationsNestedInput
+}
+
+export type conversationsCreateWithoutBookingsInput = {
+  conversation_id?: string
+  conversation_type?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutConversationsInput
+  messages?: Prisma.messagesCreateNestedManyWithoutConversationsInput
+  bands?: Prisma.bandsCreateNestedOneWithoutConversationsInput
+}
+
+export type conversationsUncheckedCreateWithoutBookingsInput = {
+  conversation_id?: string
+  conversation_type?: string | null
+  band_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutConversationsInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutConversationsInput
+}
+
+export type conversationsCreateOrConnectWithoutBookingsInput = {
+  where: Prisma.conversationsWhereUniqueInput
+  create: Prisma.XOR<Prisma.conversationsCreateWithoutBookingsInput, Prisma.conversationsUncheckedCreateWithoutBookingsInput>
+}
+
+export type conversationsUpsertWithoutBookingsInput = {
+  update: Prisma.XOR<Prisma.conversationsUpdateWithoutBookingsInput, Prisma.conversationsUncheckedUpdateWithoutBookingsInput>
+  create: Prisma.XOR<Prisma.conversationsCreateWithoutBookingsInput, Prisma.conversationsUncheckedCreateWithoutBookingsInput>
+  where?: Prisma.conversationsWhereInput
+}
+
+export type conversationsUpdateToOneWithWhereWithoutBookingsInput = {
+  where?: Prisma.conversationsWhereInput
+  data: Prisma.XOR<Prisma.conversationsUpdateWithoutBookingsInput, Prisma.conversationsUncheckedUpdateWithoutBookingsInput>
+}
+
+export type conversationsUpdateWithoutBookingsInput = {
+  conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversation_members?: Prisma.conversation_membersUpdateManyWithoutConversationsNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutConversationsNestedInput
+  bands?: Prisma.bandsUpdateOneWithoutConversationsNestedInput
+}
+
+export type conversationsUncheckedUpdateWithoutBookingsInput = {
+  conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  band_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutConversationsNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutConversationsNestedInput
+}
+
 export type conversationsCreateWithoutConversation_membersInput = {
   conversation_id?: string
   conversation_type?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
   messages?: Prisma.messagesCreateNestedManyWithoutConversationsInput
+  bands?: Prisma.bandsCreateNestedOneWithoutConversationsInput
+  bookings?: Prisma.bookingsCreateNestedOneWithoutConversationsInput
 }
 
 export type conversationsUncheckedCreateWithoutConversation_membersInput = {
   conversation_id?: string
   conversation_type?: string | null
+  band_id?: string | null
+  booking_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
   messages?: Prisma.messagesUncheckedCreateNestedManyWithoutConversationsInput
@@ -368,11 +601,15 @@ export type conversationsUpdateWithoutConversation_membersInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messages?: Prisma.messagesUpdateManyWithoutConversationsNestedInput
+  bands?: Prisma.bandsUpdateOneWithoutConversationsNestedInput
+  bookings?: Prisma.bookingsUpdateOneWithoutConversationsNestedInput
 }
 
 export type conversationsUncheckedUpdateWithoutConversation_membersInput = {
   conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
   conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  band_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  booking_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messages?: Prisma.messagesUncheckedUpdateManyWithoutConversationsNestedInput
@@ -384,11 +621,15 @@ export type conversationsCreateWithoutMessagesInput = {
   created_at?: Date | string
   updated_at?: Date | string | null
   conversation_members?: Prisma.conversation_membersCreateNestedManyWithoutConversationsInput
+  bands?: Prisma.bandsCreateNestedOneWithoutConversationsInput
+  bookings?: Prisma.bookingsCreateNestedOneWithoutConversationsInput
 }
 
 export type conversationsUncheckedCreateWithoutMessagesInput = {
   conversation_id?: string
   conversation_type?: string | null
+  band_id?: string | null
+  booking_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string | null
   conversation_members?: Prisma.conversation_membersUncheckedCreateNestedManyWithoutConversationsInput
@@ -416,11 +657,15 @@ export type conversationsUpdateWithoutMessagesInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   conversation_members?: Prisma.conversation_membersUpdateManyWithoutConversationsNestedInput
+  bands?: Prisma.bandsUpdateOneWithoutConversationsNestedInput
+  bookings?: Prisma.bookingsUpdateOneWithoutConversationsNestedInput
 }
 
 export type conversationsUncheckedUpdateWithoutMessagesInput = {
   conversation_id?: Prisma.StringFieldUpdateOperationsInput | string
   conversation_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  band_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  booking_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   conversation_members?: Prisma.conversation_membersUncheckedUpdateManyWithoutConversationsNestedInput
@@ -469,52 +714,78 @@ export type ConversationsCountOutputTypeCountMessagesArgs<ExtArgs extends runtim
 export type conversationsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   conversation_id?: boolean
   conversation_type?: boolean
+  band_id?: boolean
+  booking_id?: boolean
   created_at?: boolean
   updated_at?: boolean
   conversation_members?: boolean | Prisma.conversations$conversation_membersArgs<ExtArgs>
   messages?: boolean | Prisma.conversations$messagesArgs<ExtArgs>
+  bands?: boolean | Prisma.conversations$bandsArgs<ExtArgs>
+  bookings?: boolean | Prisma.conversations$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.ConversationsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["conversations"]>
 
 export type conversationsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   conversation_id?: boolean
   conversation_type?: boolean
+  band_id?: boolean
+  booking_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  bands?: boolean | Prisma.conversations$bandsArgs<ExtArgs>
+  bookings?: boolean | Prisma.conversations$bookingsArgs<ExtArgs>
 }, ExtArgs["result"]["conversations"]>
 
 export type conversationsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   conversation_id?: boolean
   conversation_type?: boolean
+  band_id?: boolean
+  booking_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  bands?: boolean | Prisma.conversations$bandsArgs<ExtArgs>
+  bookings?: boolean | Prisma.conversations$bookingsArgs<ExtArgs>
 }, ExtArgs["result"]["conversations"]>
 
 export type conversationsSelectScalar = {
   conversation_id?: boolean
   conversation_type?: boolean
+  band_id?: boolean
+  booking_id?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type conversationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"conversation_id" | "conversation_type" | "created_at" | "updated_at", ExtArgs["result"]["conversations"]>
+export type conversationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"conversation_id" | "conversation_type" | "band_id" | "booking_id" | "created_at" | "updated_at", ExtArgs["result"]["conversations"]>
 export type conversationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   conversation_members?: boolean | Prisma.conversations$conversation_membersArgs<ExtArgs>
   messages?: boolean | Prisma.conversations$messagesArgs<ExtArgs>
+  bands?: boolean | Prisma.conversations$bandsArgs<ExtArgs>
+  bookings?: boolean | Prisma.conversations$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.ConversationsCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type conversationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type conversationsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type conversationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bands?: boolean | Prisma.conversations$bandsArgs<ExtArgs>
+  bookings?: boolean | Prisma.conversations$bookingsArgs<ExtArgs>
+}
+export type conversationsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bands?: boolean | Prisma.conversations$bandsArgs<ExtArgs>
+  bookings?: boolean | Prisma.conversations$bookingsArgs<ExtArgs>
+}
 
 export type $conversationsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "conversations"
   objects: {
     conversation_members: Prisma.$conversation_membersPayload<ExtArgs>[]
     messages: Prisma.$messagesPayload<ExtArgs>[]
+    bands: Prisma.$bandsPayload<ExtArgs> | null
+    bookings: Prisma.$bookingsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     conversation_id: string
     conversation_type: string | null
+    band_id: string | null
+    booking_id: string | null
     created_at: Date
     updated_at: Date | null
   }, ExtArgs["result"]["conversations"]>
@@ -913,6 +1184,8 @@ export interface Prisma__conversationsClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   conversation_members<T extends Prisma.conversations$conversation_membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.conversations$conversation_membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$conversation_membersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.conversations$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.conversations$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$messagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bands<T extends Prisma.conversations$bandsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.conversations$bandsArgs<ExtArgs>>): Prisma.Prisma__bandsClient<runtime.Types.Result.GetResult<Prisma.$bandsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bookings<T extends Prisma.conversations$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.conversations$bookingsArgs<ExtArgs>>): Prisma.Prisma__bookingsClient<runtime.Types.Result.GetResult<Prisma.$bookingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -944,6 +1217,8 @@ export interface Prisma__conversationsClient<T, Null = never, ExtArgs extends ru
 export interface conversationsFieldRefs {
   readonly conversation_id: Prisma.FieldRef<"conversations", 'String'>
   readonly conversation_type: Prisma.FieldRef<"conversations", 'String'>
+  readonly band_id: Prisma.FieldRef<"conversations", 'String'>
+  readonly booking_id: Prisma.FieldRef<"conversations", 'String'>
   readonly created_at: Prisma.FieldRef<"conversations", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"conversations", 'DateTime'>
 }
@@ -1195,6 +1470,10 @@ export type conversationsCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    */
   data: Prisma.conversationsCreateManyInput | Prisma.conversationsCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.conversationsIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1265,6 +1544,10 @@ export type conversationsUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * Limit how many conversations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.conversationsIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1379,6 +1662,44 @@ export type conversations$messagesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.MessagesScalarFieldEnum | Prisma.MessagesScalarFieldEnum[]
+}
+
+/**
+ * conversations.bands
+ */
+export type conversations$bandsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the bands
+   */
+  select?: Prisma.bandsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the bands
+   */
+  omit?: Prisma.bandsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.bandsInclude<ExtArgs> | null
+  where?: Prisma.bandsWhereInput
+}
+
+/**
+ * conversations.bookings
+ */
+export type conversations$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the bookings
+   */
+  select?: Prisma.bookingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the bookings
+   */
+  omit?: Prisma.bookingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.bookingsInclude<ExtArgs> | null
+  where?: Prisma.bookingsWhereInput
 }
 
 /**

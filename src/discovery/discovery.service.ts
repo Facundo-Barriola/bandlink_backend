@@ -41,6 +41,7 @@ export class DiscoveryService {
     return this.prisma.events.findMany({
       where: {
         is_cancelled: false,
+        visibility: 'public',
         starts_at: { gt: new Date() },
         ...(attendingIds.length > 0 ? { event_id: { notIn: attendingIds } } : {}),
         ...(orFilters.length > 0 ? { OR: orFilters } : {}),

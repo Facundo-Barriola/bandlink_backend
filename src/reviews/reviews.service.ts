@@ -7,6 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { wallClockNow } from 'src/common/wall-clock.util';
 import { NotificationsService } from 'src/notifications/notifications.service';
 import { Prisma } from 'src/generated/prisma/client';
 import { CreateStudioReviewDTO } from './dto/create-studio-review.dto';
@@ -494,6 +495,26 @@ export class ReviewsService {
     }
   }
 
+  /** Cola de moderación (CU21). Solo administradores. */
+  async getReports(status = 'pending') {
+    return this.prisma.reports.findMany({
+      where: { status },
+      select: this.reportSelect(),
+      orderBy: { created_at: status === 'pending' ? 'asc' : 'desc' },
+      take: 100,
+    });
+  }
+
+  async moderateReport(adminUserId: string, reportId: string, status: string) {
+    const { count } = await this.prisma.reports.updateMany({
+      where: { report_id: reportId, status: 'pending' },
+      data: { status, resolved_at: new Date(), resolved_by: adminUserId },
+    });
+    if (count === 0) throw new NotFoundException('El reporte no existe o ya fue gestionado');
+
+    return { message: 'Reporte actualizado correctamente' };
+  }
+
   async getMyReports(userId: string) {
     try {
       const reports = await this.prisma.reports.findMany({
@@ -594,7 +615,7 @@ export class ReviewsService {
       where: {
         user_id: userId,
         ends_at: {
-          lte: new Date(),
+          lte: wallClockNow(),
         },
         status: {
           in: ['completed', 'confirmed'],
@@ -689,7 +710,7 @@ export class ReviewsService {
       where: {
         user_id: reviewedUserId,
         ends_at: {
-          lte: new Date(),
+          lte: wallClockNow(),
         },
         status: {
           in: ['completed', 'confirmed'],
@@ -711,7 +732,7 @@ export class ReviewsService {
       where: {
         user_id: userId,
         ends_at: {
-          lte: new Date(),
+          lte: wallClockNow(),
         },
         status: {
           in: ['completed', 'confirmed'],

@@ -3,11 +3,13 @@ import {
     Controller,
     Delete,
     Get,
+    Headers,
     Param,
     Post,
     Query,
     Req,
     Res,
+    UnauthorizedException,
     UseGuards,
 } from '@nestjs/common';
 import type { Request, Response as ExpressResponse } from 'express';
@@ -141,7 +143,12 @@ export class PaymentsController {
     receiveMercadoPagoWebhook(
         @Query() query: Record<string, any>,
         @Body() body: Record<string, any>,
+        @Headers('x-signature') signature?: string,
+        @Headers('x-request-id') requestId?: string,
     ) {
+        if (!this.paymentsService.isWebhookSignatureValid(signature, requestId, query?.['data.id'])) {
+            throw new UnauthorizedException('Firma del webhook inválida');
+        }
         return this.paymentsService.processMercadoPagoWebhook(query, body);
     }
 }
