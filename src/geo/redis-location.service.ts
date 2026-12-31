@@ -39,10 +39,13 @@ export class RedisLocationService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  async setUserLocation(userId: string, lat: number, lng: number): Promise<void> {
-    if (!this.connected) return;
-    await this.redis.geoadd(GEO_KEY, lng, lat, userId);
+  /** Devuelve true si el mapa cambió: el usuario apareció o se movió. */
+  async setUserLocation(userId: string, lat: number, lng: number): Promise<boolean> {
+    if (!this.connected) return false;
+    const wasActive = await this.redis.exists(`${ACTIVE_PREFIX}${userId}`);
+    const moved = await this.redis.geoadd(GEO_KEY, 'CH', lng, lat, userId);
     await this.redis.set(`${ACTIVE_PREFIX}${userId}`, '1', 'EX', LOCATION_TTL_SECONDS);
+    return !wasActive || Number(moved) > 0;
   }
 
   async removeUserLocation(userId: string): Promise<void> {

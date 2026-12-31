@@ -11,6 +11,7 @@ import { AppModule } from 'src/app.module';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { wallClockNow } from 'src/common/wall-clock.util';
 import { MailerService } from 'src/mailer/resend.service';
+import { EmailDomainService } from 'src/auth/email-domain.service';
 import { RehearsalsService } from 'src/rehearsals/rehearsals.service';
 import { SosService } from 'src/sos/sos.service';
 import { RedisLocationService } from 'src/geo/redis-location.service';
@@ -27,6 +28,7 @@ suite('BandLink (e2e)', () => {
   const realFetch = global.fetch;
   const users: Record<string, { id: string; token: string }> = {};
   const run = Date.now().toString(36);
+  const verificationTokens: Record<string, string> = {};
 
   const http = () => request(app.getHttpServer());
   const as = (who: string) => ({ Authorization: `Bearer ${users[who].token}` });
@@ -36,6 +38,10 @@ suite('BandLink (e2e)', () => {
     await http().post('/auth/register')
       .send({ email, password: 'Clave1234!', username: `${name}_${run}`, display_name: name })
       .expect(201);
+    // Sin verificar el mail no se puede entrar
+    const blocked = await http().post('/auth/login').send({ email, password: 'Clave1234!' }).expect(403);
+    expect(blocked.body.code).toBe('EMAIL_NOT_VERIFIED');
+    await http().post('/auth/verifyEmail').send({ token: verificationTokens[email] }).expect(201);
     const { body } = await http().post('/auth/login').send({ email, password: 'Clave1234!' }).expect(201);
     users[name] = { id: body.user.userId, token: body.access_token };
   }
@@ -69,7 +75,12 @@ suite('BandLink (e2e)', () => {
       .overrideProvider(RedisLocationService)
       .useValue({ removeUserLocation: async () => {}, setUserLocation: async () => {}, getNearbyUsers: async () => [] })
       .overrideProvider(MailerService)
-      .useValue({ sendVerificationMail: async () => {}, sendResetPasswordEmail: async () => {} })
+      .useValue({
+        sendVerificationMail: async (to: string, token: string) => { verificationTokens[to] = token; },
+        sendResetPasswordEmail: async () => {},
+      })
+      .overrideProvider(EmailDomainService)
+      .useValue({ canReceiveMail: async (email: string) => !email.endsWith('@noexiste.test') })
       .compile();
     app = module.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true, forbidNonWhitelisted: true }));
@@ -111,6 +122,12 @@ suite('BandLink (e2e)', () => {
   afterAll(async () => {
     global.fetch = realFetch;
     await app?.close();
+  });
+
+  it('no registra un mail cuyo dominio no existe', async () => {
+    await http().post('/auth/register')
+      .send({ email: 'alguien@noexiste.test', password: 'Clave1234!', username: `nadie_${run}`, display_name: 'Nadie' })
+      .expect(400);
   });
 
   describe('Reservas y reembolsos', () => {

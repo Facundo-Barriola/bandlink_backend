@@ -7,6 +7,7 @@ import {
 import { PrismaService } from 'src/prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 import { RedisLocationService } from './redis-location.service';
+import { NotificationsGateway } from 'src/notifications/notifications.gateway';
 import { NearbySearchDTO } from './dto/nearby-search.dto';
 import { CreatePlaceDTO } from './dto/create-place.dto';
 import { GeocodeDTO } from './dto/geocode.dto';
@@ -48,15 +49,18 @@ export class GeoService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly redisLocation: RedisLocationService,
+    private readonly gateway: NotificationsGateway,
   ) {}
 
   async setMyLocation(userId: string, dto: UpdateLocationDTO) {
-    await this.redisLocation.setUserLocation(userId, dto.lat, dto.lng);
+    const changed = await this.redisLocation.setUserLocation(userId, dto.lat, dto.lng);
+    if (changed) this.gateway.emitMapUpdated();
     return { message: 'Ubicación actualizada correctamente' };
   }
 
   async removeMyLocation(userId: string) {
     await this.redisLocation.removeUserLocation(userId);
+    this.gateway.emitMapUpdated();
     return { message: 'Dejaste de compartir tu ubicación' };
   }
 

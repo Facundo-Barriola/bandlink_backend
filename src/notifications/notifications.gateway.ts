@@ -73,4 +73,12 @@ export class NotificationsGateway implements OnGatewayConnection {
     if (!this.server) return;
     this.server.to(`user:${userId}`).emit(event, data);
   }
+
+  /**
+   * Avisa que alguien apareció, se movió o dejó el mapa. No lleva datos: cada cliente
+   * vuelve a consultar /geo/nearby, que aplica radio y privacidad.
+   */
+  emitMapUpdated() {
+    this.server?.emit('map_updated');
+  }
 }

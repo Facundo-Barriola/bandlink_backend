@@ -11,6 +11,6 @@ import { JwtModule } from '@nestjs/jwt';
   imports: [AuthModule, JwtModule.register({ secret: process.env.JWT_SECRET })],
   controllers: [NotificationsController],
   providers: [NotificationsService, PushService, NotificationsGateway],
-  exports: [NotificationsService],
+  exports: [NotificationsService, NotificationsGateway],
 })
 export class NotificationsModule {}

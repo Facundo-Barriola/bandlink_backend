@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, InternalServerErrorException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, InternalServerErrorException, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { Prisma } from '../generated/prisma/client';
@@ -10,6 +10,7 @@ import { ResetPasswordDTO } from './dto/resetPassword.dto';
 import { RefreshTokenDTO } from './dto/refresh-token.dto';
 import { createHash, randomBytes } from 'node:crypto';
 import { MailerService } from '../mailer/resend.service';
+import { EmailDomainService } from './email-domain.service';
 import { ChangePasswordDTO } from './dto/change-password.dto';
 import { ADMIN_ROLE } from './admin.guard';
 
@@ -19,6 +20,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly mailerService: MailerService,
+    private readonly emailDomain: EmailDomainService,
   ) { }
 
   private hashRefreshToken(token: string) {
@@ -80,6 +82,15 @@ export class AuthService {
     if (!passwordOK) {
       throw new UnauthorizedException('Email o contraseña Incorrectos');
 
+    }
+
+    // Va después de validar la contraseña para no revelar qué mails están registrados
+    if (!user.email_verified) {
+      throw new ForbiddenException({
+        statusCode: 403,
+        code: 'EMAIL_NOT_VERIFIED',
+        message: 'Tenés que verificar tu email antes de iniciar sesión. Revisá tu casilla.',
+      });
     }
 
     const refreshToken = this.generateRefreshToken();
@@ -148,6 +159,10 @@ export class AuthService {
       throw new ConflictException('Ya existe un usuario con este username');
     }
 
+    if (!(await this.emailDomain.canReceiveMail(dto.email))) {
+      throw new BadRequestException('El email ingresado no existe o no puede recibir correos. Revisá que esté bien escrito.');
+    }
+
     const password_hash = await bcrypt.hash(dto.password, 10);
 
     try {
@@ -180,15 +195,18 @@ export class AuthService {
       });
       const verificationToken = await this.createEmailVerificationToken(user.user_id);
 
+      let verification_sent = true;
       try {
         await this.mailerService.sendVerificationMail(user.email, verificationToken);
       } catch (mailError) {
+        verification_sent = false;
         console.error('ERROR SEND VERIFICATION MAIL =>', mailError);
       }
 
 
       return {
         message: 'Usuario creado correctamente',
+        verification_sent,
         user,
       };
 
@@ -581,6 +599,17 @@ export class AuthService {
     } catch (mailError) {
       console.error('ERROR SEND VERIFICATION MAIL =>', mailError);
     }
+  }
+
+  async resendVerificationByEmail(email: string) {
+    const user = await this.prisma.users.findFirst({
+      where: { email, is_active: true, email_verified: false },
+      select: { user_id: true },
+    });
+    if (user) await this.resendVerificationEmail(user.user_id);
+
+    // Misma respuesta exista o no la cuenta
+    return { message: 'Si la cuenta existe y falta verificarla, te enviamos un nuevo link.' };
   }
 
   private async createEmailVerificationToken(userId: string) {

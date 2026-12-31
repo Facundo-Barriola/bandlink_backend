@@ -7,6 +7,7 @@ import { ResetPasswordDTO } from './dto/resetPassword.dto';
 import { ForgotPasswordDTO } from './dto/forgotPassword.dto';
 import { RefreshTokenDTO } from './dto/refresh-token.dto';
 import { VerifyEmailDTO } from './dto/verify-email.dto';
+import { ResendVerificationDTO } from './dto/resend-verification.dto';
 import { RateLimit, RateLimitGuard } from 'src/common/rate-limit.guard';
 import { ChangePasswordDTO } from './dto/change-password.dto';
 
@@ -88,5 +89,12 @@ export class AuthController {
     @Post('resend-verification')
     resendVerification(@Req() req: any) {
         return this.authService.resendVerificationEmail(req.user.userId);
+    }
+
+    // Sin sesión: quien no verificó el mail todavía no puede iniciar sesión
+    @RateLimit(5, 15)
+    @Post('resend-verification-email')
+    resendVerificationByEmail(@Body() dto: ResendVerificationDTO) {
+        return this.authService.resendVerificationByEmail(dto.email);
     }
 }
